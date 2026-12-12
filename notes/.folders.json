@@ -20,6 +20,11 @@
       "id": "f_mw644pai_5yqa",
       "name": "数据结构与算法",
       "createdAt": "2026-11-07T07:59:39.786Z"
+    },
+    {
+      "id": "f_mx2xu92u_0nth",
+      "name": "设计学习",
+      "createdAt": "2026-11-30T07:19:58.326Z"
     }
   ],
   "notes": {
@@ -45,7 +50,12 @@
     "CSS学习——选择器基础.txt": "f_mvtg0sgx_3310",
     "CSS学习——动画.txt": "f_mvtg0sgx_3310",
     "CSS学习——响应式布局.txt": "f_mvtg0sgx_3310",
-    "JS学习——第九章 边界处理.txt": "f_mvtg0do8_1w0h",
-    "JS学习——第三章 函数进阶.txt": "f_mvtg0do8_1w0h"
+    "JS学习——第三章 函数进阶.txt": "f_mvtg0do8_1w0h",
+    "JS学习——第九章 边界和错误处理.txt": "f_mvtg0do8_1w0h",
+    "Figma Slides学习——组件的属性.txt": "f_mx2xu92u_0nth",
+    "JS学习——第十章 ES 模块化.txt": "f_mvtg0do8_1w0h",
+    "JS学习——第十一章 ES 模块进阶.txt": "f_mvtg0do8_1w0h",
+    "JS学习——第十二章 单元测试.txt": "f_mvtg0do8_1w0h",
+    "JS学习——第十三章 异步编程.txt": "f_mvtg0do8_1w0h"
   }
 }

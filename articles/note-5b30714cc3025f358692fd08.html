@@ -59,7 +59,7 @@ const s2 = &#39;It\&#39;s ok&#39;;     // 里面的单引号要转义</code></pr
 let arr=[];               //定义一个空的数组。</code></pre><p>数组内部元素可以是不同类型的（甚至可以存对象），长度也可以不定。arr.length 可取数组长度（可用于判断数组是否为空）。</p><ul><li><p>arr.push(x) 在末尾加元素。</p></li><li><p>arr.pop() 在末尾删除一个元素。</p></li><li><p>arr.unshift(x) 在开头加元素。</p></li><li><p>arr.shift() 在开头删除一个元素。</p></li></ul><h4 id="2-遍历"><strong>2、遍历</strong></h4><p>for of 是迭代遍历。</p><pre><code class="language-js">for (const score of scores) {
   console.log(score);
 }</code></pre><p>forEach 对某个元素执行特定函数【function（元素变量马上定义）】。forEach 的返回值是 undefined。</p><pre><code class="language-js">arr.forEach(item =&gt; work(item,another));
-arr.forEach(work);</code></pre><p>map（）新建数组（<strong>转换</strong>原有元素）。</p><pre><code class="language-js">newarr=arr.map(n =&gt; n * 2);
+arr.forEach(work);        // 默认传入 item</code></pre><p>map（）新建数组（<strong>转换</strong>原有元素）。</p><pre><code class="language-js">newarr=arr.map(n =&gt; n * 2);
 newarr=arr.map(student =&gt; student.name);</code></pre><p>filter（）新建数组（<strong>挑选</strong>原有元素）。</p><pre><code class="language-js">newarr=arr.filter(score =&gt; score&gt;=60);</code></pre><p>注意：filter 本质上是执行一个函数，然后根据这个函数的返回值是 “truthy” 还是 “falsy” 类来决定某个元素是否保留。</p><p>filter 和 map 函数的返回值都是新的数组。</p><h3 id="二-对象">（二）对象</h3><h4 id="1-定义方式">1、定义方式</h4><pre><code class="language-js">const student= {
   name: &quot;&quot;,
   age:18,

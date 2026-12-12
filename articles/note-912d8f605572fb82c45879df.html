@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Figma Slides学习——组件属性与属性暴露 · TECH NOTES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/style2.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/fontawesome.css">
+    <link rel="stylesheet" href="../assets/css/code-theme.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+
+<body class="article-page">
+    <nav aria-label="主导航">
+        <a class="title" href="../index.html">TECH NOTES</a>
+        <form class="searchBar" role="search">
+            <input type="search" aria-label="搜索笔记" aria-controls="search-results" placeholder="搜索笔记" autocomplete="off" />
+            <button class="button" type="submit" aria-label="搜索" aria-controls="search-results" aria-expanded="false"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
+        </form>
+        <div class="desktop-links"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div>
+<details class="mobile-links"><summary class="navBtn">更多</summary><div class="mobile-menu"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div></details>
+    </nav>
+    <div class="searchContent" id="search-results" hidden>
+        <p class="searchStatus" role="status"></p>
+        <div class="searchItems" aria-label="搜索结果"></div>
+    </div>
+    <main>
+        <h1 class="title">Figma Slides学习——组件属性与属性暴露</h1>
+        <div class="descriptions">
+            <img src="../assets/img/avatar.jpg" alt="" />
+            <p class="text">SuArch</p>
+        </div>
+    </main>
+    <section class="content">
+        <div class="aside">
+            <div class="title">当前目录</div>
+            <a class="tab tabH2" href="#1-%E6%99%AE%E9%80%9A%E6%80%A7%E8%B4%A8-layer-properties">1、普通性质（Layer Properties）</a>
+<a class="tab tabH2" href="#2-%E7%BB%84%E4%BB%B6%E5%B1%9E%E6%80%A7-component-properties">2、组件属性（Component Properties）</a>
+<a class="tab tabH2" href="#3-%E7%BB%84%E4%BB%B6%E5%B5%8C%E5%A5%97%E4%B8%8E%E5%B1%9E%E6%80%A7%E6%9A%B4%E9%9C%B2-nested-instances">3、组件嵌套与属性暴露（Nested Instances）</a>
+<a class="tab tabH2" href="#4-%E4%B8%BB%E7%BB%84%E4%BB%B6%E4%B8%8E%E5%AE%9E%E4%BE%8B">4、主组件与实例</a>
+        </div>
+        <div class="decorationLine"></div>
+        <article class="main" aria-label="笔记正文">
+            <h2 id="1-普通性质-layer-properties">1、普通性质（Layer Properties）</h2><p>元素自身的外观、排版、布局等基本性质，例如 Fill、Stroke、Opacity、Corner Radius、字体、尺寸、间距等。</p><h2 id="2-组件属性-component-properties">2、组件属性（Component Properties）</h2><p>在主组件或 Component Set 上定义的一系列可配置接口，用于控制组件内部哪些内容可以修改。</p><p>- Variant Property：切换预设变体，如 Style、Size、State。</p><p>- Text Property：修改指定文字图层的内容。</p><p>- Boolean Property：控制指定图层的可见性。</p><p>- Instance Swap Property：替换指定的嵌套组件实例。</p><p>- Slot Property：提供灵活的内容插入区域。</p><p>属性可以通过组件的属性面板创建，也可以从内部图层的属性绑定入口创建。属性定义最终归属于所在的主组件或 Component Set。</p><p>组件通过自身的属性管理内部元素，并不属于属性暴露。</p><h2 id="3-组件嵌套与属性暴露-nested-instances">3、组件嵌套与属性暴露（Nested Instances）</h2><p>当一个组件内部包含其他组件实例时，可以将内部组件的属性暴露到父组件上，使父组件的实例能够直接修改子组件的属性。</p><p>这不会重新创建子组件的属性，而是将其现有属性呈现在父组件的控制面板中。</p><h2 id="4-主组件与实例">4、主组件与实例</h2><p>- 主组件（Main Component）：定义组件结构、属性及其默认值。</p><p>- 实例（Instance）：继承主组件的结构和属性定义，可以修改允许配置的属性值，也可以产生局部覆盖。</p><p>- 创建属性定义和暴露嵌套属性需要在主组件或 Component Set 上进行；实例主要负责使用这些属性。</p>
+        </article>
+    </section>
+    <footer id="about">
+        <div class="copyright">此网站主要为 HUMAN CODING</div>
+        <a class="link" href="https://github.com/suarc"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+    </footer>
+    <script src="../assets/js/search-index.js"></script>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/highlight.min.js"></script>
+    <script src="../assets/js/behavior2.js"></script>
+</body>
+
+</html>

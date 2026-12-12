@@ -35,11 +35,47 @@
     <section class="content">
         <div class="aside">
             <div class="title">当前目录</div>
-            <p class="empty-category">本文没有章节标题。</p>
+            <a class="tab tabH2" href="#%E4%B8%80-%E8%A1%8C%E4%B8%8E%E9%97%B4%E8%B7%9D">一、行与间距</a>
+<a class="tab tabH3" href="#%E4%B8%80-line-height">（一）line-height</a>
+<a class="tab tabH4" href="#1-%E5%9B%BA%E5%AE%9A%E5%86%99%E6%B3%95">1、固定写法</a>
+<a class="tab tabH4" href="#2-%E6%AF%94%E4%BE%8B%E5%86%99%E6%B3%95">2、比例写法</a>
+<a class="tab tabH3" href="#%E4%BA%8C-letter-spacing-%E5%92%8C-word-spacing">（二）letter-spacing 和 word-spacing</a>
+<a class="tab tabH2" href="#%E4%BA%8C-%E6%96%87%E6%9C%AC%E6%8E%92%E7%89%88%E4%B8%8E%E6%A0%B7%E5%BC%8F">二、文本排版与样式</a>
+<a class="tab tabH3" href="#1-text-align">1、text-align</a>
+<a class="tab tabH3" href="#2-text-indent">2、text-indent</a>
+<a class="tab tabH3" href="#3-text-decoration">3、text-decoration</a>
+<a class="tab tabH2" href="#%E4%B8%89-%E6%8D%A2%E8%A1%8C%E4%B8%8E%E7%A9%BA%E7%99%BD">三、换行与空白</a>
+<a class="tab tabH3" href="#%E4%B8%80-white-space">（一）white-space</a>
+<a class="tab tabH4" href="#1-normal-%E4%B8%8B%E7%9A%84%E7%8A%B6%E6%80%81">1、normal 下的状态</a>
+<a class="tab tabH4" href="#2-%E5%85%B6%E4%BB%96%E5%B1%9E%E6%80%A7%E4%B8%8B%E7%9A%84%E7%8A%B6%E6%80%81">2、其他属性下的状态</a>
+<a class="tab tabH4" href="#3-pre-%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">3、pre 的注意事项</a>
+<a class="tab tabH3" href="#%E4%BA%8C-overflow-wrap-%E4%BB%A5%E5%89%8D%E7%9A%84-word-wrap">（二）overflow-wrap（以前的 word-wrap）</a>
+<a class="tab tabH3" href="#%E4%B8%89-word-break">（三）word-break</a>
         </div>
         <div class="decorationLine"></div>
         <article class="main" aria-label="笔记正文">
-            <p>HTML 文档在本质上还是文档，需要承载一定的文本。这一节我们研究 CSS 如何控制 HTML 文本的显示。</p>
+            <p>HTML 文档在本质上还是文档，需要承载一定的文本。这一节我们研究 CSS 如何控制 HTML 文本的显示。</p><p>英文和中文存在一些差异，因此一些属性对中文是用处不大的，但考虑到英文也往往会参与中文网页的装饰性排版，这些属性对中文网站仍然有必要存在。font-family、font-size、font-weight 三个基本属性这里不再介绍。</p><h2 id="一-行与间距">一、行与间距</h2><p>line-height、letter-spacing、word-spacing 三个参数，分别控制了行高、字符间距与词间距。</p><h3 id="一-line-height">（一）line-height</h3><h4 id="1-固定写法">1、固定写法</h4><p>直接用 px（像素）、em 等作为单位，硬规定行高。</p><h4 id="2-比例写法">2、比例写法</h4><p>写无单位小数或百分数，会以 font-size 为基准进行乘法缩放。</p><pre><code class="language-css">p {
+    font-size: 16px;
+    line-height: 1.5;        /* 或150% */
+}</code></pre><p>这里的 line-height 等价于 24px。</p><p>3、继承关系</p><p>line-height 可继承。如果使用分数写法，会使用文本元素自身（而 <strong>不是父元素</strong>）的 font-size 进行乘法缩放。</p><pre><code class="language-css">.parent {
+  font-size:16px;
+  line-height:1.5;
+}
+
+.child {
+  font-size:24px;
+}</code></pre><p>这里 child 继承到了 line-height ，其 line-height = 24px * 1.5 = 36。</p><h3 id="二-letter-spacing-和-word-spacing">（二）letter-spacing 和 word-spacing</h3><p>分别控制字符间距和词间距（词间以空格分开）。在中文环境下，letter-spacing 控制汉字间距；而 word-spacing 一般无作用（中文中很少有以空格分隔的词语结构）。</p><p>取值方面：取负值可减小间距，正值可增大间距；只支持固定单位数值（px、em等）。</p><pre><code class="language-css">p {
+  letter-spacing:3px;
+  word-spacing:6px;
+}</code></pre><p>假设文本是 YOU CAN，则结果（模拟）是:</p><pre><code class="language-text">Y   O   U      C   A   N</code></pre><h2 id="二-文本排版与样式">二、文本排版与样式</h2><p>text-indent、text-decoration、text-align 三个属性分别控制段首缩进、文本装饰、文本对齐。</p><h3 id="1-text-align">1、text-align</h3><p>规定文本对齐方式。left、right、center 均为常规参数，值得一提的是 text-align:justify，两端对齐，可有效减少文本的锯齿问题。</p><h3 id="2-text-indent">2、text-indent</h3><p>规定文本的段首缩进，值为固定单位数值（px、em等），代表缩进宽度。</p><h3 id="3-text-decoration">3、text-decoration</h3><p>规定了文本的装饰，包含下划线、上划线、删除线等主要样式。</p><ul><li><p>underline：下划线。</p></li><li><p>overline：上划线。</p></li><li><p>line-through：删除线。</p></li><li><p>none：无装饰。</p></li></ul><p>&lt;a&gt; 元素往往会带有默认的超链接下划线。想要取消这种样式，就可以使用 text-decoration:none 这一技巧。</p><h2 id="三-换行与空白">三、换行与空白</h2><p>white-space、overflow-wrap、word-break 决定了是否允许换行、单词太长无法换行时的行为、文本的截断位置。</p><h3 id="一-white-space">（一）white-space</h3><p>此属性决定了两个行为：是否 <strong>保留连续空白</strong>，以及是否允许正常换行。</p><h4 id="1-normal-下的状态">1、normal 下的状态</h4><p>HTML 默认会将文本节点中连续的空白合成为一个，文本换行理解为一个空白。例如：</p><pre><code class="language-html">&lt;p&gt;Hello         World!
+
+
+I love C   S   S.
+&lt;/p&gt;</code></pre><p>结果是：“Hello World! I love C S S.”。如果文本超过容器，则自动换行。</p><h4 id="2-其他属性下的状态">2、其他属性下的状态</h4><ul><li><p>nowrap 在基础属性上禁止了自动换行。</p></li><li><p>pre 则原样展示所有内容（连续空格、换行），换行由原始内容决定，不自动换行。</p></li><li><p>pre-wrap 在 pre 基础上允许换行。</p></li><li><p>pre-line 在基础属性上只保留了换行。</p></li><li><p>break-spaces 在基础属性上保留连续空白，并且将自动换行强制要求在空格处。</p></li></ul><h4 id="3-pre-的注意事项">3、pre 的注意事项</h4><pre><code class="language-html">    &lt;p style=&quot;white-space:pre&quot;&gt;
+          HELLO WORLD
+    &lt;/p&gt;</code></pre><p>结果是：</p><pre><code class="language-text">
+          HELLO WORLD
+  </code></pre><p>HTML 缩进会成为内容的一部分。</p><h3 id="二-overflow-wrap-以前的-word-wrap">（二）overflow-wrap（以前的 word-wrap）</h3><p>单词太长、无法正常换行时怎么办。</p><p>例如：一个 URL 是 https://example.com/verylonglonglonglonglongurl。它超出了容器的最大长度，一整行都塞不下，因此必须考虑在 “单词” 间进行中断，等等。</p><p>三个属性：</p><ul><li><p>normal 正常换行。</p></li><li><p>break-word 允许打断单词。例如 “Hel&lt;换行&gt;lo”。</p></li><li><p>anywhere 效果和 break-word 一致，但其产生的换行机会可以参与 min-content 的尺寸计算。</p></li></ul><p>注意：如果更高级的 white-space 规定了不能换行，且原内容中没有换行，则 overflow-wrap 是没有机会起作用的。</p><h3 id="三-word-break">（三）word-break</h3><p>允许在什么位置断开文本。</p><ul><li><p>normal	使用默认断词规则</p></li><li><p>break-all	允许在任意字符之间断开</p></li><li><p>keep-all	对中文、日文、韩文等使用更严格的断行规则</p></li></ul><p>它和 overflow-wrap 的区别是什么？</p>
         </article>
     </section>
     <footer id="about">
