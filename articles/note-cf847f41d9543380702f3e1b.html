@@ -118,7 +118,7 @@ Dog.prototype.bark = function () { console.log(`${this.name} 正在汪汪叫`); 
 
 const a = new Dog(&#39;Bob&#39;);
 a.bark();         // 正在汪汪叫
-a.eat();          // 正在吃东西</code></pre><p>这里有一个细节，定义 bark 方法必须放在 Object.create 语句的后面，否则会被新建的空对象清空。</p><p>注意：不可直接 Dog.prototype = Animal.prototype，否则两者会指向 “同一个对象”，使 Dog 的局部方法错误地升级为 Animal 的方法。</p><h2 id="四-借用构造函数">四、借用构造函数</h2><h3 id="一-如何借用">（一）如何借用</h3><p>上面，我们通过原型链实现了对象方法的继承。然而，在多级构造结构中，除了对象方法的继承外，我们往往还需要同类属性的复用。例如：</p><pre><code class="language-js">function Human(name,age) {}
+a.eat();          // 正在吃东西</code></pre><p>这里有一个细节，定义 bark 方法必须放在 Object.create 语句的后面，否则会被新建的空对象清空。</p><p>注意：不可直接 Dog.prototype = Animal.prototype，否则两者会指向 “同一个对象”，使 Dog 的局部方法错误地升级为 Animal 的方法。</p><p>此外，可以通过 Object.setPrototypeOf(obj, XXX.prototype) 来指定已有对象的原型。</p><h2 id="四-借用构造函数">四、借用构造函数</h2><h3 id="一-如何借用">（一）如何借用</h3><p>上面，我们通过原型链实现了对象方法的继承。然而，在多级构造结构中，除了对象方法的继承外，我们往往还需要同类属性的复用。例如：</p><pre><code class="language-js">function Human(name,age) {}
 function Teacher(name,age,rank)
 {
   this.name = name;

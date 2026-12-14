@@ -56,6 +56,7 @@
 <a class="tab tabH3" href="#%E4%B8%80-async-%E5%85%B3%E9%94%AE%E5%AD%97">（一）async 关键字</a>
 <a class="tab tabH3" href="#%E4%BA%8C-await-%E5%85%B3%E9%94%AE%E5%AD%97">（二）await 关键字</a>
 <a class="tab tabH3" href="#%E4%B8%89-%E7%BB%BC%E5%90%88%E8%BF%90%E7%94%A8">（三）综合运用</a>
+<a class="tab tabH3" href="#%E5%9B%9B-await-%E7%9A%84%E5%85%B6%E4%BB%96%E8%BF%90%E7%94%A8">（四）Await 的其他运用</a>
 <a class="tab tabH2" href="#%E4%B8%83-async-await-%E4%B8%AD%E9%94%99%E8%AF%AF%E7%9A%84%E5%A4%84%E7%90%86">七、Async/Await 中错误的处理</a>
 <a class="tab tabH3" href="#%E4%B8%80-async-await-%E5%AF%B9-promise-%E7%9A%84%E8%BD%AC%E5%8C%96">（一）Async/Await 对 Promise 的转化</a>
 <a class="tab tabH3" href="#%E4%BA%8C-%E4%BD%BF%E7%94%A8-try-catch-%E5%A4%84%E7%90%86%E9%94%99%E8%AF%AF">（二）使用 try-catch 处理错误</a>
@@ -63,23 +64,23 @@
 <a class="tab tabH4" href="#2-async-%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86">2、Async 错误处理</a>
 <a class="tab tabH4" href="#3-%E7%89%B9%E6%AE%8A%E6%83%85%E5%86%B5">3、特殊情况</a>
 <a class="tab tabH3" href="#%E4%B8%89-%E6%80%BB%E7%BB%93">（三）总结</a>
+<a class="tab tabH2" href="#%E5%85%AB-%E7%BB%BC%E5%90%88%E4%BD%BF%E7%94%A8%E5%BC%82%E6%AD%A5%E5%87%BD%E6%95%B0%E7%BC%96%E7%A8%8B">八、综合使用异步函数编程</a>
         </div>
         <div class="decorationLine"></div>
         <article class="main" aria-label="笔记正文">
-            <h2 id="一-同步和异步">一、同步和异步</h2><p>JS 中，任务的执行方式有<strong>同步</strong>（Synchronous）和<strong>异步</strong>（Asynchronous）两种：</p><ul><li><p>同步执行：前面的任务执行结束，才继续执行后面的任务；</p></li><li><p>异步执行：发起某项任务后，不必等待其完成，而可以继续执行下面的任务，<strong>完成后再回来处理该任务的结果</strong>。</p></li></ul><p>某些情况下同步执行并不合适。例如，同步执行 httpRequest 会卡住整个页面。</p><p>注意：异步不等于多线程执行。异步实现的是 <strong>并发</strong>，不是 <strong>并行</strong>；并发只是调度任务，异步允许程序在等待某个操作完成时继续执行其他任务，实现并发。只有在等待异步操作执行完成的时间中执行的另一个任务结束时，异步任务才能继续执行。（JavaScript 主线程上的代码通常仍然是单线程执行的，但宿主环境可以并行处理某些异步操作。）</p><h2 id="二-settimeout-函数">二、setTimeout 函数</h2><p>setTimeout 函数是一个基本异步函数，规定延迟一段时间再执行某函数，这段时间内先执行接下来的代码。</p><p>基本语法如下：</p><pre><code class="language-js">setTimeout(&lt;被调函数&gt;,&lt;时间&gt;);      // 时间的单位是 ms</code></pre><p>例如：</p><pre><code class="language-js">setTimeout(()=&gt;{
-  console.log(&#39;A&#39;);
-},1000);</code></pre><p>意思是执行到此语句后，延迟 1s 再在控制台打印 A。</p><p>另外，setTimeout 不是 JavaScript 基本语法，而是 NodeJS 和浏览器 API 提供的通用功能。</p><p>注意：由于异步执行是并发而非并行，setTimeout 并不保证被调函数的执行时间是规定的时间，setTimeout 中规定的时间只是一个 “最早运行时间”。例如：</p><pre><code class="language-js">setTimeout(()=&gt;{
-  console.log(&#39;A&#39;);
-},0);
+            <h2 id="一-同步和异步">一、同步和异步</h2><p>JS 中，任务的执行方式有<strong>同步</strong>（Synchronous）和<strong>异步</strong>（Asynchronous）两种：</p><ul><li><p>同步执行：前面的任务执行结束，才继续执行后面的任务；</p></li><li><p>异步执行：发起某项任务后，不必等待其完成，而可以继续执行下面的任务，<strong>完成后再回来处理该任务的结果</strong>。</p></li></ul><p>某些情况下同步执行并不合适。例如，同步执行 httpRequest 会卡住整个页面。</p><p>注意：异步不等于多线程执行。异步实现的是 <strong>并发</strong>，不是 <strong>并行</strong>；并发只是调度任务，异步允许程序在等待某个操作完成时继续执行其他任务，实现并发。只有在等待异步操作执行完成的时间中执行的另一个任务结束时，异步任务才能继续执行。（JavaScript 主线程上的代码通常仍然是单线程执行的，但宿主环境可以并行处理某些异步操作。）</p><h2 id="二-settimeout-函数">二、setTimeout 函数</h2><p>setTimeout 函数是一个基本异步函数，规定延迟一段时间再执行某函数，这段时间内先执行接下来的代码。</p><p>基本语法如下：</p><pre><code class="language-js">setTimeout(&lt;被调函数&gt;,&lt;时间&gt;);      // 时间的单位是 ms</code></pre><p>例如：</p><pre><code class="language-js">setTimeout(() =&gt; {
+  console.log(&quot;A&quot;);
+}, 1000);</code></pre><p>意思是执行到此语句后，延迟 1s 再在控制台打印 A。</p><p>另外，setTimeout 不是 JavaScript 基本语法，而是 NodeJS 和浏览器 API 提供的通用功能。</p><p>注意：由于异步执行是并发而非并行，setTimeout 并不保证被调函数的执行时间是规定的时间，setTimeout 中规定的时间只是一个 “最早运行时间”。例如：</p><pre><code class="language-js">setTimeout(() =&gt; {
+  console.log(&quot;A&quot;);
+}, 0);
 
-console.log(&#39;B&#39;);
+console.log(&quot;B&quot;);
 
-for(let i = 1; i &lt;= 1000000; i++)
-{
+for (let i = 1; i &lt;= 1000000; i++) {
   // 大量运算
 }
 
-console.log(&#39;C&#39;);</code></pre><p>即使 setTimeout 规定的时间为 0，其也不能打断后面的 for 循环。这段代码最后执行的结果是：</p><pre><code class="language-text">B
+console.log(&quot;C&quot;);</code></pre><p>即使 setTimeout 规定的时间为 0，其也不能打断后面的 for 循环。这段代码最后执行的结果是：</p><pre><code class="language-text">B
 C
 A</code></pre><p>定时器把 A 作为异步任务，然后先执行完 B、C ；之后才轮到 A。A 是以 setTimeout 异步方式声明的，因此会被往后排；定时器只规定了 JS 在多久后尝试执行它。</p><p>（这里 setTimeout、B、for 循环、C 属于同一个任务——模块主干代码自上而下的同步执行。）</p><h2 id="三-promise-对象及基本运用">三、Promise 对象及基本运用</h2><p>Promise 是 JavaScript 内置的对象，用于表示一个异步操作 <strong>最终 </strong>完成或失败的结果，它内部具有 Pending、Fulfilled、Rejected 三种状态。Promise 有些类似状态机，其状态改变时可以执行对应代码。异步函数可以绑定一个 Promise，然后通过改变 Promise 的状态来引发特定代码。</p><h3 id="一-构建-promise">（一）构建 Promise</h3><p>首先要使用 new 方法构造 Promise 对象：</p><pre><code class="language-js">const a = new Promise((resolve,reject)=&gt;{
   setTimeout(()=&gt;{
@@ -117,7 +118,7 @@ console.log(b);        // 2</code></pre><p>因此可以简写：</p><pre><code c
   .then(([r1,r2,r3])=&gt;{...});</code></pre><p>括号表示 [r1,r2,r3] 是回调函数的参数列表。箭头函数中，若传入的参数在形参位置即被解构，则不能省略参数列表的括号。</p><p>注意：只要有一个输入 Promise 被拒绝，Promise.all 返回的 Promise 就会被拒绝，其拒绝原因是首先被处理到的拒绝原因。</p><p>传入空数组会使 Promise.all 直接以空数组完成；数组内填入普通值，Promise.all 会将其视为以该值完成的 Fulfilled Promise。</p><p>Promise.all 只负责判断，不负责管理。Promise.all 变 Rejected 并不会导致剩下的 Promise 被停止；Promise.all 也不负责启动传入给它的 Promise，启动是另外进行的。</p><h3 id="二-promise-allsettled">（二）Promise.allSettled</h3><p>在 Promise.all 中，只要出现一个 Rejected Promise，Promise.all 就会变为 Rejected。如果我们只是希望统一处理各个异步操作，不希望一个异步操作的失败连累其他所有异步操作，则可以使用 Promise.allSettled。</p><p>Promise.allSettled 基本语法和 all 相同，但不会因为 Rejected Promise 而使自己变为 Rejected。正常使用情况下，Promise.allSettled 会<strong>等所有 Promise 都确定后再变为 fulfilled</strong>，并且输出一个对象数组，描述各个 Promise 的情况：</p><pre><code class="language-js">const p1 = Promise.resolve(100);
 const p2 = Promise.reject(100);
 
-Promise.allSettled([p1,p2]).then(result =&gt; console.log(result));</code></pre><p>输出是：</p><pre><code class="language-css">[
+Promise.allSettled([p1,p2]).then(result =&gt; console.log(result));</code></pre><p>输出是：</p><pre><code class="language-js">[
   { status:&#39;fulfilled&#39;,value:100 },
   { status:&#39;rejected&#39;,reason:100 }
 ]</code></pre><p>随后就可以根据对象的内容，分别对不同异步操作进行处理。对象数组中对象排列顺序仍然和 Promise 传入顺序一致。</p><p>Promise.allSettled、Promise.all 都可以收到传回的 Rejected Promise，使之沿 allSettled、all 的调用链被处理。</p><h3 id="三-promise-race-和-promise-any">（三）Promise.race() 和 Promise.any()</h3><p>假设我们需要从多个不同渠道执行同一操作（例如，从三个服务器获取同一张图片，谁先到就用谁的），就不必等待所有 Promise 均得出结果，只要一个 Promise 得出结果就可继续。这时，就需要使用 Promise.race()、Promise.any() 方法，其参数、回调函数传入值等规则和 Promise.all 一样。</p><h4 id="1-promise-race-取先得出结果的">1、Promise.race —— 取先得出结果的</h4><p>Promise.race 规定：哪个 Promise 先得出结果（从 Pending 变为 Rejected 或 Fulfilled），就采用哪个 Promise 的状态和结果继续（“竞速”）。</p><p>例如，下面的代码实现了 httpRequest 超时处理：</p><pre><code class="language-js">const a = fetch(url);
@@ -194,7 +195,10 @@ p.then(result =&gt; {
   console.log(result);
 }
 
-test();</code></pre><p>显然 async/await 更加直观。不过 async/await 并没有取代 Promise，而是建立在 Promise 之上的语法。两者可以混合使用。</p><h2 id="七-async-await-中错误的处理">七、Async/Await 中错误的处理</h2><p>Async/Await 是建立在 Promise 上的语法糖，它允许我们用 return、throw 关键字和普通函数错误处理机制 try-catch 等来自然地编写异步函数。</p><p>这就要涉及到 Rejected Promise、Promise 结果、promise.catch() 和 JS 异常、普通值、try-catch 错误处理机制之间的关系和转化。</p><h3 id="一-async-await-对-promise-的转化">（一）Async/Await 对 Promise 的转化</h3><p>注意：这里的转化指的是根据原值产生一个新值，不是改写原值。</p><p>对于 Async：</p><ul><li><p>Async 会将正常的 return 值（或无 return 时的 undefined）转化为以该值为结果的 Fulfilled Promise。</p></li><li><p>如果 return 的是一个 Promise，则 Async 返回的 Promise 会跟随该 Promise 的状态和结果。</p></li><li><p>若 Async 异步函数中抛出异常，则 Async 会将其转化为以该值为失败原因的 Rejected Promise。</p></li></ul><p>对于 Await：</p><ul><li><p>Await 会将其接到的 Fulfilled Promise 转化为普通值，其内容是 Promise 的结果。（如果接到普通值，就把它变成 Promise，再重新变回普通值。）</p></li><li><p>若 Await 接到了 Rejected Promise，则它会抛出异常。</p></li></ul><p>它们的规则和 promise.then 的规则是类似的，其实就是保留信息量的前提下把普通值封装为 Promise，或者把 Promise 拆为普通值。Rejected 和异常相互转换，Promise 的值和异常原因/普通值相互转换，万变不离其宗。</p><h3 id="二-使用-try-catch-处理错误">（二）使用 try-catch 处理错误</h3><p>promise.catch() 和 try...catch 很像，但前者处理的是 Promise 链式调用中传播的 Rejected Promise，而后者处理的是异常。借助 Async/Await 对 Promise 的转化，我们可以同时利用这两个方法来处理错误。</p><h4 id="1-await-错误处理">1、Await 错误处理</h4><p>先看一个出错场景：</p><pre><code class="language-js">async function test()
+test();</code></pre><p>显然 async/await 更加直观。不过 async/await 并没有取代 Promise，而是建立在 Promise 之上的语法。两者可以混合使用。</p><h3 id="四-await-的其他运用">（四）Await 的其他运用</h3><p>某些情况下，我们可能会因为微任务的调度顺序而达不到想要的异步结果。例如：</p><pre><code class="language-js">const data = getData();
+const name = getName();
+Promise.allSettled([data,name]).then(result =&gt; /* 省略相关业务代码、错误处理代码 */);
+await id = getId(name.value);</code></pre><p>这里 getId 会报错，因为 getName 这一异步操作要下一轮才求值，但本轮的 getId 就用了它。</p><p>为了解决这个问题，我们可以在 Promise.allSettled 前加上 await，这样就能保证 name 取到值后才轮到 getId 被调用。</p><h2 id="七-async-await-中错误的处理">七、Async/Await 中错误的处理</h2><p>Async/Await 是建立在 Promise 上的语法糖，它允许我们用 return、throw 关键字和普通函数错误处理机制 try-catch 等来自然地编写异步函数。</p><p>这就要涉及到 Rejected Promise、Promise 结果、promise.catch() 和 JS 异常、普通值、try-catch 错误处理机制之间的关系和转化。</p><h3 id="一-async-await-对-promise-的转化">（一）Async/Await 对 Promise 的转化</h3><p>注意：这里的转化指的是根据原值产生一个新值，不是改写原值。</p><p>对于 Async：</p><ul><li><p>Async 会将正常的 return 值（或无 return 时的 undefined）转化为以该值为结果的 Fulfilled Promise。</p></li><li><p>如果 return 的是一个 Promise，则 Async 返回的 Promise 会跟随该 Promise 的状态和结果。</p></li><li><p>若 Async 异步函数中抛出异常，则 Async 会将其转化为以该值为失败原因的 Rejected Promise。</p></li></ul><p>对于 Await：</p><ul><li><p>Await 会将其接到的 Fulfilled Promise 转化为普通值，其内容是 Promise 的结果。（如果接到普通值，就把它变成 Promise，再重新变回普通值。）</p></li><li><p>若 Await 接到了 Rejected Promise，则它会抛出异常。</p></li></ul><p>它们的规则和 promise.then 的规则是类似的，其实就是保留信息量的前提下把普通值封装为 Promise，或者把 Promise 拆为普通值。Rejected 和异常相互转换，Promise 的值和异常原因/普通值相互转换，万变不离其宗。</p><h3 id="二-使用-try-catch-处理错误">（二）使用 try-catch 处理错误</h3><p>promise.catch() 和 try...catch 很像，但前者处理的是 Promise 链式调用中传播的 Rejected Promise，而后者处理的是异常。借助 Async/Await 对 Promise 的转化，我们可以同时利用这两个方法来处理错误。</p><h4 id="1-await-错误处理">1、Await 错误处理</h4><p>先看一个出错场景：</p><pre><code class="language-js">async function test()
 {
   const result = await Promise.reject(100);
   return result;
@@ -217,7 +221,59 @@ test();</code></pre><p>如果不在函数内侧使用 try-catch，则 await 转�
 });</code></pre><p>所以说 Async/Await 和 Promise 不是对立关系，它们是一起作用的。</p><h4 id="3-特殊情况">3、特殊情况</h4><p>假如程序中有一个单独的异步函数：</p><pre><code class="language-js">async function test()
 {
   recordLog();
-}</code></pre><p>这个函数用于记录日志，因此不参与当前业务异步函数的 await 和 return。假如它出错变成了 Rejected Promise，由于它不会被 return，async 和它没有关系、处理不了它，test() 的结果会是 fulfilled Promise；它出错时是 Promise 而不是异常，在函数内用 try-catch 也不行。这时的解决方法是直接改成 recordLog().catch(error =&gt; {...}) 即可，不用想太多。</p><h3 id="三-总结">（三）总结</h3><div class="md-table"><table><thead><tr><th>操作</th><th>结果</th></tr></thead><tbody><tr><td><code>return 100</code>（async 内）</td><td>Fulfilled，结果 100</td></tr><tr><td><code>throw 100</code>（async 内）</td><td>Rejected，reason 为 100</td></tr><tr><td><code>await Promise.resolve(100)</code></td><td>取得普通值 100</td></tr><tr><td><code>await Promise.reject(100)</code></td><td>抛出数字 100</td></tr><tr><td><code>Promise.reject(100).catch(...)</code></td><td>接收数字 100</td></tr><tr><td><code>try { throw 100 } catch(e)</code></td><td>捕获数字 100</td></tr></tbody></table></div><p>（未完待续）</p>
+}</code></pre><p>这个函数用于记录日志，因此不参与当前业务异步函数的 await 和 return。假如它出错变成了 Rejected Promise，由于它不会被 return，async 和它没有关系、处理不了它，test() 的结果会是 fulfilled Promise；它出错时是 Promise 而不是异常，在函数内用 try-catch 也不行。这时的解决方法是直接改成 recordLog().catch(error =&gt; {...}) 即可，不用想太多。</p><h3 id="三-总结">（三）总结</h3><div class="md-table"><table><thead><tr><th>操作</th><th>结果</th></tr></thead><tbody><tr><td><code>return 100</code>（async 内）</td><td>Fulfilled，结果 100</td></tr><tr><td><code>throw 100</code>（async 内）</td><td>Rejected，reason 为 100</td></tr><tr><td><code>await Promise.resolve(100)</code></td><td>取得普通值 100</td></tr><tr><td><code>await Promise.reject(100)</code></td><td>抛出数字 100</td></tr><tr><td><code>Promise.reject(100).catch(...)</code></td><td>接收数字 100</td></tr><tr><td><code>try { throw 100 } catch(e)</code></td><td>捕获数字 100</td></tr></tbody></table></div><h2 id="八-综合使用异步函数编程">八、综合使用异步函数编程</h2><p>我们已经有了 async 用于定义异步函数，有了 await 用于等待异步函数求出结果，有了 Promise.all 等方法可以组合多个 Promise。这样，我们就可以组合使用它们，完成复杂的异步任务：</p><pre><code class="language-js">export async function loadProductPage(id) {
+    try {
+        showLoading();
+
+        const productTask = async function () {
+            let product;
+            try {
+                product = await getProduct(id);
+            }
+            catch (error) {
+                showProductError(error);
+                return;
+            }
+            renderProduct(product);
+
+            const [seller, recommendations] = await Promise.allSettled([getSeller(product.sellerId), getRecommendations(product.id)]);
+
+            if (seller.status === &#39;fulfilled&#39;) renderSeller(seller.value);
+            else showSellerUnavailable(seller.reason);
+
+            if (recommendations.status === &#39;fulfilled&#39;) renderRecommendations(recommendations.value);
+            else showRecommendationsUnavailable(recommendations.reason);
+        };
+
+        const commentsTask = async function () {
+            let comments;
+            try {
+                comments = await getComments(id);
+            }
+            catch (error) {
+                showCommentsUnavailable(error);
+                return;
+            }
+            renderComments(comments);
+        };
+
+        await Promise.allSettled([productTask(), commentsTask()]);
+    }
+    catch (error) {
+        console.log(&#39;出现一般错误！&#39;, error);
+    }
+    finally {
+        hideLoading();
+    }
+}</code></pre><p>上面的代码实现了如下顺序的异步操作：</p><pre><code class="language-js">        获取商品信息            获取评论
+        /        \
+    商家信息    商品推荐</code></pre><p>注意，在处理错误时，我们并未采用下面的写法：</p><pre><code class="language-js">try {
+  const product = await getProduct(id);
+  renderProduct(product);
+}
+catch (error) {
+  showProductError(error);
+}</code></pre><p>而是把 renderProduct() 移到了外边，再通过 return 使错误时 renderProduct() 不执行。</p><p>这是因为，如果把 renderProduct() 放到里面，如果它意外报错，错误会被误判为 ProductError，干扰排查。JS 建议我们将 try-catch 放在真正需要处理错误的地方，尽量把无关函数移出去，不要随便写包裹一大段内容的 try-catch，从而避免错误的误判。</p>
         </article>
     </section>
     <footer id="about">

@@ -81,31 +81,31 @@
 };
 const b = a;
 b.name = &#39;Steve&#39;;
-console.log(a === b); // true</code></pre><p>b = a 并没有创建一个新的对象。它做的是：读取变量 a 中的值，将这个值赋给变量 b。因为<strong>这个值代表一个对象</strong>，<strong>所以 a 和 b 最终关联到同一个对象</strong>，而不是两个对象。</p><p>还有一个要注意的细节，在 JS 中，定义对象时，属性是以<strong>逗号</strong>为分隔的，最后一个属性结尾带不带逗号都可以。</p><h2 id="二-对象的基础操作">二、对象的基础操作</h2><h3 id="一-读取和修改属性">（一）读取和修改属性</h3><h4 id="1-点语法">1、点语法</h4><p>可通过 object.key 来操作对象 object 下的 key 属性。注意点语法只支持<strong>常值</strong>，不支持变量。</p><pre><code class="language-js">const key = &#39;name&#39;;
+console.log(a === b); // true</code></pre><p>b = a 并没有创建一个新的对象。它做的是：读取变量 a 中的值，将这个值赋给变量 b。因为<strong>这个值代表一个对象</strong>，<strong>所以 a 和 b 最终关联到同一个对象</strong>，而不是两个对象。</p><p>还有一个要注意的细节，在 JS 中，定义对象时，属性是以<strong>逗号</strong>为分隔的，最后一个属性结尾带不带逗号都可以。</p><h2 id="二-对象的基础操作">二、对象的基础操作</h2><h3 id="一-读取和修改属性">（一）读取和修改属性</h3><h4 id="1-点语法">1、点语法</h4><p>可通过 <code>obj.key</code> 来操作对象 object 下的 key 属性。注意点语法只支持<strong>常值</strong>，不支持变量。</p><pre><code class="language-js">const key = &#39;name&#39;;
 console.log(a.key);             //输出的是 a.key 这个属性的内容，而不是 a.name</code></pre><h4 id="2-方括号语法">2、方括号语法</h4><p>方括号语法如下：</p><pre><code class="language-js">console.log(a[key]);            //输出的是 a.name 这个属性的内容
 console.log(a[&quot;name&quot;]);         //输出的是 a.name 这个属性的内容</code></pre><p>方括号语法支持变量作为属性（直接写变量就行）。如果需要使用常值读取对象属性，则需要字符串引号。</p><h3 id="二-添加属性">（二）添加属性</h3><pre><code class="language-js">const test = {
-  name: &quot;Alice&quot;,
+    name: &quot;Alice&quot;,
 }
-test.score = 90;</code></pre><p>直接为对象中不存在的属性赋值，就会为对象增加该属性（追加到结尾）。</p><p>这里还涉及到我们之前说的 “const 并不是只能定义常量”。const 只是使 test 不能重新绑定到新的对象，但允许对 test 已经绑定的<strong>现有对象</strong>的属性进行更改。</p><h3 id="三-删除属性">（三）删除属性</h3><p>可以使用 delete 删除已有属性（delete object.key）。例如：</p><pre><code class="language-js">const test = {
-  name: &quot;Alice&quot;,
-  score: 90
+test.score = 90;</code></pre><p>直接为对象中不存在的属性赋值，就会为对象增加该属性（追加到结尾）。</p><p>这里还涉及到我们之前说的 “const 并不是只能定义常量”。const 只是使 test 不能重新绑定到新的对象，但允许对 test 已经绑定的<strong>现有对象</strong>的属性进行更改。</p><h3 id="三-删除属性">（三）删除属性</h3><p>可以使用 delete 删除已有属性（<code>delete object.key</code>）。例如：</p><pre><code class="language-js">const test = {
+    name: &quot;Alice&quot;,
+    score: 90
 }
 delete test.score;
 console.log(test);      // { name:&quot;Alice&quot; }</code></pre><p>如果对象的一个属性不存在，则试图访问它时会返回 undefined。</p><h2 id="三-对象的方法">三、对象的方法</h2><h3 id="一-检查对象是否具有某属性">（一）检查对象是否具有某属性</h3><h4 id="1-in-运算符">1、in 运算符</h4><pre><code class="language-js">&quot;key&quot; in object</code></pre><p>例如：</p><pre><code class="language-js">const test = {
-  name: &quot;Alice&quot;
+    name: &quot;Alice&quot;
 }
-console.log(&quot;score&quot; in test)      // false</code></pre><p>in 语法还会检查对象的原型链，之后再说。</p><h4 id="2-hasown-方法">2、hasOwn() 方法</h4><p>基本方法如下：</p><pre><code class="language-js">Object.hasOwn(object,key);</code></pre><p>注意这里的 Object 是专有标识符，不是待查对象的名字，和 arr.includes() 等不同。</p><p>例如：</p><pre><code class="language-js">const test = {
-  name: &quot;Alice&quot;
+console.log(&quot;score&quot; in test)      // false</code></pre><p>in 语法还会检查对象的原型链，之后再说。</p><h4 id="2-hasown-方法">2、hasOwn() 方法</h4><p>基本方法如下：</p><pre><code class="language-js">Object.hasOwn(object, key);</code></pre><p>注意这里的 Object 是专有标识符，不是待查对象的名字，和 <code>arr.includes()</code> 等不同。</p><p>例如：</p><pre><code class="language-js">const test = {
+    name: &quot;Alice&quot;
 }
-console.log(Object.hasOwn(test,&quot;score&quot;))      // false</code></pre><p>此外也可以用 hasOwnProperty() 方法，这时点号前面是待查对象，例如：</p><pre><code class="language-js">console.log(test.hasOwnProperty(&quot;score&quot;))      // false</code></pre><p>细节：是 “score” 而不是 score，这里应当是属性名，而不是变量。</p><h3 id="二-对象-数组-转化方法">（二）对象=&gt;数组 转化方法</h3><p>下面所说的几个方法，可以转化对象，并且将其中的部分内容转为数组，稍后可以使用数组来处理数据。</p><p>下面的所有方法都只有一个参数 —— 需要转化的对象。下面的示例都使用此对象：</p><pre><code class="language-js">const student = {
+console.log(Object.hasOwn(test, &quot;score&quot;))      // false</code></pre><p>此外也可以用 <code>hasOwnProperty()</code> 方法，这时点号前面是待查对象，例如：</p><pre><code class="language-js">console.log(test.hasOwnProperty(&quot;score&quot;))      // false</code></pre><p>细节：是 “score” 而不是 score，这里应当是属性名，而不是变量。</p><h3 id="二-对象-数组-转化方法">（二）对象=&gt;数组 转化方法</h3><p>下面所说的几个方法，可以转化对象，并且将其中的部分内容转为数组，稍后可以使用数组来处理数据。</p><p>下面的所有方法都只有一个参数 —— 需要转化的对象。下面的示例都使用此对象：</p><pre><code class="language-js">const student = {
     name: &quot;Alice&quot;,
     age: 20,
     score: 95
-};</code></pre><h4 id="1-获取属性-object-keys">1、获取属性 —— Object.keys()</h4><p>可以将对象的所有属性名收集为一个新数组。例如：</p><pre><code class="language-js">console.log(Object.keys(student));        // [&quot;name&quot;,&quot;age&quot;,&quot;score&quot;]</code></pre><h4 id="2-获取属性值-object-values">2、获取属性值 —— Object.values()</h4><p>将对象的所有属性的内容收集为一个新数组。例如：</p><pre><code class="language-js">console.log(Object.values(student));      // [&quot;Alice&quot;,20,95]</code></pre><h4 id="3-获取键值对-object-entries">3、获取键值对 —— Object.entries()</h4><p>将对象转化为一个新数组，其元素是二维数组（[属性名, 属性值]）。例如：</p><pre><code class="language-js">console.log(Object.entries(student));</code></pre><p>结果如下：</p><pre><code class="language-json">[
-  [&quot;name&quot;,&quot;Alice&quot;],
-  [&quot;age&quot;,20],
-  [&quot;score&quot;,95]
-]</code></pre><p>注意：此种方法仍然是 “浅转化”，如果某对象的一个属性内容仍然是一个对象，则不会把这个对象也转为数组。</p><h3 id="三-遍历对象">（三）遍历对象</h3><p>数组可以使用 for of 语法来遍历，而对象可以使用 for in 语法遍历，操作方法类似。</p><pre><code class="language-js">const student = {
+};</code></pre><h4 id="1-获取属性-object-keys">1、获取属性 —— <code>Object.keys()</code></h4><p>可以将对象的所有属性名收集为一个新数组。例如：</p><pre><code class="language-js">console.log(Object.keys(student));        // [&quot;name&quot;,&quot;age&quot;,&quot;score&quot;]</code></pre><h4 id="2-获取属性值-object-values">2、获取属性值 —— <code>Object.values()</code></h4><p>将对象的所有属性的内容收集为一个新数组。例如：</p><pre><code class="language-js">console.log(Object.values(student));      // [&quot;Alice&quot;,20,95]</code></pre><h4 id="3-获取键值对-object-entries">3、获取键值对 —— <code>Object.entries()</code></h4><p>将对象转化为一个新数组，其元素是二维数组（[属性名, 属性值]）。例如：</p><pre><code class="language-js">console.log(Object.entries(student));</code></pre><p>结果如下：</p><pre><code class="language-json">[
+    [&quot;name&quot;, &quot;Alice&quot;],
+    [&quot;age&quot;, 20],
+    [&quot;score&quot;, 95]
+]</code></pre><p>注意：此种方法仍然是 “浅转化”，如果某对象的一个属性内容仍然是一个对象，则不会把这个对象也转为数组。</p><h3 id="三-遍历对象">（三）遍历对象</h3><p>数组可以使用 <code>for ... of</code> 语法来遍历，而对象可以使用 <code>for ... in</code> 语法遍历，操作方法类似。</p><pre><code class="language-js">const student = {
     name: &quot;Alice&quot;,
     age: 20,
     score: 95
@@ -118,20 +118,20 @@ for (const key in student) console.log(student[key]);</code></pre><p>要注意�
 const age = student.age;
 const score = student.score;</code></pre><p>JS 提供了一种快速方法，即解构对象，允许我们快速、批量将对象中的属性内容赋值给变量。语法如下：</p><pre><code class="language-js">const { name, age, score } = student;</code></pre><p>这样会创建 3 个变量 name、age、score，分别对应 student 的三个属性的内容。</p><p>注意：默认使用<strong>变量名</strong>来检索对象中的属性。如果变量名对应的属性不存在，则返回 undefined。例如：</p><pre><code class="language-js">const { name, score, age, grade } = student;
 console.log(grade);        // undefined
-console.log(score);        // 95</code></pre><h3 id="二-设置变量名-默认值">（二）设置变量名、默认值</h3><p>如果不想要使变量名 = 属性名，则可以使用 属性名:变量名 的写法（即“将属性A赋给变量M”）。下面是一个例子。</p><pre><code class="language-js">const { name:a, score:b, age:c } = student;
+console.log(score);        // 95</code></pre><h3 id="二-设置变量名-默认值">（二）设置变量名、默认值</h3><p>如果不想要使变量名 = 属性名，则可以使用 属性名:变量名 的写法（即“将属性A赋给变量M”）。下面是一个例子。</p><pre><code class="language-js">const { name: a, score: b, age: c } = student;
 console.log(b);            // 95</code></pre><p>这种写法是很常见的，因为很多对象可能都有相同的属性名，同时按变量名 = 属性名的方法解构可能会发生冲突。</p><p>如果要对多个对象使用相同方法解构，则可能出现某个对象没有某个属性的情况。这时，可以给该属性对应的变量取一个默认值。写法如下：</p><pre><code class="language-js">console.log(student.grade);    // undefined
-const { name:a, grade:b=0 } = student;
+const { name: a, grade: b = 0 } = student;
 console.log(b);                // 0</code></pre><p>当该属性返回 undefined（不是null，也不是NaN）时，JS 会将默认值赋给对应变量。</p><h3 id="三-嵌套解构">（三）嵌套解构</h3><p>如果对象的内容仍然具有对象，则可以嵌套解构，将子对象也解构出来。例如：</p><pre><code class="language-js">const student = {
-  name:&quot;Alice&quot;,
-  address:
-  {
-    city:&quot;Beijing&quot;,
-    street:&quot;Road 1&quot;
-  }
+    name: &quot;Alice&quot;,
+    address:
+    {
+        city: &quot;Beijing&quot;,
+        street: &quot;Road 1&quot;
+    }
 }</code></pre><p>如果要获得 name、street（分别赋给 nameCopy、streetCopy），可以这样写：</p><pre><code class="language-js">const {
-  name:nameCopy,
-  address: { street:streetCopy }
-} = student;</code></pre><p>注意：这样得不到 address。还有要注意的是，这样相当于是把属性名从 address: 变成了 address: { street }，因此如果变量想用别名，则应当加在子对象的 street 上。</p><h3 id="四-剩余属性">（四）剩余属性</h3><p>JS 的对象解构中，允许使用 “剩余属性” 方法，将剩下的属性都收集到一个新对象中，这有些类似于函数的 “剩余参数”。例如：</p><pre><code class="language-js">const { name, ...otherInfo } = student;
+    name: nameCopy,
+    address: { street: streetCopy }
+} = student;</code></pre><p>注意：这样得不到 address。还有要注意的是，这样相当于是把属性名从 <code>address:</code> 变成了 <code>address: { street }</code>，因此如果变量想用别名，则应当加在子对象的 street 上。</p><h3 id="四-剩余属性">（四）剩余属性</h3><p>JS 的对象解构中，允许使用 “剩余属性” 方法，将剩下的属性都收集到一个新对象中，这有些类似于函数的 “剩余参数”。例如：</p><pre><code class="language-js">const { name, ...otherInfo } = student;
 console.log(otherInfo);</code></pre><p>返回的内容是：</p><pre><code class="language-js">{
   age:20,
   score:95
@@ -143,22 +143,22 @@ const student = {
 };</code></pre><p>JS 的对象还支持使用变量名作为属性内容，方法就是使用<strong>方括号语法</strong>。根据字面量创建对象时，会读取变量的内容，然后将其作为属性名。</p><p>例如：</p><pre><code class="language-js">let p1 = &quot;name&quot;;
 let p2 = &quot;student&quot;;
 const student = {
-  [p1]:&quot;Alice&quot;,
-  [p2]:20
+    [p1]: &quot;Alice&quot;,
+    [p2]: 20
 };
 console.log(student.name);    // Alice
 p1 = &quot;score&quot;;
 console.log(student.name);    // Alice</code></pre><p>实际上方括号语法内是支持表达式运算的。例如，下面的写法是合法的：</p><pre><code class="language-js">const p1 = &quot;name&quot;;
 const student = {
-  [p1 + &quot;2&quot;]:&quot;Alice&quot;
+    [p1 + &quot;2&quot;]: &quot;Alice&quot;
 }
-console.log(student);          // { &quot;name2&quot;:&quot;Alice&quot; }</code></pre><p>实际上普通的方括号调用也支持这样的写法，例如 student[p1 + &quot;2&quot;]。</p><h3 id="二-对象的简写">（二）对象的简写</h3><p>如果我们想把几个变量放入一个对象，普通方法是这样的：</p><pre><code class="language-js">const name = &quot;Alice&quot;;
+console.log(student);          // { &quot;name2&quot;:&quot;Alice&quot; }</code></pre><p>实际上普通的方括号调用也支持这样的写法，例如 <code>student[p1 + &quot;2&quot;]</code>。</p><h3 id="二-对象的简写">（二）对象的简写</h3><p>如果我们想把几个变量放入一个对象，普通方法是这样的：</p><pre><code class="language-js">const name = &quot;Alice&quot;;
 const age = 20;
 const student = {
     name: name,
     age: age,
     grade: 10
-};</code></pre><p>很多情况下，变量名就是对变量内容的描述，例如 name = &quot;Alice&quot;，等等。使用普通方法，我们需要手动定义一个属性名，再引用变量作为属性的内容；如果我们想直接用变量名作为属性名，可以使用简化语法，直接将属性名及冒号省去不写，JS 会将变量名作为属性名使用。例如：</p><pre><code class="language-js">const student = {
+};</code></pre><p>很多情况下，变量名就是对变量内容的描述，例如 <code>name = &quot;Alice&quot;</code>，等等。使用普通方法，我们需要手动定义一个属性名，再引用变量作为属性的内容；如果我们想直接用变量名作为属性名，可以使用简化语法，直接将属性名及冒号省去不写，JS 会将变量名作为属性名使用。例如：</p><pre><code class="language-js">const student = {
     name,
     age,
     grade: 10
@@ -182,14 +182,14 @@ const person2 = {
     greet: person1.greet
 };
 person1.greet(); // Alice
-person2.greet(); // Bob</code></pre><p>person1.greet() 调用的是 person1 的 greet() 函数方法，因此 this 指向 person1，这是显然的。关键在 person2：虽然该函数是在 person1 中定义的，但改为 person2 调用后，this 就变成 person2 了。</p><p>注意：这里并不是 person2 通过 person1 调用了函数，而是 person2 直接调用了函数，因此调用该函数的对象就是 person2。这里还是要按 “引用” 的想法来思考：该函数并不是 person1 独有的，而是由 person2、person1 共同<strong>引用</strong>的，它同时是 person2、person1 的方法。</p><p>还可以得到一个引申结论：普通函数作为对象方法调用时，this 通常指向点号左边的对象。（说“普通函数”，是因为箭头函数不是这样的）</p><h4 id="2-对象方法提取为普通函数后-this-也会改变">2、对象方法提取为普通函数后，this 也会改变</h4><p>这是另外一个例子：</p><pre><code class="language-js">const person = {
+person2.greet(); // Bob</code></pre><p><code>person1.greet()</code> 调用的是 person1 的 greet() 函数方法，因此 this 指向 person1，这是显然的。关键在 person2：虽然该函数是在 person1 中定义的，但改为 person2 调用后，this 就变成 person2 了。</p><p>注意：这里并不是 person2 通过 person1 调用了函数，而是 person2 直接调用了函数，因此调用该函数的对象就是 person2。这里还是要按 “引用” 的想法来思考：该函数并不是 person1 独有的，而是由 person2、person1 共同<strong>引用</strong>的，它同时是 person2、person1 的方法。</p><p>还可以得到一个引申结论：普通函数作为对象方法调用时，this 通常指向点号左边的对象。（说“普通函数”，是因为箭头函数不是这样的）</p><h4 id="2-对象方法提取为普通函数后-this-也会改变">2、对象方法提取为普通函数后，this 也会改变</h4><p>这是另外一个例子：</p><pre><code class="language-js">const person = {
     name: &quot;Alice&quot;,
     greet: function() {
         console.log(this.name);
     }
 };
 const fun = person.greet;
-fun();         // undefined (严格模式)</code></pre><p>这个例子中，我们将 person 对象的 greet() 函数方法提取了出来，并且赋给了 fun。我们发现，调用 person.greet() 和调用 fun() 的 this 不同。</p><p>这仍然需要通过 “引用” 来解释。上面的行为实际上是把 person 对 greet() 的<strong>引用</strong>复制给了 fun，fun 独立持有了 greet() 函数的引用，因此 fun() 直接调用了 greet() 函数，不再需要经过 person 对象，this 自然就变成了 undefined（调用变成了普通函数调用）。</p><h4 id="3-嵌套对象-this-指向最近的一层对象">3、嵌套对象，this 指向最近的一层对象</h4><p>看看下面的情况：</p><pre><code class="language-js">const company = {
+fun();         // undefined (严格模式)</code></pre><p>这个例子中，我们将 person 对象的 greet() 函数方法提取了出来，并且赋给了 fun。我们发现，调用 <code>person.greet()</code> 和调用 fun() 的 this 不同。</p><p>这仍然需要通过 “引用” 来解释。上面的行为实际上是把 person 对 greet() 的<strong>引用</strong>复制给了 fun，fun 独立持有了 greet() 函数的引用，因此 fun() 直接调用了 greet() 函数，不再需要经过 person 对象，this 自然就变成了 undefined（调用变成了普通函数调用）。</p><h4 id="3-嵌套对象-this-指向最近的一层对象">3、嵌套对象，this 指向最近的一层对象</h4><p>看看下面的情况：</p><pre><code class="language-js">const company = {
     name: &quot;OpenAI&quot;,
     department: {
         name: &quot;Research&quot;,
@@ -213,13 +213,13 @@ person.greet(); // Alice</code></pre><p>这里箭头函数没有自己的 this�
 a.greet();</code></pre><p>拓展：如果把箭头函数改为普通函数，例如：</p><pre><code class="language-js">const person = {
     name: &quot;Alice&quot;,
     greet: function() {
-        const say = function () {
+        const say = function() {
             console.log(this.name);
         };
         say();
     }
 };
-person.greet();</code></pre><p>JS 会返回 TypeError，不会有正常输出。因为这里的 say() 函数是普通函数调用，虽然它有了 this，但它的 this 是 undefined，访问 undefined.name 会得到 TypeError。</p><p>再三强调：决定 this 的并不是 this 的位置（如函数嵌套关系等），或者说，this 是 “这个调用者” 而不是 “这个定义者”。从之前的例子很容易想到 this 指向的是它外面的那个对象，因而这里可能错误地认为子函数的 this 指向父函数。事实上，this 和函数的嵌套结构并没有关系！</p><h2 id="七-函数的-this-的重新指定">七、函数的 this 的重新指定</h2><pre><code class="language-js">function introduce() {
+person.greet();</code></pre><p>JS 会返回 TypeError，不会有正常输出。因为这里的 say() 函数是普通函数调用，虽然它有了 this，但它的 this 是 undefined，访问 <code>undefined.name</code> 会得到 TypeError。</p><p>再三强调：决定 this 的并不是 this 的位置（如函数嵌套关系等），或者说，this 是 “这个调用者” 而不是 “这个定义者”。从之前的例子很容易想到 this 指向的是它外面的那个对象，因而这里可能错误地认为子函数的 this 指向父函数。事实上，this 和函数的嵌套结构并没有关系！</p><h2 id="七-函数的-this-的重新指定">七、函数的 this 的重新指定</h2><pre><code class="language-js">function introduce() {
     console.log(`我是 ${this.name}`);
 }
 const person1 = { name: &quot;Alice&quot; };

@@ -24,9 +24,9 @@ setTimeout(<被调函数>,<时间>);      // 时间的单位是 ms
 例如：
 
 ```
-setTimeout(()=>{
-  console.log('A');
-},1000);
+setTimeout(() => {
+  console.log("A");
+}, 1000);
 ```
 
 意思是执行到此语句后，延迟 1s 再在控制台打印 A。
@@ -36,18 +36,17 @@ setTimeout(()=>{
 注意：由于异步执行是并发而非并行，setTimeout 并不保证被调函数的执行时间是规定的时间，setTimeout 中规定的时间只是一个 “最早运行时间”。例如：
 
 ```
-setTimeout(()=>{
-  console.log('A');
-},0);
+setTimeout(() => {
+  console.log("A");
+}, 0);
 
-console.log('B');
+console.log("B");
 
-for(let i = 1; i <= 1000000; i++)
-{
+for (let i = 1; i <= 1000000; i++) {
   // 大量运算
 }
 
-console.log('C');
+console.log("C");
 ```
 
 即使 setTimeout 规定的时间为 0，其也不能打断后面的 for 循环。这段代码最后执行的结果是：
@@ -227,7 +226,7 @@ Promise\.all 只负责判断，不负责管理。Promise\.all 变 Rejected 并�
 
 Promise\.allSettled 基本语法和 all 相同，但不会因为 Rejected Promise 而使自己变为 Rejected。正常使用情况下，Promise\.allSettled 会**等所有 Promise 都确定后再变为 fulfilled**，并且输出一个对象数组，描述各个 Promise 的情况：
 
-```
+```js
 const p1 = Promise.resolve(100);
 const p2 = Promise.reject(100);
 
@@ -236,7 +235,7 @@ Promise.allSettled([p1,p2]).then(result => console.log(result));
 
 输出是：
 
-```
+```js
 [
   { status:'fulfilled',value:100 },
   { status:'rejected',reason:100 }
@@ -465,6 +464,21 @@ test();
 
 显然 async/await 更加直观。不过 async/await 并没有取代 Promise，而是建立在 Promise 之上的语法。两者可以混合使用。
 
+### （四）Await 的其他运用
+
+某些情况下，我们可能会因为微任务的调度顺序而达不到想要的异步结果。例如：
+
+```js
+const data = getData();
+const name = getName();
+Promise.allSettled([data,name]).then(result => /* 省略相关业务代码、错误处理代码 */);
+await id = getId(name.value);
+```
+
+这里 getId 会报错，因为 getName 这一异步操作要下一轮才求值，但本轮的 getId 就用了它。
+
+为了解决这个问题，我们可以在 Promise\.allSettled 前加上 await，这样就能保证 name 取到值后才轮到 getId 被调用。
+
 ## 七、Async/Await 中错误的处理
 
 Async/Await 是建立在 Promise 上的语法糖，它允许我们用 return、throw 关键字和普通函数错误处理机制 try\-catch 等来自然地编写异步函数。
@@ -570,4 +584,78 @@ async function test()
 | `Promise.reject(100).catch(...)` | 接收数字 100 |
 | `try { throw 100 } catch(e)` | 捕获数字 100 |
 
-（未完待续）
+## 八、综合使用异步函数编程
+
+我们已经有了 async 用于定义异步函数，有了 await 用于等待异步函数求出结果，有了 Promise\.all 等方法可以组合多个 Promise。这样，我们就可以组合使用它们，完成复杂的异步任务：
+
+```
+export async function loadProductPage(id) {
+    try {
+        showLoading();
+
+        const productTask = async function () {
+            let product;
+            try {
+                product = await getProduct(id);
+            }
+            catch (error) {
+                showProductError(error);
+                return;
+            }
+            renderProduct(product);
+
+            const [seller, recommendations] = await Promise.allSettled([getSeller(product.sellerId), getRecommendations(product.id)]);
+
+            if (seller.status === 'fulfilled') renderSeller(seller.value);
+            else showSellerUnavailable(seller.reason);
+
+            if (recommendations.status === 'fulfilled') renderRecommendations(recommendations.value);
+            else showRecommendationsUnavailable(recommendations.reason);
+        };
+
+        const commentsTask = async function () {
+            let comments;
+            try {
+                comments = await getComments(id);
+            }
+            catch (error) {
+                showCommentsUnavailable(error);
+                return;
+            }
+            renderComments(comments);
+        };
+
+        await Promise.allSettled([productTask(), commentsTask()]);
+    }
+    catch (error) {
+        console.log('出现一般错误！', error);
+    }
+    finally {
+        hideLoading();
+    }
+}
+```
+
+上面的代码实现了如下顺序的异步操作：
+
+```js
+        获取商品信息            获取评论
+        /        \
+    商家信息    商品推荐
+```
+
+注意，在处理错误时，我们并未采用下面的写法：
+
+```js
+try {
+  const product = await getProduct(id);
+  renderProduct(product);
+}
+catch (error) {
+  showProductError(error);
+}
+```
+
+而是把 renderProduct\(\) 移到了外边，再通过 return 使错误时 renderProduct\(\) 不执行。
+
+这是因为，如果把 renderProduct\(\) 放到里面，如果它意外报错，错误会被误判为 ProductError，干扰排查。JS 建议我们将 try\-catch 放在真正需要处理错误的地方，尽量把无关函数移出去，不要随便写包裹一大段内容的 try\-catch，从而避免错误的误判。

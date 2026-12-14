@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>JS学习——第十四章 DOM 与浏览器 JS · TECH NOTES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/style2.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/fontawesome.css">
+    <link rel="stylesheet" href="../assets/css/code-theme.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+
+<body class="article-page">
+    <nav aria-label="主导航">
+        <a class="title" href="../index.html">TECH NOTES</a>
+        <form class="searchBar" role="search">
+            <input type="search" aria-label="搜索笔记" aria-controls="search-results" placeholder="搜索笔记" autocomplete="off" />
+            <button class="button" type="submit" aria-label="搜索" aria-controls="search-results" aria-expanded="false"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
+        </form>
+        <div class="desktop-links"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div>
+<details class="mobile-links"><summary class="navBtn">更多</summary><div class="mobile-menu"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div></details>
+    </nav>
+    <div class="searchContent" id="search-results" hidden>
+        <p class="searchStatus" role="status"></p>
+        <div class="searchItems" aria-label="搜索结果"></div>
+    </div>
+    <main>
+        <h1 class="title">JS学习——第十四章 DOM 与浏览器 JS</h1>
+        <div class="descriptions">
+            <img src="../assets/img/avatar.jpg" alt="" />
+            <p class="text">SuArch</p>
+        </div>
+    </main>
+    <section class="content">
+        <div class="aside">
+            <div class="title">当前目录</div>
+            <a class="tab tabH2" href="#%E4%B8%80-%E7%B1%BB%E6%95%B0%E7%BB%84%E5%AF%B9%E8%B1%A1%E5%8F%8A%E5%85%B6%E8%A1%8C%E4%B8%BA">一、类数组对象及其行为</a>
+<a class="tab tabH3" href="#%E4%B8%80-%E7%B1%BB%E6%95%B0%E7%BB%84%E5%AF%B9%E8%B1%A1">（一）类数组对象</a>
+<a class="tab tabH3" href="#%E4%BA%8C-%E8%BF%AD%E4%BB%A3%E5%92%8C%E6%9E%9A%E4%B8%BE">（二）迭代和枚举</a>
+<a class="tab tabH2" href="#%E4%BA%8C-dom-%E5%8F%8A-dom-%E5%AF%B9%E8%B1%A1%E8%8E%B7%E5%8F%96">二、DOM 及 DOM 对象获取</a>
+<a class="tab tabH3" href="#%E4%B8%80-dom">（一）DOM</a>
+<a class="tab tabH3" href="#%E4%BA%8C-%E8%8E%B7%E5%8F%96-dom-%E5%AF%B9%E8%B1%A1">（二）获取 DOM 对象</a>
+<a class="tab tabH4" href="#1-getelement-s-%E7%B3%BB%E5%88%97%E6%96%B9%E6%B3%95">1、getElement(s) 系列方法</a>
+<a class="tab tabH4" href="#2-%E5%80%9F%E7%94%A8-css-%E9%80%89%E6%8B%A9%E5%99%A8">2、借用 CSS 选择器</a>
+<a class="tab tabH4" href="#3-%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%B3%95%E7%9A%84%E5%8C%BA%E5%88%AB">3、两种方法的区别</a>
+<a class="tab tabH4" href="#4-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">4、注意事项</a>
+<a class="tab tabH3" href="#%E4%B8%89-%E4%BB%8E%E5%B7%B2%E6%9C%89-dom-%E5%85%83%E7%B4%A0%E8%8E%B7%E5%8F%96%E6%96%B0%E5%85%83%E7%B4%A0">（三）从已有 DOM 元素获取新元素</a>
+<a class="tab tabH4" href="#1-%E6%A0%B9%E6%8D%AE%E6%96%B9%E4%BD%8D%E8%8E%B7%E5%8F%96">1、根据方位获取</a>
+<a class="tab tabH4" href="#2-%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95%E8%8E%B7%E5%8F%96">2、使用方法获取</a>
+<a class="tab tabH2" href="#%E4%B8%89-%E8%8E%B7%E5%8F%96%E5%92%8C%E4%BF%AE%E6%94%B9-dom-%E5%AF%B9%E8%B1%A1%E7%9A%84%E6%96%87%E6%9C%AC%E5%86%85%E5%AE%B9">三、获取和修改 DOM 对象的文本内容</a>
+<a class="tab tabH3" href="#%E4%B8%80-textcontent">（一）textContent</a>
+<a class="tab tabH4" href="#1-%E8%AF%BB%E5%8F%96%E6%96%87%E6%9C%AC%E8%8A%82%E7%82%B9">1、读取文本节点</a>
+<a class="tab tabH4" href="#2-%E4%BF%AE%E6%94%B9%E6%96%87%E6%9C%AC%E8%8A%82%E7%82%B9">2、修改文本节点</a>
+<a class="tab tabH3" href="#%E4%BA%8C-innerhtml">（二）innerHTML</a>
+<a class="tab tabH3" href="#%E4%B8%89-innertext">（三）innerText</a>
+<a class="tab tabH2" href="#%E5%9B%9B-%E8%8E%B7%E5%8F%96%E5%92%8C%E4%BF%AE%E6%94%B9-dom-%E5%AF%B9%E8%B1%A1%E7%9A%84-html-%E5%B1%9E%E6%80%A7">四、获取和修改 DOM 对象的 HTML 属性</a>
+<a class="tab tabH3" href="#%E4%B8%80-attribute-%E7%B3%BB%E5%88%97%E6%96%B9%E6%B3%95">（一）Attribute 系列方法</a>
+<a class="tab tabH3" href="#%E4%BA%8C-%E7%9B%B4%E6%8E%A5%E4%BB%8E-dom-%E8%AE%BF%E9%97%AE-html-%E5%B1%9E%E6%80%A7">（二）直接从 DOM 访问 HTML 属性</a>
+<a class="tab tabH4" href="#1-dataset-%E5%B1%9E%E6%80%A7">1、dataset 属性</a>
+<a class="tab tabH4" href="#2-classname-%E5%B1%9E%E6%80%A7">2、className 属性</a>
+<a class="tab tabH4" href="#3-disabled-%E5%B8%83%E5%B0%94%E5%B1%9E%E6%80%A7">3、disabled 布尔属性</a>
+<a class="tab tabH3" href="#%E4%B8%89-dom-%E5%B1%9E%E6%80%A7%E5%92%8C-html-%E5%B1%9E%E6%80%A7%E7%9A%84%E5%8C%BA%E5%88%AB">（三）DOM 属性和 HTML 属性的区别</a>
+<a class="tab tabH2" href="#%E4%BA%94-%E8%8E%B7%E5%8F%96%E5%92%8C%E4%BF%AE%E6%94%B9-dom-%E5%85%83%E7%B4%A0%E7%9A%84%E6%A0%B7%E5%BC%8F">五、获取和修改 DOM 元素的样式</a>
+<a class="tab tabH3" href="#%E4%B8%80-classlist-%E5%B1%9E%E6%80%A7">（一）classList 属性</a>
+<a class="tab tabH3" href="#%E4%BA%8C-style-%E5%B1%9E%E6%80%A7">（二）style 属性</a>
+<a class="tab tabH4" href="#1-%E5%9F%BA%E6%9C%AC%E6%96%B9%E6%B3%95">1、基本方法</a>
+<a class="tab tabH4" href="#2-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">2、注意事项</a>
+<a class="tab tabH2" href="#%E5%85%AD-%E8%8E%B7%E5%8F%96%E5%92%8C%E4%BF%AE%E6%94%B9-dom-%E5%85%83%E7%B4%A0%E7%9A%84%E6%96%B9%E4%BD%8D%E5%92%8C%E5%87%A0%E4%BD%95%E5%B1%9E%E6%80%A7">六、获取和修改 DOM 元素的方位和几何属性</a>
+        </div>
+        <div class="decorationLine"></div>
+        <article class="main" aria-label="笔记正文">
+            <h2 id="一-类数组对象及其行为">一、类数组对象及其行为</h2><h3 id="一-类数组对象">（一）类数组对象</h3><p>浏览器 JS 会涉及很多类数组对象，因此需要提前介绍。</p><p>类数组对象是 JS 中的一类数据结构（不是一种单独的数据类型），它具有某些数组的特性，但并不是数组。</p><p>例如，类数组对象往往可以通过下标访问内容，也可以求 length：</p><pre><code class="language-html">&lt;div class=&quot;button&quot;&gt;确定&lt;/div&gt;
+&lt;div class=&quot;button&quot;&gt;取消&lt;/div&gt;</code></pre><pre><code class="language-js">const a = document.getElementsByClassName(&#39;button&#39;);      // 类数组对象
+console.log(a[1]);            // 输出 &lt;div class=&quot;button&quot;&gt;取消&lt;/div&gt;
+console.log(a.length);        // 输出 2</code></pre><p>但类数组对象不是数组，原型链上没有 <code>Array.prototype</code>，因此无法使用数组的方法：</p><pre><code class="language-js">console.log(a.map(...));      // TypeError</code></pre><p>有的类数组对象还有自己的方法，例如  <code>button.classList</code> 具有 add 和 remove 方法。</p><p>下面是一个简单的类数组对象：</p><pre><code class="language-js">const a = {
+    0: &quot;Apple&quot;,
+    1: &quot;Banana&quot;,
+    length: 2
+};
+</code></pre><p>如果想要对类数组使用数组方法，可以使用 <code>Array.from()</code> 转化，也可以直接为其设置原型链为 <code>Array.prototype</code>（但仅供教学了解，不建议这么用，可能出问题）。</p><pre><code class="language-js">Object.setPrototype(a, Array.prototypeOf);
+console.log(a.map(item =&gt; &quot;1&quot;));    // [&quot;1&quot;,&quot;1&quot;]</code></pre><p>类数组为 JS 提供了多样的数据结构和对象方法，能够方便我们做一些操作。</p><h3 id="二-迭代和枚举">（二）迭代和枚举</h3><p>JS 中有两种遍历：迭代（Iteration）和枚举（Enumeration）。</p><ul><li><p>迭代：<strong>按照一个对象定义的规则，依次取得一系列值。</strong>通常通过迭代协议（<code>Symbol.iterator</code>）实现，我们也可以自行设计迭代器来决定迭代规则。</p></li><li><p>枚举：将对象中符合条件的可枚举属性取出来，通常获取的是 <strong>属性名</strong>，也可以通过 <code>Object.values</code> 等方法获取属性值。</p></li></ul><p>迭代和枚举很像，但不完全相同。<strong>所有 JS 对象都可使用枚举方法</strong>（对象中 <code>enumerable</code> 标志为 false 的属性不会被枚举出来，但不影响对象本身可使用枚举方法），但不是所有类数组对象都能迭代。数组可以迭代，而一些对象是不可迭代的。</p><p>几种常见的枚举和迭代方法：</p><ul><li><p>枚举：<code>{...a}</code>（对象字面量展开）、<code>for ... in</code>、<code>Object.keys/values/entries()</code>。</p></li><li><p>迭代：<code>[...a]</code>（数组字面量展开）、<code>for ... of</code>、<code>forEach</code> 等数组方法。</p></li></ul><p>例如：</p><pre><code class="language-js">const a = {
+    0: &quot;Apple&quot;,
+    1: &quot;Banana&quot;,
+    length: 2
+};
+
+[...a];          // TypeError
+Array.from(a).forEach(item =&gt; console.log(item));      // &quot;Apple&quot;,&quot;Banana&quot; 迭代
+for (const item in a) { console.log(item); }            // &quot;0&quot;,&quot;1&quot;,&quot;length&quot; 枚举</code></pre><p>当然，也有部分特殊的类数组对象支持迭代。从更高级的 JS 知识来解释，对象想要支持迭代，需要专门定义迭代器；数组等自带迭代器，而普通对象默认没有，需要手动设置。</p><h2 id="二-dom-及-dom-对象获取">二、DOM 及 DOM 对象获取</h2><h3 id="一-dom">（一）DOM</h3><p>浏览器为 JS 提供了很多 API，例如 document（管理 DOM）、window（管理浏览器窗口）、localStorage（管理本地存储数据）；其中DOM（Document Object Model，<strong>文档对象模型</strong>）是一种将 HTML 网页文档表示为对象树的模型。浏览器提供了一套 DOM API，让 JavaScript 等程序可以访问和修改文档。</p><p>我们往往将 DOM 称作 DOM 树：</p><pre><code class="language-js">Document
+   └── html
+       ├── head
+       |    └── title
+       |         └── &quot;My Website&quot;
+       └── body
+            └── h1
+                 └── &quot;Hello World&quot;
+</code></pre><p>DOM 中有多种节点对象，比较重要的是三种：Document 整个文档、Element 元素节点、Text 文本节点。</p><p>JS 可以通过浏览器 API 获取 DOM 对象（它们指向 DOM 中的各个元素），然后对这些对象进行修改。浏览器会根据 JS 的改动修改 DOM，从而动态改变当前页面。DOM 对象一般具有 textContent（元素内的文本节点）、style（内联 CSS 样式）、classList（class 属性）等属性。</p><h3 id="二-获取-dom-对象">（二）获取 DOM 对象</h3><p>JS 提供了几种主要方法，用于获取 DOM 对象。</p><h4 id="1-getelement-s-系列方法">1、getElement(s) 系列方法</h4><p>DOM 中的 document 对象可以直接在浏览器 JS 中使用，其包含三个方法：<code>getElementById</code>、<code>getElementsByClassName</code>、<code>getElementsByTagName</code>，分别可以使用 id、class 名、HTML 标签名来获取 DOM 元素。例如：</p><pre><code class="language-html">&lt;div id=&quot;a&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const a = document.getElementsByTagName(&#39;div&#39;)[0];
+const b = document.getElementById(&#39;a&#39;);</code></pre><p>TagName、ClassName 获取的都是类数组，按 DOM 中自上而下的顺序排序；Id 直接返回一个 DOM 元素，找不到则返回 null。</p><h4 id="2-借用-css-选择器">2、借用 CSS 选择器</h4><p>可以使用 document 的 <code>querySelector</code>、<code>querySelectorAll</code> 加 CSS 选择器来选择元素。前者选中第一个出现的元素，后者选中所有元素，并且构成一个 NodeList。</p><p>例如：</p><pre><code class="language-html">&lt;div data-type=&quot;true&quot; class=&quot;hello&quot;&gt;&lt;/div&gt;
+&lt;div data-type=&quot;false&quot; class=&quot;hello&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">document.querySelector(&quot;[data-type=&#39;true&#39;]&quot;);
+document.querySelectorAll(&quot;.hello&quot;);</code></pre><h4 id="3-两种方法的区别">3、两种方法的区别</h4><p>CSS 选择器方法取到的是 NodeList，而 getElements 取到的是 HTMLCollection。</p><ul><li><p>NodeList 是 DOM 节点列表，包括元素、文本节点等，有动态也有静态的，这里是静态的；静态 NodeList 取得后不会自动更新，不会同步后面 DOM 的新变更。</p></li><li><p>HTMLCollection 是 HTML 文档集合，包括元素节点。它是实时动态的，会随着 DOM 的动态更新而更新。</p></li><li><p>NodeList 和 HTMLCollection 都是类数组对象，但它们都实现了迭代协议，是可迭代的（可使用如 for ... of、数组展开语法），但不能使用数组语法（如 forEach）。</p></li></ul><p>DOM、NodeList 变动后，原来引用的元素仍然能正常引用，不会因为它的位置变了就失效；JS 绑定的是元素，不是元素的位置，只是绑定时需要临时通过位置来找到这个元素。即便元素被删除，原有引用仍然能正常使用，只是它指向的元素已经是一个脱离了 DOM 的元素，暂时已经没有了意义（后面还能加回去）。</p><p>如果要对 DOM 元素进行遍历，又要对 DOM 元素进行删改，可能会因为删改影响动态 HTMLCollection 的 length 而导致意外情况。例如：</p><pre><code class="language-js">// 借用数组字面量表示法，假设 a 是 [&quot;div1&quot;,&quot;div2&quot;] 这样一个动态 HTMLCollection 类数组
+for (let i = 0; i &lt; a.length; i++) {
+    a[i].remove();
+}
+console.log(a);        // [&quot;div2&quot;]</code></pre><p>当 div1 被移除后，<code>a.length</code> 变为 1，for 循环条件不符合、退出循环，导致 div2 被漏删。这时可以先把动态 HTMLCollection 转化为静态数组（使用 <code>Array.from</code> 方法），再做更改。</p><pre><code class="language-js">Array.from(a).forEach(item =&gt; item.remove());</code></pre><h4 id="4-注意事项">4、注意事项</h4><p>无论是 getElement(s) 还是借用 CSS 选择器，浏览器都并不保证能找到对象，因此最好先判断元素是否存在，再使用它们。</p><pre><code class="language-js">const a = document.getElementById(&#39;topicA&#39;);
+if (a !== null) {
+    // 业务代码
+}</code></pre><h3 id="三-从已有-dom-元素获取新元素">（三）从已有 DOM 元素获取新元素</h3><p>如果已经有一个 DOM 元素，可以使用一系列方法，根据该元素与其他元素的空间位置来获取其他元素。</p><h4 id="1-根据方位获取">1、根据方位获取</h4><p>主要包括几个方法：</p><ul><li><p><code>.children</code>  返回 <strong>直接子元素 </strong>的 NodeList。</p></li><li><p><code>.childNodes</code>  返回所有 <strong>子节点 </strong>的 NodeList。</p></li><li><p><code>.parentNode</code> 返回父节点，可能是 document、元素等</p></li><li><p><code>.firstChild</code> 或 <code>.lastChild</code> 返回第一个/最后一个子节点。</p></li></ul><p>例如：</p><pre><code class="language-html">&lt;div id=&quot;test&quot;&gt;
+    &lt;span&gt;Hello&lt;/span&gt;
+    &lt;span&gt;World&lt;/span&gt;
+&lt;/div&gt;</code></pre><pre><code class="language-js">test.children[1].textContent = &quot;JavaScript&quot;;
+</code></pre><p>第二个 span 的内容会变为 JavaScript。</p><h4 id="2-使用方法获取">2、使用方法获取</h4><p>使用方法实际上就是 getElement(s) 和借用 CSS 选择器系列的方法，只是其前缀对象不再是 document，而是其他 DOM 对象；这样，这些选择方法就只会作用于该 DOM 对象的下级。</p><pre><code class="language-js">test.getElementsByTag(&#39;span&#39;);        // 获得 test 下的两个 span 元素，并构成一个类数组</code></pre><p>此外，还有一个 <code>.closest()</code> 方法，同样借用 CSS 选择器，会从自己开始，<strong>向上</strong> 选中离该元素最近的符合选择器条件的元素。</p><pre><code class="language-html">&lt;div class=&quot;A&quot; id=&quot;C&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;A&quot; id=&quot;D&quot;&gt;
+    &lt;div id=&quot;test&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre><pre><code class="language-js">test.closest(&quot;.A&quot;);            // 选中 id 为 D 的元素</code></pre><p>之前讲的两种获取元素的方法（getElement(s) 等等），实际上就是在 document 这一根级 DOM 对象出发寻找其下级元素。</p><h2 id="三-获取和修改-dom-对象的文本内容">三、获取和修改 DOM 对象的文本内容</h2><p>得到 DOM 对象后，就可以通过改变它们来改变页面了。这一节先修改最基本的文本内容。</p><p>DOM 对象有 textContent 和 innerHTML 两个属性，分别对应着其中的文本节点和 HTML 内容。（为了描述方便，下面全部省略 <code>const test = document.getElementById(&#39;test&#39;)</code>。）</p><h3 id="一-textcontent">（一）textContent</h3><h4 id="1-读取文本节点">1、读取文本节点</h4><p>test.textContent 可读取 DOM 对象内的文本节点，并且返回纯文本。如果该元素有后代文本节点，会选中所有后代文本节点。</p><pre><code class="language-html">&lt;div id=&quot;test&quot;&gt;
+    Hello
+    &lt;span&gt;World&lt;/span&gt;
+&lt;/div&gt;</code></pre><pre><code class="language-js">console.log(test.textContent);        // 输出 &quot;\n    Hello\n    World\n&quot;</code></pre><p>textContent 会忽略 HTML 标签，同时原样保留原有的换行、空格等。</p><h4 id="2-修改文本节点">2、修改文本节点</h4><p>如果修改 <code>test.textContent</code>，HTML 会将该 DOM 元素的 HTML 标签内的所有内容替换为该文本。例如：</p><pre><code class="language-html">&lt;div id=&quot;test&quot;&gt;
+    Hello
+    &lt;span&gt;World&lt;/span&gt;
+&lt;/div&gt;</code></pre><pre><code class="language-js">test.textContent = &quot;JavaScript&quot;;                  // 结果是 &lt;div id=&quot;test&quot;&gt;JavaScript&lt;/div&gt;</code></pre><p>如果传入 HTML 标签，会发生转义：</p><pre><code class="language-js">test.textContent = &quot;&lt;span&gt;Hello!&lt;/span&gt;&quot;;         // 保存的确实是 &lt;span&gt;Hello!&lt;/span&gt;，但浏览器显示时会将其转义为 &amp;lt;span&amp;gt;Hello!&amp;lt;/span&amp;gt;</code></pre><h3 id="二-innerhtml"><strong>（二）</strong><strong>innerHTML</strong></h3><p>textContent 会将其内容解析为文本，HTML 标签会被转义。如果想让内容被解析为 HTML 标签，可以使用 <code>test.innerHTML</code>。</p><p>innerHTML 会原样读取 DOM 元素的 HTML 标签内的所有内容：</p><pre><code class="language-html">&lt;div id=&quot;test&quot;&gt;&lt;span&gt;Hello&lt;/span&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">console.log(test.innerHTML);                        // &quot;&lt;span&gt;Hello&lt;/span&gt;&quot;</code></pre><p>同样也可以直接设置内容，原有内容也会被全部覆盖：</p><pre><code class="language-js">test.innerHTML = &#39;&lt;div&gt;JavaScript&lt;/div&gt;&#39;;           // &lt;div id=&quot;test&quot;&gt;&lt;div&gt;JavaScript&lt;/div&gt;&lt;/div&gt;</code></pre><p>使用 innerHTML 需要小心 XSS 攻击。</p><h3 id="三-innertext">（三）innerText</h3><p>innerText 和 textContent 类似，但会考虑 CSS 样式造成的影响。例如，一个 <code>display:none</code> 的 p 元素，其文本内容不会被 innerText 获取，但可被 textContent 获取。</p><h2 id="四-获取和修改-dom-对象的-html-属性">四、获取和修改 DOM 对象的 HTML 属性</h2><p>例如，有一个 DOM 元素：</p><pre><code class="language-html">&lt;img id=&quot;test&quot; src=&quot;./img/1.png&quot; height=&quot;100&quot; /&gt;</code></pre><p>这个元素有 id、src 和 height 三个 HTML 属性，它们可以被 JS 获取和修改。DOM 对象提供了 getAttribute、setAttribute 两个方法，用于读取和修改 HTML 属性。</p><h3 id="一-attribute-系列方法">（一）Attribute 系列方法</h3><p>Attribute 系列方法可以获得和管理 DOM 元素的属性，主要有四个方法：</p><ul><li><p><code>.getAttribute(&#39;属性&#39;)</code> 返回属性内容 <strong>字符串</strong>（需要数字时可使用 <code>Number()</code> 转换）；不存在则返回 null。</p></li><li><p><code>.setAttribute(&#39;属性&#39;,&#39;内容&#39;)</code> 设置属性内容。</p></li><li><p><code>.removeAttribute(&#39;属性&#39;)</code> 移除属性。</p></li><li><p><code>.hasAttribute(&#39;属性&#39;)</code> 检查属性是否存在，返回布尔值。</p></li></ul><p>例如：</p><pre><code class="language-js">console.log(test.getAttribute(&#39;id&#39;));                        // test
+test.setAttribute(&#39;id&#39;, &#39;picture&#39;);
+test.removeAttribute(&#39;id&#39;);
+console.log(test.hasAttribute(&#39;id&#39;));         // false</code></pre><p>显然，移除原有属性的 id=&quot;test&quot; 并不会使 test 失去对该 DOM 元素的引用。</p><h3 id="二-直接从-dom-访问-html-属性">（二）直接从 DOM 访问 HTML 属性</h3><p>对于标准 HTML 属性，浏览器会直接将其映射到 DOM 元素的属性上。例如 <code>test.href</code>、<code>test.id</code>、<code>test.className</code> 等。</p><pre><code class="language-html">&lt;button id=&quot;test&quot; class=&quot;btn active&quot; data-type=&quot;continue&quot; disabled&gt;&lt;/button&gt;</code></pre><p>以上面的 HTML 代码为例，有几种值得先介绍一下的属性：</p><h4 id="1-dataset-属性">1、dataset 属性</h4><p>HTML-5 支持自定义属性，标准自定义属性由 <code>data-</code> 开头。JS 会将所有 data- 属性取 “-” 后面的文字，全部放入 dataset 对象之中。例如：</p><pre><code class="language-js">console.log(test.dataset.type);        // 输出 continue
+test.dataset.type = &quot;next&quot;;            // data-type=&quot;next&quot;</code></pre><p>返回的属性内容都是字符串。若要作为数字使用，可使用 <code>Number()</code>。</p><h4 id="2-classname-属性">2、className 属性</h4><p>可以直接使用 <code>test.className</code> 取得 class 属性的内容（返回一个字符串）。</p><pre><code class="language-js">console.log(test.className);        // &quot;btn active&quot;</code></pre><h4 id="3-disabled-布尔属性">3、disabled 布尔属性</h4><p>HTML disabled 属性规定组件是否被禁用。只要存在 disabled 属性，组件就会被禁用；可通过移除/添加 disabled 属性来解禁/禁用。设置 disabled 属性的内容是无效的。</p><pre><code class="language-js">test.setAttribute(&#39;disabled&#39;,&#39;false&#39;);        // disabled=&quot;false&quot;, disabled 仍然存在，按钮仍然被禁用
+test.removeAttribute(&#39;disabled&#39;);             // 按钮被启用</code></pre><p>也可以使用 DOM 元素属性 <code>test.disabled</code>：</p><pre><code class="language-js">test.disabled = false;            // 不是 &quot;false&quot;，因为 Boolean(&quot;false&quot;) == true</code></pre><h3 id="三-dom-属性和-html-属性的区别">（三）DOM 属性和 HTML 属性的区别</h3><p>DOM 属性和 HTML 属性相似，但实际上两者并不一致。例如：</p><pre><code class="language-html">&lt;input id=&quot;test&quot; value=&quot;Alice&quot; /&gt;</code></pre><p>这里的 value 是输入框中的预填内容。如果用户不作操作，<code>test.value</code> 等于 <code>test.getAttribute(&#39;value&#39;)</code>。但是如果用户把输入框中内容改为 “Bob”，则情况会变为：</p><ul><li><p><code>test.value</code> 返回 Bob，因为它反应的是 DOM 元素的实时实际状态。</p></li><li><p><code>test.getAttribute(&#39;value&#39;)</code>  返回 Alice，因为它读取的是 HTML 标签中 value 属性的内容，而不是 DOM 元素的实际内容。</p></li></ul><p>再比如 href 属性：</p><pre><code class="language-html">&lt;a id=&quot;test&quot; href=&quot;/product.html&quot;&gt;&lt;/a&gt;</code></pre><pre><code class="language-js">console.log(test.getAttribute(&#39;href&#39;));        // 输出 /product.html
+console.log(test.href);            // 输出 https://www.example.com/product.html</code></pre><p><code>test.href</code> 会输出浏览器实际解析出的地址，而 <code>.getAttribute</code> 会直接取出 HTML 元素标签中描述的地址。</p><p>所以，想获取元素属性时，需要先确定应当使用 DOM 属性还是 HTML 元素属性。Attribute 系列操作的是 HTML 字面属性，而 DOM 属性更偏向实际属性。</p><h2 id="五-获取和修改-dom-元素的样式">五、获取和修改 DOM 元素的样式</h2><p>JS 提供了两种方式，可修改 DOM 元素的样式：修改元素的 HTML class 属性，或直接修改元素的 HTML 内联样式。</p><h3 id="一-classlist-属性">（一）classList 属性</h3><p>test.classList 属性会返回一个类数组对象（DOMTokenList），包括该 DOM 元素的所有 class 属性。例如：</p><pre><code class="language-html">&lt;div id=&quot;test&quot; class=&quot;btn active&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">console.log(test.classList);           // [&quot;btn&quot;,&quot;active&quot;] （这里借用数组字面量表示类数组）</code></pre><p>可以使用 classList 提供的方法切换元素的 class，从而更改元素的 CSS 样式：</p><ul><li><p><code>.add(&#39;类名&#39;)</code> 添加 class。</p></li><li><p><code>.remove(&#39;类名&#39;)</code> 删除 class。</p></li><li><p><code>.contains(&#39;类名&#39;)</code>  判断某 class 是否存在。</p></li><li><p><code>.toggle(&#39;类名&#39;,bool)</code>  切换 class （如果该 class 原本存在，则删除它；否则添加它）。第二个参数决定是否强制操作。如果操作完后具有该 class，则返回 true，否则返回 false。</p></li><li><p><code>.replace(&#39;旧类名&#39;,&#39;新类名&#39;)</code> 将旧 class 替换为新 class。</p></li></ul><p>classList 系列方法传入的类名要求独立、非空且不包含空白字符，例如不能写 <code>.add(&#39;btn active&#39;)</code>。只有传入的类名错误、DOM 对象不存在时，classList 的这些方法才会抛出错误。</p><p>例如：</p><pre><code class="language-js">test.classList.replace(&#39;active&#39;,&#39;hidden&#39;);
+console.log(test.classList.contains(&#39;hidden&#39;));            // true</code></pre><p>此外，DOMTokenList 还有 <code>.forEach</code>、<code>for ... of</code>、展开语法，用法和数组一致。</p><h3 id="二-style-属性">（二）style 属性</h3><h4 id="1-基本方法">1、基本方法</h4><p><code>div.style</code> 返回一个动态 CSS StyleDeclaration 对象（不是类数组，就是一个对象），可用于管理 DOM 对象的内联样式。例如：</p><pre><code class="language-html">&lt;div id=&quot;test&quot; style=&quot;color:red&quot;&gt;&lt;/div&gt;</code></pre><p>内联样式中的 CSS 属性名会被添加到 style 对象中：</p><pre><code class="language-js">console.log(test.style.color);             // red
+test.style.backgroundColor = &#39;blue&#39;;       // style=&quot;color:red;background-color:blue&quot;</code></pre><p>使用连字符 “-” 的 CSS 属性会被转为驼峰命名，例如 align-items 变成 alignItems。</p><h4 id="2-注意事项">2、注意事项</h4><p>style 修改的是 <strong>内联属性</strong>，涉及 CSS 属性多时会造成管理混乱，且违反 “JS 负责动作、CSS 负责样式” 的语义分工原则，使项目难以维护。因此 JS 应该只修改必要的属性（例如，为隐藏元素设置 <code>display:block</code> 使之显示），需要大量切换 CSS 属性时应使用 CSS + JS 切换 class 的方法实现。</p><p>此外，style 是内联样式，不是全局样式。例如：</p><pre><code class="language-css">#btn {
+    position:fixed;
+    top:100px;
+}</code></pre><pre><code class="language-html">&lt;div id=&quot;btn&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">console.log(btn.style.top);        // 得到 &quot;&quot;，因为内联中不存在 top CSS样式</code></pre><p>style 只能读内联样式，读不到浏览器最终计算出来的完整 CSS 样式，因此返回的是空字符串。如果想要读到最终计算样式，需要 	<code>getComputedStyle()</code>。例如：</p><pre><code class="language-js">const temp = getComputedStyle(btn);
+console.log(temp.top);             // 100px
+</code></pre><p>如果想要的不是 CSS 样式表，而是元素在屏幕上的真实坐标等（例如，CSS 规定的可能是 <code>max-width</code>，而我们需要实际宽度），需要后面的 <code>getBoundingClientRect()</code>。</p><h2 id="六-获取和修改-dom-元素的方位和几何属性">六、获取和修改 DOM 元素的方位和几何属性</h2><p>offsetHeight</p><p>getBoundingClientRect()</p><p>获得 DOMRect 对象</p><p>const rect = element.getBoundingClientRect();</p><p>console.log(rect.width);</p><p>console.log(rect.height);</p><p>console.log(rect.top);</p><p>console.log(rect.left);</p><p>七、</p>
+        </article>
+    </section>
+    <footer id="about">
+        <div class="copyright">此网站主要为 HUMAN CODING</div>
+        <a class="link" href="https://github.com/suarc"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+    </footer>
+    <script src="../assets/js/search-index.js"></script>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/highlight.min.js"></script>
+    <script src="../assets/js/behavior2.js"></script>
+</body>
+
+</html>

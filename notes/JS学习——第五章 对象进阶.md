@@ -24,7 +24,7 @@ b = a 并没有创建一个新的对象。它做的是：读取变量 a 中的�
 
 #### 1、点语法
 
-可通过 object\.key 来操作对象 object 下的 key 属性。注意点语法只支持**常值**，不支持变量。
+可通过 `obj.key` 来操作对象 object 下的 key 属性。注意点语法只支持**常值**，不支持变量。
 
 ```
 const key = 'name';
@@ -46,7 +46,7 @@ console.log(a["name"]);         //输出的是 a.name 这个属性的内容
 
 ```
 const test = {
-  name: "Alice",
+    name: "Alice",
 }
 test.score = 90;
 ```
@@ -57,12 +57,12 @@ test.score = 90;
 
 ### （三）删除属性
 
-可以使用 delete 删除已有属性（delete object\.key）。例如：
+可以使用 delete 删除已有属性（`delete object.key`）。例如：
 
 ```
 const test = {
-  name: "Alice",
-  score: 90
+    name: "Alice",
+    score: 90
 }
 delete test.score;
 console.log(test);      // { name:"Alice" }
@@ -84,7 +84,7 @@ console.log(test);      // { name:"Alice" }
 
 ```
 const test = {
-  name: "Alice"
+    name: "Alice"
 }
 console.log("score" in test)      // false
 ```
@@ -96,21 +96,21 @@ in 语法还会检查对象的原型链，之后再说。
 基本方法如下：
 
 ```
-Object.hasOwn(object,key);
+Object.hasOwn(object, key);
 ```
 
-注意这里的 Object 是专有标识符，不是待查对象的名字，和 arr\.includes\(\) 等不同。
+注意这里的 Object 是专有标识符，不是待查对象的名字，和 `arr.includes()` 等不同。
 
 例如：
 
 ```
 const test = {
-  name: "Alice"
+    name: "Alice"
 }
-console.log(Object.hasOwn(test,"score"))      // false
+console.log(Object.hasOwn(test, "score"))      // false
 ```
 
-此外也可以用 hasOwnProperty\(\) 方法，这时点号前面是待查对象，例如：
+此外也可以用 `hasOwnProperty()` 方法，这时点号前面是待查对象，例如：
 
 ```
 console.log(test.hasOwnProperty("score"))      // false
@@ -132,7 +132,7 @@ const student = {
 };
 ```
 
-#### 1、获取属性 —— Object\.keys\(\)
+#### 1、获取属性 —— `Object.keys()`
 
 可以将对象的所有属性名收集为一个新数组。例如：
 
@@ -140,7 +140,7 @@ const student = {
 console.log(Object.keys(student));        // ["name","age","score"]
 ```
 
-#### 2、获取属性值 —— Object\.values\(\)
+#### 2、获取属性值 —— `Object.values()`
 
 将对象的所有属性的内容收集为一个新数组。例如：
 
@@ -148,7 +148,7 @@ console.log(Object.keys(student));        // ["name","age","score"]
 console.log(Object.values(student));      // ["Alice",20,95]
 ```
 
-#### 3、获取键值对 —— Object\.entries\(\)
+#### 3、获取键值对 —— `Object.entries()`
 
 将对象转化为一个新数组，其元素是二维数组（\[属性名, 属性值\]）。例如：
 
@@ -160,9 +160,9 @@ console.log(Object.entries(student));
 
 ```
 [
-  ["name","Alice"],
-  ["age",20],
-  ["score",95]
+    ["name", "Alice"],
+    ["age", 20],
+    ["score", 95]
 ]
 ```
 
@@ -170,7 +170,7 @@ console.log(Object.entries(student));
 
 ### （三）遍历对象
 
-数组可以使用 for of 语法来遍历，而对象可以使用 for in 语法遍历，操作方法类似。
+数组可以使用 `for ... of` 语法来遍历，而对象可以使用 `for ... in` 语法遍历，操作方法类似。
 
 ```
 const student = {
@@ -228,7 +228,7 @@ console.log(score);        // 95
 如果不想要使变量名 = 属性名，则可以使用 属性名:变量名 的写法（即“将属性A赋给变量M”）。下面是一个例子。
 
 ```
-const { name:a, score:b, age:c } = student;
+const { name: a, score: b, age: c } = student;
 console.log(b);            // 95
 ```
 
@@ -238,7 +238,7 @@ console.log(b);            // 95
 
 ```
 console.log(student.grade);    // undefined
-const { name:a, grade:b=0 } = student;
+const { name: a, grade: b = 0 } = student;
 console.log(b);                // 0
 ```
 
@@ -250,12 +250,12 @@ console.log(b);                // 0
 
 ```
 const student = {
-  name:"Alice",
-  address:
-  {
-    city:"Beijing",
-    street:"Road 1"
-  }
+    name: "Alice",
+    address:
+    {
+        city: "Beijing",
+        street: "Road 1"
+    }
 }
 ```
 
@@ -263,12 +263,12 @@ const student = {
 
 ```
 const {
-  name:nameCopy,
-  address: { street:streetCopy }
+    name: nameCopy,
+    address: { street: streetCopy }
 } = student;
 ```
 
-注意：这样得不到 address。还有要注意的是，这样相当于是把属性名从 address: 变成了 address: \{ street \}，因此如果变量想用别名，则应当加在子对象的 street 上。
+注意：这样得不到 address。还有要注意的是，这样相当于是把属性名从 `address:` 变成了 `address: { street }`，因此如果变量想用别名，则应当加在子对象的 street 上。
 
 ### （四）剩余属性
 
@@ -311,8 +311,8 @@ JS 的对象还支持使用变量名作为属性内容，方法就是使用**方
 let p1 = "name";
 let p2 = "student";
 const student = {
-  [p1]:"Alice",
-  [p2]:20
+    [p1]: "Alice",
+    [p2]: 20
 };
 console.log(student.name);    // Alice
 p1 = "score";
@@ -324,12 +324,12 @@ console.log(student.name);    // Alice
 ```
 const p1 = "name";
 const student = {
-  [p1 + "2"]:"Alice"
+    [p1 + "2"]: "Alice"
 }
 console.log(student);          // { "name2":"Alice" }
 ```
 
-实际上普通的方括号调用也支持这样的写法，例如 student\[p1 \+ "2"\]。
+实际上普通的方括号调用也支持这样的写法，例如 `student[p1 + "2"]`。
 
 ### （二）对象的简写
 
@@ -345,7 +345,7 @@ const student = {
 };
 ```
 
-很多情况下，变量名就是对变量内容的描述，例如 name = "Alice"，等等。使用普通方法，我们需要手动定义一个属性名，再引用变量作为属性的内容；如果我们想直接用变量名作为属性名，可以使用简化语法，直接将属性名及冒号省去不写，JS 会将变量名作为属性名使用。例如：
+很多情况下，变量名就是对变量内容的描述，例如 `name = "Alice"`，等等。使用普通方法，我们需要手动定义一个属性名，再引用变量作为属性的内容；如果我们想直接用变量名作为属性名，可以使用简化语法，直接将属性名及冒号省去不写，JS 会将变量名作为属性名使用。例如：
 
 ```
 const student = {
@@ -413,7 +413,7 @@ person1.greet(); // Alice
 person2.greet(); // Bob
 ```
 
-person1\.greet\(\) 调用的是 person1 的 greet\(\) 函数方法，因此 this 指向 person1，这是显然的。关键在 person2：虽然该函数是在 person1 中定义的，但改为 person2 调用后，this 就变成 person2 了。
+`person1.greet()` 调用的是 person1 的 greet\(\) 函数方法，因此 this 指向 person1，这是显然的。关键在 person2：虽然该函数是在 person1 中定义的，但改为 person2 调用后，this 就变成 person2 了。
 
 注意：这里并不是 person2 通过 person1 调用了函数，而是 person2 直接调用了函数，因此调用该函数的对象就是 person2。这里还是要按 “引用” 的想法来思考：该函数并不是 person1 独有的，而是由 person2、person1 共同**引用**的，它同时是 person2、person1 的方法。
 
@@ -434,7 +434,7 @@ const fun = person.greet;
 fun();         // undefined (严格模式)
 ```
 
-这个例子中，我们将 person 对象的 greet\(\) 函数方法提取了出来，并且赋给了 fun。我们发现，调用 person\.greet\(\) 和调用 fun\(\) 的 this 不同。
+这个例子中，我们将 person 对象的 greet\(\) 函数方法提取了出来，并且赋给了 fun。我们发现，调用 `person.greet()` 和调用 fun\(\) 的 this 不同。
 
 这仍然需要通过 “引用” 来解释。上面的行为实际上是把 person 对 greet\(\) 的**引用**复制给了 fun，fun 独立持有了 greet\(\) 函数的引用，因此 fun\(\) 直接调用了 greet\(\) 函数，不再需要经过 person 对象，this 自然就变成了 undefined（调用变成了普通函数调用）。
 
@@ -493,7 +493,7 @@ a.greet();
 const person = {
     name: "Alice",
     greet: function() {
-        const say = function () {
+        const say = function() {
             console.log(this.name);
         };
         say();
@@ -502,7 +502,7 @@ const person = {
 person.greet();
 ```
 
-JS 会返回 TypeError，不会有正常输出。因为这里的 say\(\) 函数是普通函数调用，虽然它有了 this，但它的 this 是 undefined，访问 undefined\.name 会得到 TypeError。
+JS 会返回 TypeError，不会有正常输出。因为这里的 say\(\) 函数是普通函数调用，虽然它有了 this，但它的 this 是 undefined，访问 `undefined.name` 会得到 TypeError。
 
 再三强调：决定 this 的并不是 this 的位置（如函数嵌套关系等），或者说，this 是 “这个调用者” 而不是 “这个定义者”。从之前的例子很容易想到 this 指向的是它外面的那个对象，因而这里可能错误地认为子函数的 this 指向父函数。事实上，this 和函数的嵌套结构并没有关系！
 
