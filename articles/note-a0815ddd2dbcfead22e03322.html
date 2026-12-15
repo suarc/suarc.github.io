@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>JS学习——第八章 字符串 · TECH NOTES</title>
+    <title>JS学习——第六章 字符串进阶 · TECH NOTES</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" type="text/css" href="../assets/css/style2.css">
     <link rel="stylesheet" type="text/css" href="../assets/css/fontawesome.css">
@@ -26,7 +26,7 @@
         <div class="searchItems" aria-label="搜索结果"></div>
     </div>
     <main>
-        <h1 class="title">JS学习——第八章 字符串</h1>
+        <h1 class="title">JS学习——第六章 字符串进阶</h1>
         <div class="descriptions">
             <img src="../assets/img/avatar.jpg" alt="" />
             <p class="text">SuArch</p>
@@ -35,8 +35,7 @@
     <section class="content">
         <div class="aside">
             <div class="title">当前目录</div>
-            <a class="tab tabH2" href="#%E4%B8%80-%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%B1%BB%E5%9E%8B">一、字符串类型</a>
-<a class="tab tabH3" href="#%E4%B8%80-%E5%AD%97%E7%AC%A6%E4%B8%B2">（一）字符串</a>
+            <a class="tab tabH3" href="#%E4%B8%80-%E5%AD%97%E7%AC%A6%E4%B8%B2">（一）字符串</a>
 <a class="tab tabH3" href="#%E4%BA%8C-%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C">（二）字符串的基本操作</a>
 <a class="tab tabH4" href="#1-%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%8B%BC%E6%8E%A5">1、字符串拼接</a>
 <a class="tab tabH4" href="#2-%E6%A8%A1%E6%9D%BF%E5%AD%97%E7%AC%A6%E4%B8%B2">2、模板字符串</a>
@@ -60,7 +59,7 @@
         </div>
         <div class="decorationLine"></div>
         <article class="main" aria-label="笔记正文">
-            <p>字符串的知识本来应当放在前面，但前面漏了，因此补为第八章。</p><h2 id="一-字符串类型">一、字符串类型</h2><h3 id="一-字符串">（一）字符串</h3><p>JS 中，字符串是一种基本类型。字符串可以用 “”、``、&#39;&#39; 三种引号指定。例如，下面是一个示例字符串：</p><pre><code class="language-js">const str1 = &#39;Hello!&#39;;</code></pre><p>JS 的字符串是一个基本类型，而不是类似 C 语言那样的字符串数组，但 JS 也支持使用类似数组的索引访问字符串。不过 JS 的字符串是只读的，无法通过索引更改。</p><p>例如：</p><pre><code class="language-js">console.log(str1[0]);        // H
+            <p><strong>一、字符串类型</strong></p><h3 id="一-字符串">（一）字符串</h3><p>JS 中，字符串是一种基本类型。字符串可以用 “”、``、&#39;&#39; 三种引号指定。例如，下面是一个示例字符串：</p><pre><code class="language-js">const str1 = &#39;Hello!&#39;;</code></pre><p>JS 的字符串是一个基本类型，而不是类似 C 语言那样的字符串数组，但 JS 也支持使用类似数组的索引访问字符串。不过 JS 的字符串是只读的，无法通过索引更改。</p><p>例如：</p><pre><code class="language-js">console.log(str1[0]);        // H
 str1[0] = &#39;A&#39;;
 console.log(str1[0]);        // H</code></pre><p>可以使用 str1.length 属性来查询 string 的长度。但需要注意，length 是按 UTF-16 码元计算的，例如：</p><pre><code class="language-js">console.log(&quot;😊&quot;.length);    // 2</code></pre><p>表情 😊 占据了 2 个 UTF-16 码元，因此其长度为2。</p><h3 id="二-字符串的基本操作">（二）字符串的基本操作</h3><h4 id="1-字符串拼接">1、字符串拼接</h4><p>JS 可以直接使用 + 号来合并字符串。例如：</p><pre><code class="language-js">let str1=&#39;Hello&#39;,str2=&#39;World!&#39;;
 console.log(str1 + &#39; &#39; + str2);      // Hello World!</code></pre><p>也可以写：</p><pre><code class="language-js">console.log(str1 += &quot; World&quot;);

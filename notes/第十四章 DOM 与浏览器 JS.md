@@ -175,6 +175,8 @@ if (a !== null) {
 }
 ```
 
+此外，还可以使用 `document.body` 来直接选中 `<body>`。
+
 ### （三）从已有 DOM 元素获取新元素
 
 如果已经有一个 DOM 元素，可以使用一系列方法，根据该元素与其他元素的空间位置来获取其他元素。
@@ -206,11 +208,13 @@ test.children[1].textContent = "JavaScript";
 
 #### 2、使用方法获取
 
-使用方法实际上就是 getElement\(s\) 和借用 CSS 选择器系列的方法，只是其前缀对象不再是 document，而是其他 DOM 对象；这样，这些选择方法就只会作用于该 DOM 对象的下级。
+使用方法实际上就是 getElements 和借用 CSS 选择器系列的方法，只是其前缀对象不再是 document，而是其他 DOM 元素；此时，这些选择方法就只会作用于该 DOM 对象的下级。
 
 ```
-test.getElementsByTag('span');        // 获得 test 下的两个 span 元素，并构成一个类数组
+test.getElementsByTagName('span');        // 获得 test 下的两个 span 元素，并构成 HTMLCollection
 ```
+
+注意，`.getElementById` 只在 document 上有（id 是全 HTML 文档唯一的，没必要放到子 DOM 对象上查找）。
 
 此外，还有一个 `.closest()` 方法，同样借用 CSS 选择器，会从自己开始，**向上** 选中离该元素最近的符合选择器条件的元素。
 
@@ -349,7 +353,9 @@ console.log(test.dataset.type);        // 输出 continue
 test.dataset.type = "next";            // data-type="next"
 ```
 
-返回的属性内容都是字符串。若要作为数字使用，可使用 `Number()`。
+返回的属性内容都是字符串。若要作为数字使用，可使用 `Number()`。 
+
+如果属性出现了连字符，需要使用驼峰命名法，例如 data\-user\-id 应该写 `.dataset.userId`。（不能写 `.dataset['user-id']`，HTML 为了避免歧义禁用了方括号 \+ “\-” 的用法）
 
 #### 2、className 属性
 
@@ -454,9 +460,11 @@ console.log(test.style.color);             // red
 test.style.backgroundColor = 'blue';       // style="color:red;background-color:blue"
 ```
 
-使用连字符 “\-” 的 CSS 属性会被转为驼峰命名，例如 align\-items 变成 alignItems。
+使用连字符 “\-” 的 CSS 属性会被转为驼峰命名，例如 align\-items 变成 alignItems。当然，也可以用方括号语法，例如 `.style['align-items']` 、`.style['--text-color'] = "red"`。
 
-#### 2、注意事项
+如果想要设置重要程度，可以使用 CSS StyleDeclaration 提供的专有方法 `.style.setProperty()`，例如 `.style.setProperty('color','red','important')`。
+
+#### 3、注意事项
 
 style 修改的是 **内联属性**，涉及 CSS 属性多时会造成管理混乱，且违反 “JS 负责动作、CSS 负责样式” 的语义分工原则，使项目难以维护。因此 JS 应该只修改必要的属性（例如，为隐藏元素设置 `display:block` 使之显示），需要大量切换 CSS 属性时应使用 CSS \+ JS 切换 class 的方法实现。
 
@@ -504,5 +512,3 @@ console\.log\(rect\.height\);
 console\.log\(rect\.top\);
 
 console\.log\(rect\.left\);
-
-七、

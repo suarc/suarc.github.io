@@ -59,7 +59,15 @@
 <a class="tab tabH2" href="#%E4%BA%94-%E5%AF%B9%E8%B1%A1%E7%9A%84%E8%BF%9B%E9%98%B6%E8%A1%A8%E7%A4%BA">五、对象的进阶表示</a>
 <a class="tab tabH3" href="#%E4%B8%80-%E7%94%A8%E5%8F%98%E9%87%8F%E8%A1%A8%E7%A4%BA%E5%B1%9E%E6%80%A7%E5%90%8D%E5%92%8C%E5%B1%9E%E6%80%A7%E5%86%85%E5%AE%B9">（一）用变量表示属性名和属性内容</a>
 <a class="tab tabH3" href="#%E4%BA%8C-%E5%AF%B9%E8%B1%A1%E7%9A%84%E7%AE%80%E5%86%99">（二）对象的简写</a>
-<a class="tab tabH2" href="#%E5%85%AD-%E5%AF%B9%E8%B1%A1%E4%B8%AD%E7%9A%84-this-%E6%98%AF%E4%BB%80%E4%B9%88">六、对象中的 this 是什么？</a>
+<a class="tab tabH2" href="#%E5%85%AD-%E5%AF%B9%E8%B1%A1%E7%9A%84%E5%B1%9E%E6%80%A7%E6%8F%8F%E8%BF%B0">六、对象的属性描述</a>
+<a class="tab tabH3" href="#%E4%B8%80-%E5%B1%9E%E6%80%A7%E6%8F%8F%E8%BF%B0">（一）属性描述</a>
+<a class="tab tabH4" href="#1-writable-%E5%8F%AF%E5%86%99%E5%B1%9E%E6%80%A7">1、writable 可写属性</a>
+<a class="tab tabH4" href="#2-enumerable-%E5%8F%AF%E8%A2%AB%E6%9E%9A%E4%B8%BE">2、enumerable 可被枚举</a>
+<a class="tab tabH4" href="#3-configurable-%E5%8F%AF%E8%A2%AB%E9%85%8D%E7%BD%AE">3、configurable 可被配置</a>
+<a class="tab tabH3" href="#%E4%BA%8C-%E8%AE%BE%E7%BD%AE%E5%B1%9E%E6%80%A7%E6%8F%8F%E8%BF%B0">（二）设置属性描述</a>
+<a class="tab tabH4" href="#1-%E5%AF%B9%E8%B1%A1%E5%AD%97%E9%9D%A2%E9%87%8F%E5%88%9B%E5%BB%BA%E7%9A%84%E5%B1%9E%E6%80%A7%E6%8F%8F%E8%BF%B0">1、对象字面量创建的属性描述</a>
+<a class="tab tabH4" href="#2-%E6%89%8B%E5%8A%A8%E8%AE%BE%E7%BD%AE%E5%B1%9E%E6%80%A7%E6%8F%8F%E8%BF%B0">2、手动设置属性描述</a>
+<a class="tab tabH2" href="#%E4%B8%83-%E5%AF%B9%E8%B1%A1%E4%B8%AD%E7%9A%84-this">七、对象中的 this</a>
 <a class="tab tabH3" href="#%E4%B8%80-%E5%BC%95%E5%85%A5-%E4%B8%A4%E7%A7%8D%E8%B0%83%E7%94%A8%E4%B8%8B%E7%9A%84-this">（一）引入：两种调用下的 this</a>
 <a class="tab tabH4" href="#1-%E6%99%AE%E9%80%9A%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8">1、普通函数调用</a>
 <a class="tab tabH4" href="#2-%E5%AF%B9%E8%B1%A1%E6%96%B9%E6%B3%95%E8%B0%83%E7%94%A8">2、对象方法调用</a>
@@ -68,7 +76,7 @@
 <a class="tab tabH4" href="#2-%E5%AF%B9%E8%B1%A1%E6%96%B9%E6%B3%95%E6%8F%90%E5%8F%96%E4%B8%BA%E6%99%AE%E9%80%9A%E5%87%BD%E6%95%B0%E5%90%8E-this-%E4%B9%9F%E4%BC%9A%E6%94%B9%E5%8F%98">2、对象方法提取为普通函数后，this 也会改变</a>
 <a class="tab tabH4" href="#3-%E5%B5%8C%E5%A5%97%E5%AF%B9%E8%B1%A1-this-%E6%8C%87%E5%90%91%E6%9C%80%E8%BF%91%E7%9A%84%E4%B8%80%E5%B1%82%E5%AF%B9%E8%B1%A1">3、嵌套对象，this 指向最近的一层对象</a>
 <a class="tab tabH3" href="#%E4%B8%89-%E7%AE%AD%E5%A4%B4%E5%87%BD%E6%95%B0%E7%9A%84%E7%89%B9%E6%AE%8A-this-%E8%A1%8C%E4%B8%BA">（三）箭头函数的特殊 this 行为</a>
-<a class="tab tabH2" href="#%E4%B8%83-%E5%87%BD%E6%95%B0%E7%9A%84-this-%E7%9A%84%E9%87%8D%E6%96%B0%E6%8C%87%E5%AE%9A">七、函数的 this 的重新指定</a>
+<a class="tab tabH2" href="#%E5%85%AB-%E5%87%BD%E6%95%B0%E7%9A%84-this-%E7%9A%84%E9%87%8D%E6%96%B0%E6%8C%87%E5%AE%9A">八、函数的 this 的重新指定</a>
 <a class="tab tabH3" href="#%E4%B8%80-call-%E5%92%8C-apply-%E5%87%BD%E6%95%B0-%E8%B0%83%E7%94%A8%E6%97%B6%E6%8C%87%E5%AE%9A-this">（一）call() 和 apply() 函数：调用时指定 this</a>
 <a class="tab tabH3" href="#%E4%BA%8C-bind-%E5%87%BD%E6%95%B0-%E5%88%9B%E5%BB%BA%E6%96%B0%E7%9A%84%E5%87%BD%E6%95%B0">（二）bind() 函数：创建新的函数</a>
 <a class="tab tabH3" href="#%E4%B8%89-%E9%87%8D%E6%96%B0%E6%8C%87%E5%AE%9A-this-%E5%92%8C%E5%BD%A2%E5%8F%82%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB">（三）重新指定 this 和形参有什么区别？</a>
@@ -162,7 +170,34 @@ const student = {
     name,
     age,
     grade: 10
-};</code></pre><p>要注意的是，只有变量名/内容 = 属性名/内容的情况才能简写，其他情况仍按正常方法书写。</p><h2 id="六-对象中的-this-是什么">六、对象中的 this 是什么？</h2><p>this 是函数的一个基本变量，字面意义上是指向 “自己”。然而 “自己” 指的是什么，不同情况下会有很大的出入。</p><h3 id="一-引入-两种调用下的-this">（一）引入：两种调用下的 this</h3><p>JS 中有两种调用函数的方法，分别是 “普通函数调用” 和 “对象方法调用”。</p><h4 id="1-普通函数调用">1、普通函数调用</h4><pre><code class="language-js">function greet() {
+};</code></pre><p>要注意的是，只有变量名/内容 = 属性名/内容的情况才能简写，其他情况仍按正常方法书写。</p><h2 id="六-对象的属性描述">六、对象的属性描述</h2><h3 id="一-属性描述">（一）属性描述</h3><p>除了属性名、属性内容外，JS 对象还具有 <strong>属性描述</strong>，规定了属性是否可被修改、可被枚举、可被删除或重新配置。</p><p>属性描述的获取方法是 Object.getOwnPropertyDescriptor(对象,属性名)。例如：</p><pre><code class="language-js">Object.getOwnPropertyDescriptor(a,&quot;name&quot;);</code></pre><p>例如：</p><pre><code class="language-js">const a = {
+  name:&quot;Alice&quot;
+};
+console.log(
+    Object.getOwnPropertyDescriptor(a,&quot;name&quot;)
+);</code></pre><p>得到的结果是这样的：</p><pre><code class="language-json">{
+  &quot;value&quot;:&quot;Alice&quot;,
+  &quot;writable&quot;:true,
+  &quot;enumerable&quot;:true,
+  &quot;configurable&quot;:true
+}</code></pre><p>这里有四个属性：value、writable、enumerable、configurable。value 不用再说了，关键是剩下的三个：</p><h4 id="1-writable-可写属性">1、writable 可写属性</h4><p>此选项规定此属性的内容是否可被更改。</p><h4 id="2-enumerable-可被枚举">2、enumerable 可被枚举</h4><p>此选项规定此属性能否被枚举。</p><p>我们之前曾提到过，可以用 for in、提取对象为数组的枚举方法（Object.keys()等）、展开运算符（...）等方法来枚举对象的内容。enumerable 为 false 的属性不会出现在这些普通枚举方法的结果中。</p><p>已知 Object.prototype 的内置属性都是不可被枚举的。下面就是一个例子：</p><pre><code class="language-js">console.log(Object.prototype.constructor);            // Object
+const newarr = Object.entries(Object.prototype);
+console.log(newarr);                                  // []</code></pre><h4 id="3-configurable-可被配置">3、configurable 可被配置</h4><p>此选项规定了属性能否被删除、其描述能否被更改。如果 configurable 为 false，则 enumerable 将不能再更改，writable 只能从 true 单向改为 false，且无法删除属性。value 仍然由 writable 管理，writable 为 true 时仍然可以改 value。</p><p>注意：此属性的修改是<strong>无法复原</strong>的，因为 configurable: false 同样会阻止 JS 修改 configurable 属性，导致它不能被改回 true。</p><h3 id="二-设置属性描述">（二）设置属性描述</h3><h4 id="1-对象字面量创建的属性描述">1、对象字面量创建的属性描述</h4><p>通过对象字面量创建的对象默认是三个属性全部 true 的。例如：</p><pre><code class="language-js">Student.prototype = {
+    constructor: Student,
+    age: 20
+};
+console.log(Object.keys(Student.prototype));
+Object.getOwnPropertyDescriptor(Student.prototype,&quot;age&quot;);</code></pre><p>输出结果分别是：</p><pre><code class="language-js">[&quot;constructor&quot;, &quot;age&quot;]
+{
+  &quot;value&quot;:20,
+  &quot;writable&quot;:true,
+  &quot;enumerable&quot;:true,
+  &quot;configurable&quot;:true
+}</code></pre><h4 id="2-手动设置属性描述">2、手动设置属性描述</h4><p>如果我们想设置属性描述，可以使用 Object.defineProperty(对象，属性，属性描述) 的方法。例如：</p><pre><code class="language-js">Object.defineProperty(Student.prototype, &quot;constructor&quot;, {
+    value: Student,
+    writable: true,
+    configurable: true
+});</code></pre><p>没有写到的部分则采用现有值。如果用此方法创建新属性（不是修改现有属性），则没写到的部分通常默认为 false。</p><h2 id="七-对象中的-this">七、对象中的 this</h2><p>this 是函数的一个基本变量，字面意义上是指向 “自己”。然而 “自己” 指的是什么，不同情况下会有很大的出入。</p><h3 id="一-引入-两种调用下的-this">（一）引入：两种调用下的 this</h3><p>JS 中有两种调用函数的方法，分别是 “普通函数调用” 和 “对象方法调用”。</p><h4 id="1-普通函数调用">1、普通函数调用</h4><pre><code class="language-js">function greet() {
     console.log(this);
 }
 greet();</code></pre><p>这种情况下，函数就是函数，它是单独存在的。在 JS 的严格模式下，函数的 this 是 undefined。</p><h4 id="2-对象方法调用">2、对象方法调用</h4><pre><code class="language-js">const person = {
@@ -219,7 +254,7 @@ a.greet();</code></pre><p>拓展：如果把箭头函数改为普通函数，例
         say();
     }
 };
-person.greet();</code></pre><p>JS 会返回 TypeError，不会有正常输出。因为这里的 say() 函数是普通函数调用，虽然它有了 this，但它的 this 是 undefined，访问 <code>undefined.name</code> 会得到 TypeError。</p><p>再三强调：决定 this 的并不是 this 的位置（如函数嵌套关系等），或者说，this 是 “这个调用者” 而不是 “这个定义者”。从之前的例子很容易想到 this 指向的是它外面的那个对象，因而这里可能错误地认为子函数的 this 指向父函数。事实上，this 和函数的嵌套结构并没有关系！</p><h2 id="七-函数的-this-的重新指定">七、函数的 this 的重新指定</h2><pre><code class="language-js">function introduce() {
+person.greet();</code></pre><p>JS 会返回 TypeError，不会有正常输出。因为这里的 say() 函数是普通函数调用，虽然它有了 this，但它的 this 是 undefined，访问 <code>undefined.name</code> 会得到 TypeError。</p><p>再三强调：决定 this 的并不是 this 的位置（如函数嵌套关系等），或者说，this 是 “这个调用者” 而不是 “这个定义者”。从之前的例子很容易想到 this 指向的是它外面的那个对象，因而这里可能错误地认为子函数的 this 指向父函数。事实上，this 和函数的嵌套结构并没有关系！</p><h2 id="八-函数的-this-的重新指定">八、函数的 this 的重新指定</h2><pre><code class="language-js">function introduce() {
     console.log(`我是 ${this.name}`);
 }
 const person1 = { name: &quot;Alice&quot; };

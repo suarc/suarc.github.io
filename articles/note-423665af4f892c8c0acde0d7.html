@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>JS学习——第十五章 DOM 进阶 · TECH NOTES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/style2.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/fontawesome.css">
+    <link rel="stylesheet" href="../assets/css/code-theme.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+
+<body class="article-page">
+    <nav aria-label="主导航">
+        <a class="title" href="../index.html">TECH NOTES</a>
+        <form class="searchBar" role="search">
+            <input type="search" aria-label="搜索笔记" aria-controls="search-results" placeholder="搜索笔记" autocomplete="off" />
+            <button class="button" type="submit" aria-label="搜索" aria-controls="search-results" aria-expanded="false"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
+        </form>
+        <div class="desktop-links"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div>
+<details class="mobile-links"><summary class="navBtn">更多</summary><div class="mobile-menu"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div></details>
+    </nav>
+    <div class="searchContent" id="search-results" hidden>
+        <p class="searchStatus" role="status"></p>
+        <div class="searchItems" aria-label="搜索结果"></div>
+    </div>
+    <main>
+        <h1 class="title">JS学习——第十五章 DOM 进阶</h1>
+        <div class="descriptions">
+            <img src="../assets/img/avatar.jpg" alt="" />
+            <p class="text">SuArch</p>
+        </div>
+    </main>
+    <section class="content">
+        <div class="aside">
+            <div class="title">当前目录</div>
+            <a class="tab tabH2" href="#%E4%B8%80-%E5%8A%A8%E6%80%81%E5%88%9B%E5%BB%BA-%E6%8F%92%E5%85%A5%E4%B8%8E%E5%88%A0%E9%99%A4-dom-%E5%85%83%E7%B4%A0">一、动态创建、插入与删除 DOM 元素</a>
+<a class="tab tabH3" href="#%E4%B8%80-%E5%88%9B%E5%BB%BA%E5%85%83%E7%B4%A0-createelement">（一）创建元素 createElement()</a>
+<a class="tab tabH3" href="#%E4%BA%8C-%E5%90%91%E4%B8%8B%E7%BA%A7%E6%8F%92%E5%85%A5%E5%85%83%E7%B4%A0-append-prepend">（二）向下级插入元素 append()、prepend()</a>
+<a class="tab tabH4" href="#1-%E6%8F%92%E5%85%A5%E5%85%83%E7%B4%A0">1、插入元素</a>
+<a class="tab tabH4" href="#2-%E7%A7%BB%E5%8A%A8%E5%85%83%E7%B4%A0">2、移动元素</a>
+<a class="tab tabH4" href="#3-%E6%8F%92%E5%85%A5%E6%96%87%E6%9C%AC%E8%8A%82%E7%82%B9">3、插入文本节点</a>
+<a class="tab tabH4" href="#4-appendchild">4、appendChild()</a>
+<a class="tab tabH3" href="#%E4%B8%89-%E5%90%91%E5%B9%B3%E7%BA%A7%E6%8F%92%E5%85%A5%E5%85%83%E7%B4%A0-before-after">（三）向平级插入元素 before()、after()</a>
+<a class="tab tabH3" href="#%E5%9B%9B-%E7%A7%BB%E9%99%A4%E5%92%8C%E6%9B%BF%E6%8D%A2%E5%85%83%E7%B4%A0-remove-replacewith">（四）移除和替换元素 remove()、replaceWith()</a>
+<a class="tab tabH4" href="#1-%E7%A7%BB%E9%99%A4%E5%85%83%E7%B4%A0-remove">1、移除元素 remove()</a>
+<a class="tab tabH4" href="#2-%E6%9B%BF%E6%8D%A2%E5%85%83%E7%B4%A0-replacewith">2、替换元素 replaceWith()</a>
+<a class="tab tabH3" href="#%E4%BA%94-documentfragment">（五）DocumentFragment</a>
+<a class="tab tabH3" href="#%E5%85%AD-%E7%BB%BC%E5%90%88%E4%BD%BF%E7%94%A8">（六）综合使用</a>
+        </div>
+        <div class="decorationLine"></div>
+        <article class="main" aria-label="笔记正文">
+            <h2 id="一-动态创建-插入与删除-dom-元素">一、动态创建、插入与删除 DOM 元素</h2><p>我们之前学习的主要是获取和修改已有 DOM 元素。此外，浏览器 API 还提供了一些方法，允许我们动态地增删 DOM 元素。</p><h3 id="一-创建元素-createelement">（一）创建元素 createElement()</h3><p>可以使用 <code>document.createElement(&#39;标签名&#39;)</code> 创建元素，同时为元素添加所需属性。例如：</p><pre><code class="language-js">const a = document.createElement(&#39;a&#39;);            // 创建了一个 &lt;a&gt;
+a.href = &quot;https://example.com&quot;;
+a.textContent = &quot;Hello JavaScript DOM&quot;;</code></pre><p>这就相当于创建了下面的 HTML 元素：</p><pre><code class="language-html">&lt;a href=&quot;https://example.com&quot;&gt;Hello JavaScript DOM&lt;/a&gt;</code></pre><p>但是创建元素后，JS 并不会把元素自动添加到网页中，即该 DOM 元素是游离的，并不属于当前文档的 DOM 树。JS 允许一个 DOM 元素暂时处于文档的 DOM 树之外，从而允许我们先将一切都准备好、再把它放进去。</p><p>可以用 <code>el.isConnected</code> 判断元素是否属于 DOM 树：</p><pre><code class="language-js">console.log(a.isConnected);        // false</code></pre><p>接下来我们可以使用插入元素的方法，将新元素插入到某个父节点中。<strong>如果父节点已经连接到文档，新元素就会出现在页面中了</strong>。</p><h3 id="二-向下级插入元素-append-prepend">（二）向下级插入元素 append()、prepend()</h3><h4 id="1-插入元素">1、插入元素</h4><p>可以使用 <code>parent.append(child)</code> 或 <code>parent.prepend(child)</code> 函数将 child 元素插入到 parent 元素内。区别在于前者将 child 元素插入到父元素的末尾，后者则插入到父元素的最开头位置；两者语法非常接近，下面全部以 append 为例介绍。</p><p>例如，对于上面的元素 a：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const parent = document.getElementById(&#39;content&#39;);
+parent.append(a);        // &lt;div id=&quot;content&quot;&gt;&lt;a href=&quot;https://example.com&quot;&gt;Hello JavaScript DOM&lt;/a&gt;&lt;/div&gt;</code></pre><p>还支持并列插入多个元素（用逗号分隔）：</p><pre><code class="language-js">const title = document.createElement(&#39;h1&#39;), text = document.createElement(&#39;p&#39;), button = document.createElement(&#39;button&#39;);
+parent.append(title, text, button);</code></pre><p>结果是：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;
+    &lt;h1&gt;&lt;/h1&gt;
+    &lt;p&gt;&lt;/p&gt;
+    &lt;button&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre><h4 id="2-移动元素">2、移动元素</h4><p>如果传入的是已经存在的元素，append 方法可以将其移动过来：</p><pre><code class="language-html">&lt;div id=&quot;first&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;second&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const [first, second] = [&#39;first&#39;, &#39;second&#39;].map(item =&gt; document.getElementById(item));
+first.append(second);</code></pre><p>当需要批量操作元素时，手写长串的 document 方法会非常麻烦，因此这里用了数组解构+数组方法的技巧来批量操作，比较简便。</p><p>结果是：</p><pre><code class="language-html">&lt;div id=&quot;first&quot;&gt;
+    &lt;div id=&quot;second&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><h4 id="3-插入文本节点">3、插入文本节点</h4><p>append 函数除了接受 DOM 元素外，还支持传入字符串，这时它创建的是文本节点（类似 textContent），传入内容不会被解析为 HTML，因此在显示时会被转义。</p><pre><code class="language-js">parent.append(&#39;&lt;div&gt;Hello!&lt;/div&gt;&#39;);        // HTML 显示出来的结果是 &lt;div id=&quot;content&quot;&gt;&amp;lt;div&amp;gt;Hello!&amp;lt;/div&amp;gt;&lt;/div&gt;
+</code></pre><h4 id="4-appendchild">4、appendChild()</h4><p>JS 还提供 <code>.appendChild()</code> 方法，和 append 类似，但它不支持插入字符串，也不支持同时插入多个节点。append 的返回值是 undefined，则 appendChild 返回成功插入的节点。显然，这两个方法的返回值很少需要使用。</p><h3 id="三-向平级插入元素-before-after">（三）向平级插入元素 before()、after()</h3><p>append、prepend 均为向已有父元素的下级插入子元素；而 <code>.before()</code>、<code>.after()</code> 允许向已有元素的本级前后插入元素。它们的用法和 append 一致，只是插入位置不同。</p><p>例如：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const content = document.getElementById(&#39;content&#39;);
+const title = document.createElement(&#39;h1&#39;);
+title.textContent = &quot;Hello World&quot;;
+content.before(title);</code></pre><p>结果是：</p><pre><code class="language-html">&lt;h1&gt;Hello World!&lt;/h1&gt;
+&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><p>显然，被作为相对参照物的元素不能没有父节点，否则先后没有意义。如果参照元素没有父节点，before、after 不会报错，但也不会产生任何效果。</p><h3 id="四-移除和替换元素-remove-replacewith">（四）移除和替换元素 remove()、replaceWith()</h3><h4 id="1-移除元素-remove">1、移除元素 remove()</h4><p>如果一个元素不再需要，可以使用 <code>el.remove()</code> 将其从 DOM 树中移除。</p><pre><code class="language-html">&lt;div id=&quot;test&quot;&gt;Hello&lt;/div&gt;</code></pre><pre><code class="language-js">const test = document.getElementById(&#39;test&#39;);
+test.remove();
+console.log(test.isConnected);        // false
+</code></pre><p>注意：remove 只是将元素从 DOM 树中移出去，并不是将该 DOM 对象直接从 JS 中删除。例如，执行完上面的代码后，仍然可以执行：</p><pre><code class="language-js">console.log(test.textContent);        // Hello</code></pre><h4 id="2-替换元素-replacewith">2、替换元素 replaceWith()</h4><p>如果想用一个新元素替换一个原有元素，可以使用 <code>old.replaceWith(new)</code> 方法。</p><pre><code class="language-js">const newEl = document.createElement(&#39;div&#39;);
+newEl.id = &quot;learn&quot;;
+test.replaceWith(newEl);</code></pre><p>结果 <code>&lt;div id=&quot;test&quot;&gt;Hello&lt;/div&gt;</code> 被替换为 <code>&lt;div id=&quot;learn&quot;&gt;&lt;/div&gt;</code> 。</p><p>替换元素同样不会在 JS 中删掉原有元素，只要原有元素的引用还在，就仍然可以在 JS 中使用它。</p><p>replaceWith() 语法同样支持传入字符串，此时它会把原有的 HTML 元素替换为一个转义过的文本节点。</p><h3 id="五-documentfragment">（五）DocumentFragment</h3><p>DocumentFragment 是 JS 中一种特殊的 DOM 节点，可以理解为一个并不在 DOM 树中的临时 DOM 对象。我们可以先将需要生成的 DOM 子结构添加到 DocumentFragment 中，然后再一次性把 DocumentFragment 中的内容移动到 DOM 树内。（注意，是 Fragment，不是 Frame！）</p><p>在使用前，要先创建该节点：</p><pre><code class="language-js">const fragment = document.createDocumentFragment();</code></pre><p>使用方法很简单：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const content = document.getElementById(&#39;content&#39;);        // DOM 中要插入新元素的一个节点
+
+const a = document.createElement(&#39;h1&#39;);
+const b = document.createElement(&#39;p&#39;);
+fragment.append(a, b);
+
+content.append(fragment);</code></pre><p>结果是：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;
+    &lt;h1&gt;&lt;/h1&gt;
+    &lt;p&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre><p>注意：DocumentFragment 被 append 到一个具体元素上后，它会把自己的子节点全部 append 上去，而它自己是不会被放进去的；append 后 DocumentFragment 自身会被清空。</p><p>也可以使用普通游离元素的 append 实现类似 DocumentFragment 的效果，不过两者各有各的优势，应当择优选择。</p><p>DocumentFragment 主要支持以下方法：<code>getElementById()</code>、<code>querySelector()</code>、<code>querySelectorAll()</code>、<code>prepend()</code>、<code>append()</code>。</p><h3 id="六-综合使用">（六）综合使用</h3><p>下面是一个显示 5s 后自动关闭的通知弹窗的例子。（暂时忽略 CSS）</p><pre><code class="language-js">async function showWindow(titleBar, textArea, btnText) {
+    const [div, title, text, btn] = [&#39;div&#39;, &#39;h1&#39;, &#39;p&#39;, &#39;button&#39;].map(item =&gt; document.createElement(item));
+
+    title.textContent = titleBar;
+    text.textContent = textArea;
+    btn.textContent = btnText;
+
+    div.append(title, text, btn);
+    document.body.append(div);
+
+    await new Promise(resolve =&gt; setTimeout(resolve, 5000));
+    div.remove();
+
+    // 也可用更加简洁的 setTimeout(()=&gt;div.remove(),5000);
+}
+
+showWindow(&#39;Hello&#39;, &#39;Welcome to JavaScript DOM learning.&#39;, &#39;OK&#39;);</code></pre>
+        </article>
+    </section>
+    <footer id="about">
+        <div class="copyright">此网站主要为 HUMAN CODING</div>
+        <a class="link" href="https://github.com/suarc"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+    </footer>
+    <script src="../assets/js/search-index.js"></script>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/highlight.min.js"></script>
+    <script src="../assets/js/behavior2.js"></script>
+</body>
+
+</html>
