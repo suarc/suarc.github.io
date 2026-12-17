@@ -23,9 +23,9 @@ export 声明语句                  // 必须要声明语句，不能写 export
 例如：
 
 ```
-export let arr = [1,2,3,4];
-export function add(a,b) {
-  return a+b;
+export let arr = [1, 2, 3, 4];
+export function add(a, b) {
+    return a + b;
 };
 ```
 
@@ -63,7 +63,7 @@ export function countAdd() { count++; };
 
 ```
 //index.js
-import {countAdd,count} from "./math.js";
+import { countAdd, count } from "./math.js";
 countAdd();
 console.log(count);     // 1
 count = 10;             // TypeError
@@ -89,8 +89,8 @@ count = 10;             // TypeError
 ```
 // math.js
 const a = 1234;
-export function add(a,b) {
-  return a + b;
+export function add(a, b) {
+    return a + b;
 }
 ```
 
@@ -116,7 +116,7 @@ a 是 math\.js 中定义的，没有被 export，所以无法被 index\.js 使�
 // math.js
 const a = 1234;
 export function add(x) {
-  return a + x;
+    return a + x;
 }
 ```
 
@@ -144,7 +144,7 @@ export function num() {...};      // main.js
 ```
 
 ```
-import { name,num } from "./main.js";
+import { name, num } from "./main.js";
 ```
 
 命名导出要求使用 **包含名字的花括号** 指定需要导入的内容。名字要和 export 对应，如果要修改名字，可以使用 as 改名（导出名 as 导入名）。例如：
@@ -215,7 +215,7 @@ import * as newObj from "./文件名.js";
 
 ```
 import * as math from "./math.js";
-console.log(math.add(2,4));      // 6
+console.log(math.add(2, 4));      // 6
 ```
 
 import \* as math 创建的对象 math，是 **模块命名空间对象**（Module Namespace Object，属于对象），专门存放导入的所有内容。
@@ -234,7 +234,7 @@ math['sqrt'] = function test() {...}      // TypeError
 ```
 // hello.js
 export default function sayHello() {
-  console.log('Hello,World!');
+    console.log('Hello,World!');
 }
 // index.js
 import * as hello from "./hello.js";
@@ -268,14 +268,14 @@ export * from "./log.js";
 其他模块就只需要：
 
 ```js
-import { add,strCheck,logWrite } from "./utils.js";
+import { add, strCheck, logWrite } from "./utils.js";
 ```
 
 如果不想导出全部，可以把 \* 替换为花括号 \+ 导出内容的标识符，也支持 as 改名。例如：
 
 ```js
 // utils.js
-export { add as plus,PI } from "./math.js";
+export { add as plus, PI } from "./math.js";
 ```
 
 #### 3、注意事项

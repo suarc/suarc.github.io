@@ -47,35 +47,33 @@
         <div class="decorationLine"></div>
         <article class="main" aria-label="笔记正文">
             <p>当项目变大时，手动测试往往非常麻烦，这时就可以编写测试脚本，使用机器进行固定的 <strong>单元测试</strong>（Unit Test），分别测试各个模块单元的功能。</p><h2 id="一-测试函数-断言函数">一、测试函数、断言函数</h2><p>单元测试需要导入 NodeJS 自带的 test 测试函数和 assert 断言函数，下面的示例代码均省略此导入。</p><pre><code class="language-js">import { test } from &#39;node:test&#39;;
-import assert from &#39;node:assert/strict&#39;;</code></pre><h3 id="一-test-函数">（一）test 函数</h3><pre><code class="language-js">test(&#39;测试名&#39;,&lt;测试函数&gt;);</code></pre><p>例如：</p><pre><code class="language-js">test(&#39;第一项测试&#39;,()=&gt;{
-  // 测试代码
-})</code></pre><p>若测试代码抛出错误，则测试失败；否则测试成功。</p><h3 id="二-assert-断言">（二）assert 断言</h3><h4 id="1-判断内容相等">1、判断内容相等</h4><p>assert（“断言”、“陈述”）可声明断言 “测试结果必为某种情况”；若测试结果不符合断言，则抛出 AssertionError 错误。基本语法：</p><ul><li><p>a 与 b 严格相等（===） —— assert.strictEqual(a,b);</p></li><li><p>a 与 b 不严格等（!==） —— assert.notStrictEqual(a,b);</p></li><li><p>a 与 b 结构上深层相等 —— assert.deepStrictEqual(a,b);</p></li></ul><pre><code class="language-js">const a = { name:&quot;Alice&quot;,age:&quot;20&quot; };
-const b = { name:&quot;Alice&quot;,age:&quot;20&quot; };
-assert.strictEqual(a,b);       // AssertionError；a、b 是不同对象，不严格相等
-assert.notStrictEqual(a,b);    // 通过，a !== b
-assert.deepStrictEqual(a,b);   // 通过；a、b 虽然是不同对象，但其结构和内容相同</code></pre><h4 id="2-判断报错相等">2、判断报错相等</h4><p>此外，还可以用 assert.throws 来判断程序是否在错误情况下正确地抛出了错误。语法如下：</p><pre><code class="language-js">assert.throws(&lt;待测函数&gt;,&lt;预期错误对象&gt;);</code></pre><p>例如：</p><pre><code class="language-js">function add(a,b)
-{
-  if(typeof a !== &#39;number&#39; || typeof b !== &#39;number&#39;)
-    throw new TypeError(&#39;A,B Must Be A Number!&#39;);
-  return a+b;
+import assert from &#39;node:assert/strict&#39;;</code></pre><h3 id="一-test-函数">（一）test 函数</h3><pre><code class="language-js">test(&#39;测试名&#39;,&lt;测试函数&gt;);</code></pre><p>例如：</p><pre><code class="language-js">test(&#39;第一项测试&#39;, () =&gt; {
+    // 测试代码
+})</code></pre><p>若测试代码抛出错误，则测试失败；否则测试成功。</p><h3 id="二-assert-断言">（二）assert 断言</h3><h4 id="1-判断内容相等">1、判断内容相等</h4><p>assert（“断言”、“陈述”）可声明断言 “测试结果必为某种情况”；若测试结果不符合断言，则抛出 AssertionError 错误。基本语法：</p><ul><li><p>a 与 b 严格相等（===） —— <code>assert.strictEqual(a,b)</code>;</p></li><li><p>a 与 b 不严格等（!==） —— <code>assert.notStrictEqual(a,b)</code>;</p></li><li><p>a 与 b 结构上深层相等 —— <code>assert.deepStrictEqual(a,b)</code>;</p></li></ul><pre><code class="language-js">const a = { name: &quot;Alice&quot;, age: &quot;20&quot; };
+const b = { name: &quot;Alice&quot;, age: &quot;20&quot; };
+assert.strictEqual(a, b);       // AssertionError；a、b 是不同对象，不严格相等
+assert.notStrictEqual(a, b);    // 通过，a !== b
+assert.deepStrictEqual(a, b);   // 通过；a、b 虽然是不同对象，但其结构和内容相同</code></pre><h4 id="2-判断报错相等">2、判断报错相等</h4><p>此外，还可以用 assert.throws 来判断程序是否在错误情况下正确地抛出了错误。语法如下：</p><pre><code class="language-js">assert.throws(&lt;待测函数&gt;,&lt;预期错误对象&gt;);</code></pre><p>例如：</p><pre><code class="language-js">function add(a, b) {
+    if (typeof a !== &#39;number&#39; || typeof b !== &#39;number&#39;)
+        throw new TypeError(&#39;A,B Must Be A Number!&#39;);
+    return a + b;
 }
 
 assert.throws(
-  ()=&gt;{ add(&#39;1&#39;,[2]) },
-  {
-    name:&quot;TypeError&quot;,
-    message:&quot;A,B Must Be A Number!&quot;,
-  }
-)            // 通过</code></pre><p>throws 第一个参数要求是函数名，因此需要使用 ()=&gt; { add(&#39;1&#39;,[2]) } 的方式来变相调用 add 函数，而不能直接写 add(&#39;1&#39;,[2])。</p><p>也可以使用 assert.throws(fn)、assert.throws(fn,TypeError) 来检测是否抛出错误、是否抛出特定错误（这里示例为 TypeError）。</p><p>此函数还有一个 “反函数”，用于判定对应代码不会抛出错误：</p><pre><code class="language-js">assert.doesNotThrow();</code></pre><h2 id="二-编写和运行单元测试-aaa原则">二、编写和运行单元测试（AAA原则）</h2><h4 id="1-编写单元测试">1、编写单元测试</h4><p>编写测试一般遵循 AAA 原则：Arrange（准备测试数据）、Act（执行待检代码）、Assert（检查结果）。</p><pre><code class="language-js">// utils.js
-export function add(a,b)
-{
-  return a - b    // 错误的加法函数
+    () =&gt; { add(&#39;1&#39;, [2]) },
+    {
+        name: &quot;TypeError&quot;,
+        message: &quot;A,B Must Be A Number!&quot;,
+    }
+)            // 通过</code></pre><p>throws 第一个参数要求是函数名，因此需要使用 ()=&gt; { add(&#39;1&#39;,[2]) } 的方式来变相调用 add 函数，而不能直接写 add(&#39;1&#39;,[2])。</p><p>也可以使用 <code>assert.throws(fn)</code>、<code>assert.throws(fn,TypeError)</code> 来检测是否抛出错误、是否抛出特定错误（这里示例为 TypeError）。</p><p>此函数还有一个 “反函数”，用于判定对应代码不会抛出错误：</p><pre><code class="language-js">assert.doesNotThrow();</code></pre><h2 id="二-编写和运行单元测试-aaa原则">二、编写和运行单元测试（AAA原则）</h2><h4 id="1-编写单元测试">1、编写单元测试</h4><p>编写测试一般遵循 AAA 原则：Arrange（准备测试数据）、Act（执行待检代码）、Assert（检查结果）。</p><pre><code class="language-js">// utils.js
+export function add(a, b) {
+    return a - b    // 错误的加法函数
 }</code></pre><pre><code class="language-js">import { add } from &quot;./utils.js&quot;;
 
-test(&#39;测试价格加法函数&#39;,()=&gt;{
-  const a = 12,b = 8;                // Arrange
-  const test1 = add(a,b);             // Act
-  assert.strictEqual(test1,20);       // Assert
+test(&#39;测试价格加法函数&#39;, () =&gt; {
+    const a = 12, b = 8;                // Arrange
+    const test1 = add(a, b);             // Act
+    assert.strictEqual(test1, 20);       // Assert
 });</code></pre><p>运行测试后报错，说明 add 函数设计错误。</p><p>若有多组测试共用相同数据，Arrange 也可以放在外面共享（注意保持 <strong>只读</strong>），但建议 Act、Assert 放在一起以使语义清晰。</p><h4 id="2-运行测试">2、运行测试</h4><p>除了直接运行测试 JS 代码外，NodeJS 允许批量执行测试，方法是在项目目录下执行：</p><pre><code class="language-bash">node --test</code></pre><p>NodeJS 会匹配符合下面规则的 JS 文件并执行；会按 test 函数中定义的测试名称显示测试结果（无名称则显示文件名）。</p><div class="md-table"><table><thead><tr><th style="text-align:center">文件名</th><th style="text-align:center">示例</th></tr></thead><tbody><tr><td style="text-align:center">*.test.js</td><td style="text-align:center">product.test.js</td></tr><tr><td style="text-align:center">*-test.js</td><td style="text-align:center">product-test.js</td></tr><tr><td style="text-align:center">*_test.js</td><td style="text-align:center">product_test.js</td></tr><tr><td style="text-align:center">test-*.js</td><td style="text-align:center">test-product.js</td></tr><tr><td style="text-align:center">test.js</td><td style="text-align:center">test.js</td></tr><tr><td style="text-align:center">test/ 目录中的 JS 文件</td><td style="text-align:center">test/product.js</td></tr></tbody></table></div><p>例如：</p><pre><code class="language-js">PS E:\JavaScript Learning&gt; node --test
 ✔ test\inventoryServiceTester.js (101.8645ms)
 ✔ getAllProducts 返回新数组 (0.9319ms)

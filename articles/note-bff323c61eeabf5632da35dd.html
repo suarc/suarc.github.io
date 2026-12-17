@@ -50,31 +50,31 @@
         </div>
         <div class="decorationLine"></div>
         <article class="main" aria-label="笔记正文">
-            <h2 id="一-js-的基本语法">一、JS 的基本语法</h2><p>JavaScript 是一门编程语言，DOM 中 getElement 等都是提供给 JavaScript 的 API，而非 JS 本身。JS 本身也可以写后端，如 NodeJS。</p><h4 id="1-基础语法"><strong>1、基础语法</strong></h4><p>JS 在语法风格上属于 C 系语言，JavaScript 的基本内容，如 for、if 等，与 C 语言差距不大，可以直接复用。</p><p>注意：JavaScript 中 == 表示宽松相等（执行类型转换），而 === 表示严格相等（不执行类型转换）。例如：</p><pre><code class="language-js">console.log(1==&quot;1&quot;);      //true
-console.log(1===&quot;1&quot;);     //false</code></pre><p>补一个三元运算符，C 语言中有，但我 C 语言学习时漏了：</p><pre><code class="language-text">语句 条件 ? 若为True则采用的表达式 : 若为False则采用的表达式 ;</code></pre><h4 id="2-数据类型"><strong>2、数据类型</strong></h4><p>JS 没有严格的类型区分，不执行严格的数据类型检查。例如 int、double 等（统一为number）。</p><p>JS 使用 let 定义变量、而 const 定义固定量（不能简单理解为常量。例如，const a=对象A，则不能将 a 指定为其他对象，但可以通过a改变对象A的属性内容）。</p><p>在 JS 中，若数据运算得不到有效的数字/值缺失时，一般有两种值：</p><ul><li><p>NaN —— <strong>非法数字</strong>，Not a Number，例如 0/0 的结果。NaN属于js的number类型。</p></li></ul><pre><code class="language-js">console.log(0 / 0);            // NaN
+            <h2 id="一-js-的基本语法">一、JS 的基本语法</h2><p>JavaScript 是一门编程语言，DOM 中 getElement 等都是提供给 JavaScript 的 API，而非 JS 本身。JS 本身也可以写后端，如 NodeJS。</p><h4 id="1-基础语法"><strong>1、基础语法</strong></h4><p>JS 在语法风格上属于 C 系语言，JavaScript 的基本内容，如 for、if 等，与 C 语言差距不大，可以直接复用。</p><p>注意：JavaScript 中 == 表示宽松相等（执行类型转换），而 === 表示严格相等（不执行类型转换）。例如：</p><pre><code class="language-js">console.log(1 == &quot;1&quot;);      //true
+console.log(1 === &quot;1&quot;);     //false</code></pre><p>补一个三元运算符，C 语言中有，但我 C 语言学习时漏了：</p><pre><code class="language-text">语句 条件 ? 若为True则采用的表达式 : 若为False则采用的表达式 ;</code></pre><h4 id="2-数据类型"><strong>2、数据类型</strong></h4><p>JS 没有严格的类型区分，不执行严格的数据类型检查。例如 int、double 等（统一为number）。</p><p>JS 使用 let 定义变量、而 const 定义固定量（不能简单理解为常量。例如，const a=对象A，则不能将 a 指定为其他对象，但可以通过a改变对象A的属性内容）。</p><p>在 JS 中，若数据运算得不到有效的数字/值缺失时，一般有两种值：</p><ul><li><p>NaN —— <strong>非法数字</strong>，Not a Number，例如 0/0 的结果。NaN属于js的number类型。</p></li></ul><pre><code class="language-js">console.log(0 / 0);            // NaN
 console.log(&quot;abc&quot; - 1);        // NaN
 //注意：1 / 0 返回的是 Infinity（无穷大）</code></pre><ul><li><p>undefined —— <strong>未定义值</strong>，即值缺失/未赋值。</p></li></ul><pre><code class="language-js">let b;
 console.log(b);                //undefined</code></pre><p>此外还有一个 Null，是显示表示“空值”的写法。</p><h4 id="3-字符串"><strong>3、字符串</strong></h4><p>可以用反引号来声明字符串模板:</p><pre><code class="language-text">`I am ${变量}`</code></pre><p>字符串模板允许引入变量作为字符串的内容。</p><p>字符串间可以直接使用加法、直接判断相等，例如：</p><pre><code class="language-js">console.log(&quot;AAA&quot; == &quot;AAA&quot;);         // true
 console.log(&quot;ABC&quot; + 1 + &quot;DEF&quot;);      // ABC1DEF</code></pre><p>JS 中双引号和单引号都可以定义字符串，两者没有区别，只是可以减少转义符（\）的使用。例如：</p><pre><code class="language-js">const s1 = &quot;It&#39;s ok&quot;;      // 里面单引号直接写
-const s2 = &#39;It\&#39;s ok&#39;;     // 里面的单引号要转义</code></pre><h2 id="二-js-数组与对象">二、JS 数组与对象</h2><h3 id="一-数组">（一）数组</h3><h4 id="1-基础信息"><strong>1、基础信息</strong></h4><p>JS 的数组和 C 语言一样，下标都是从 0 开始的。</p><pre><code class="language-js">let arr=[1,2,3,4];
-let arr=[];               //定义一个空的数组。</code></pre><p>数组内部元素可以是不同类型的（甚至可以存对象），长度也可以不定。arr.length 可取数组长度（可用于判断数组是否为空）。</p><ul><li><p>arr.push(x) 在末尾加元素。</p></li><li><p>arr.pop() 在末尾删除一个元素。</p></li><li><p>arr.unshift(x) 在开头加元素。</p></li><li><p>arr.shift() 在开头删除一个元素。</p></li></ul><h4 id="2-遍历"><strong>2、遍历</strong></h4><p>for of 是迭代遍历。</p><pre><code class="language-js">for (const score of scores) {
-  console.log(score);
-}</code></pre><p>forEach 对某个元素执行特定函数【function（元素变量马上定义）】。forEach 的返回值是 undefined。</p><pre><code class="language-js">arr.forEach(item =&gt; work(item,another));
-arr.forEach(work);        // 默认传入 item</code></pre><p>map（）新建数组（<strong>转换</strong>原有元素）。</p><pre><code class="language-js">newarr=arr.map(n =&gt; n * 2);
-newarr=arr.map(student =&gt; student.name);</code></pre><p>filter（）新建数组（<strong>挑选</strong>原有元素）。</p><pre><code class="language-js">newarr=arr.filter(score =&gt; score&gt;=60);</code></pre><p>注意：filter 本质上是执行一个函数，然后根据这个函数的返回值是 “truthy” 还是 “falsy” 类来决定某个元素是否保留。</p><p>filter 和 map 函数的返回值都是 <strong>新的数组</strong>。</p><h3 id="二-对象">（二）对象</h3><h4 id="1-定义方式">1、定义方式</h4><pre><code class="language-js">const student= {
-  name: &quot;&quot;,
-  age:18,
-  score:90
+const s2 = &#39;It\&#39;s ok&#39;;     // 里面的单引号要转义</code></pre><h2 id="二-js-数组与对象">二、JS 数组与对象</h2><h3 id="一-数组">（一）数组</h3><h4 id="1-基础信息"><strong>1、基础信息</strong></h4><p>JS 的数组和 C 语言一样，下标都是从 0 开始的。</p><pre><code class="language-js">let arr = [1, 2, 3, 4];
+let arr = [];               //定义一个空的数组。</code></pre><p>数组内部元素可以是不同类型的（甚至可以存对象），长度也可以不定。<code>arr.length</code> 可取数组长度（可用于判断数组是否为空）。</p><ul><li><p><code>arr.push(x)</code> 在末尾加元素。</p></li><li><p><code>arr.pop()</code> 在末尾删除一个元素。</p></li><li><p><code>arr.unshift(x)</code> 在开头加元素。</p></li><li><p><code>arr.shift()</code> 在开头删除一个元素。</p></li></ul><h4 id="2-遍历"><strong>2、遍历</strong></h4><p><code>for ... of</code> 是迭代遍历。</p><pre><code class="language-js">for (const score of scores) {
+    console.log(score);
+}</code></pre><p><code>.forEach()</code> 对某个元素执行特定函数【function（元素变量马上定义）】。forEach 的返回值是 undefined。</p><pre><code class="language-js">arr.forEach(item =&gt; work(item, another));
+arr.forEach(work);        // 默认传入 item</code></pre><p><code>.map()</code> 新建数组（<strong>转换</strong>原有元素）。</p><pre><code class="language-js">newarr = arr.map(n =&gt; n * 2);
+newarr = arr.map(student =&gt; student.name);</code></pre><p><code>.filter()</code> 新建数组（<strong>挑选</strong>原有元素）。</p><pre><code class="language-js">newarr = arr.filter(score =&gt; score &gt;= 60);</code></pre><p>注意：filter 本质上是执行一个函数，然后根据这个函数的返回值是 “truthy” 还是 “falsy” 类来决定某个元素是否保留。</p><p>filter 和 map 函数的返回值都是 <strong>新的数组</strong>。</p><h3 id="二-对象">（二）对象</h3><h4 id="1-定义方式">1、定义方式</h4><pre><code class="language-js">const student = {
+    name: &quot;&quot;,
+    age: 18,
+    score: 90
 }
-const a = {};            //定义一个空对象</code></pre><p>后定义的属性会覆盖前面定义的属性。注意属性结尾是逗号而非分号。</p><h4 id="2-对象的属性"><strong>2、对象的属性</strong></h4><p>操作属性的方法：</p><ul><li><p>取属性：student.name 或 student[&quot;name&quot;]（方括号可以用变量作为属性）</p></li><li><p>添加新属性：student.id=95;</p></li><li><p>删除属性：delete student.id;</p></li></ul><p>对象的属性值也可以是函数，如：</p><pre><code class="language-js">const student={
-  introduce: function() { console.log(`${this.name}`) }
+const a = {};            //定义一个空对象</code></pre><p>后定义的属性会覆盖前面定义的属性。注意属性结尾是逗号而非分号。</p><h4 id="2-对象的属性"><strong>2、对象的属性</strong></h4><p>操作属性的方法：</p><ul><li><p>取属性：<code>student.name</code> 或 <code>student[&quot;name&quot;]</code>（方括号可以用变量作为属性）</p></li><li><p>添加新属性：<code>student.id=95</code>;</p></li><li><p>删除属性：<code>delete student.id</code>;</p></li></ul><p>对象的属性值也可以是函数，如：</p><pre><code class="language-js">const student = {
+    introduce: function() { console.log(`${this.name}`) }
 }
-student.introduce();</code></pre><p>在这种情况下，this 指代的是对象本身。</p><h3 id="三-值的复制和引用">（三）值的复制和引用</h3><p>基本类型：和 C 语言一样，新建+复制。</p><p>对象、数组：“a，b” 等只是数组/对象的一个引用符号，因此a=数组、b=a，修改b会影响a。</p><p>如果要复制，使用展开语法 ...a，例如 [...a]、{ ...a }（但对象这样子只是浅拷贝，只复制第一层）</p><p>例如：</p><pre><code class="language-js">const a = {
+student.introduce();</code></pre><p>在这种情况下，this 指代的是对象本身。</p><h3 id="三-值的复制和引用">（三）值的复制和引用</h3><p>基本类型：和 C 语言一样，新建+复制。</p><p>对象、数组：“a，b” 等只是数组/对象的一个引用符号，因此a=数组、b=a，修改b会影响a。</p><p>如果要复制，使用展开语法 <code>...a</code>，例如 <code>[...a]</code>、<code>{ ...a }</code>（但对象这样子只是浅拷贝，只复制第一层）</p><p>例如：</p><pre><code class="language-js">const a = {
     name: &quot;Alice&quot;,
     address: {
         city: &quot;Tokyo&quot;
     }
-};</code></pre><p>用 b= { ...a } 时，成功把 name 直接复制到了 b 中，但 address 作为 a 这个对象的属性，本身也是一个对象，因此 b 复制时只复制了其引用。</p><p>要深拷贝，使用语法 structuredClone()。</p><p>同样地，数组也有类似的情况。</p><pre><code class="language-js">const a=[1,2,3,4];
+};</code></pre><p>用 <code>b= { ...a }</code> 时，成功把 name 直接复制到了 b 中，但 address 作为 a 这个对象的属性，本身也是一个对象，因此 b 复制时只复制了其引用。</p><p>要深拷贝，使用语法 <code>structuredClone()</code>。</p><p>同样地，数组也有类似的情况。</p><pre><code class="language-js">const a = [1, 2, 3, 4];
 console.log(...a);        //1 2 3 4</code></pre><p>上面是 ... 展开语法的实质——它会将可迭代的对象的元素依次展开为独立的实参。</p>
         </article>
     </section>

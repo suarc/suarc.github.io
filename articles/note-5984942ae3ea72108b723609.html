@@ -170,16 +170,16 @@ const student = {
     name,
     age,
     grade: 10
-};</code></pre><p>要注意的是，只有变量名/内容 = 属性名/内容的情况才能简写，其他情况仍按正常方法书写。</p><h2 id="六-对象的属性描述">六、对象的属性描述</h2><h3 id="一-属性描述">（一）属性描述</h3><p>除了属性名、属性内容外，JS 对象还具有 <strong>属性描述</strong>，规定了属性是否可被修改、可被枚举、可被删除或重新配置。</p><p>属性描述的获取方法是 Object.getOwnPropertyDescriptor(对象,属性名)。例如：</p><pre><code class="language-js">Object.getOwnPropertyDescriptor(a,&quot;name&quot;);</code></pre><p>例如：</p><pre><code class="language-js">const a = {
-  name:&quot;Alice&quot;
+};</code></pre><p>要注意的是，只有变量名/内容 = 属性名/内容的情况才能简写，其他情况仍按正常方法书写。</p><h2 id="六-对象的属性描述">六、对象的属性描述</h2><h3 id="一-属性描述">（一）属性描述</h3><p>除了属性名、属性内容外，JS 对象还具有 <strong>属性描述</strong>，规定了属性是否可被修改、可被枚举、可被删除或重新配置。</p><p>属性描述的获取方法是 <code>Object.getOwnPropertyDescriptor(对象,属性名)</code>。例如：</p><pre><code class="language-js">Object.getOwnPropertyDescriptor(a, &quot;name&quot;);</code></pre><p>例如：</p><pre><code class="language-js">const a = {
+    name: &quot;Alice&quot;
 };
 console.log(
-    Object.getOwnPropertyDescriptor(a,&quot;name&quot;)
+    Object.getOwnPropertyDescriptor(a, &quot;name&quot;)
 );</code></pre><p>得到的结果是这样的：</p><pre><code class="language-json">{
-  &quot;value&quot;:&quot;Alice&quot;,
-  &quot;writable&quot;:true,
-  &quot;enumerable&quot;:true,
-  &quot;configurable&quot;:true
+    &quot;value&quot;: &quot;Alice&quot;,
+    &quot;writable&quot;: true,
+    &quot;enumerable&quot;: true,
+    &quot;configurable&quot;: true
 }</code></pre><p>这里有四个属性：value、writable、enumerable、configurable。value 不用再说了，关键是剩下的三个：</p><h4 id="1-writable-可写属性">1、writable 可写属性</h4><p>此选项规定此属性的内容是否可被更改。</p><h4 id="2-enumerable-可被枚举">2、enumerable 可被枚举</h4><p>此选项规定此属性能否被枚举。</p><p>我们之前曾提到过，可以用 for in、提取对象为数组的枚举方法（Object.keys()等）、展开运算符（...）等方法来枚举对象的内容。enumerable 为 false 的属性不会出现在这些普通枚举方法的结果中。</p><p>已知 Object.prototype 的内置属性都是不可被枚举的。下面就是一个例子：</p><pre><code class="language-js">console.log(Object.prototype.constructor);            // Object
 const newarr = Object.entries(Object.prototype);
 console.log(newarr);                                  // []</code></pre><h4 id="3-configurable-可被配置">3、configurable 可被配置</h4><p>此选项规定了属性能否被删除、其描述能否被更改。如果 configurable 为 false，则 enumerable 将不能再更改，writable 只能从 true 单向改为 false，且无法删除属性。value 仍然由 writable 管理，writable 为 true 时仍然可以改 value。</p><p>注意：此属性的修改是<strong>无法复原</strong>的，因为 configurable: false 同样会阻止 JS 修改 configurable 属性，导致它不能被改回 true。</p><h3 id="二-设置属性描述">（二）设置属性描述</h3><h4 id="1-对象字面量创建的属性描述">1、对象字面量创建的属性描述</h4><p>通过对象字面量创建的对象默认是三个属性全部 true 的。例如：</p><pre><code class="language-js">Student.prototype = {
@@ -187,7 +187,7 @@ console.log(newarr);                                  // []</code></pre><h4 id="
     age: 20
 };
 console.log(Object.keys(Student.prototype));
-Object.getOwnPropertyDescriptor(Student.prototype,&quot;age&quot;);</code></pre><p>输出结果分别是：</p><pre><code class="language-js">[&quot;constructor&quot;, &quot;age&quot;]
+Object.getOwnPropertyDescriptor(Student.prototype, &quot;age&quot;);</code></pre><p>输出结果分别是：</p><pre><code class="language-js">[&quot;constructor&quot;, &quot;age&quot;]
 {
   &quot;value&quot;:20,
   &quot;writable&quot;:true,

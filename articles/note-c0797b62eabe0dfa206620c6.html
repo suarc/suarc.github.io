@@ -56,13 +56,13 @@
     this.name = name;
 }
 const teacher1 = new Teacher(&quot;Alice&quot;);
-console.log(teacher1.constructor);        // Teacher</code></pre><p>teacher1 对象不具有 constructor 属性，因此到 Teacher.prototype 中寻找，然后从 Teacher.prototype.constructor 得到了 Teacher 函数。</p><p>例如：</p><pre><code class="language-js">function Student(name) {
+console.log(teacher1.constructor);        // Teacher</code></pre><p>teacher1 对象不具有 constructor 属性，因此到 <code>Teacher.prototype</code> 中寻找，然后从 <code>Teacher.prototype.constructor</code> 得到了 Teacher 函数。</p><p>例如：</p><pre><code class="language-js">function Student(name) {
     this.name = name;
 }
 const student = new Student(&quot;Alice&quot;);
 // 通过 student.constructor 找到 Student
 const student2 = new student.constructor(&quot;Bob&quot;);
-console.log(student2.name); // Bob</code></pre><p>注意：constructor 并不是 JavaScript 专门为构造函数设计的特殊语法，也不是一种内部机制，而只是一个默认存在的普通属性。它是<strong>可以被任意更改</strong>的，只是<strong>默认指向它的构造函数</strong>。（如果 constructor 不存在，会在原型链上继续寻找 constructor，并且往往得到 Object.prototype.constructor，值是 Object。）</p><p>constructor 的存在为原型对象提供了一个 “构造它的构造函数” 的语义属性，可以用它为新对象分类（如 Student，Teacher 等），但由于它可被修改，因此不能绝对地将它用于判断对象的真实类型或创建来源。</p><h3 id="二-constructor-的属性描述">（二）constructor 的属性描述</h3><p>使用 <code>Object.getOwnPropertyDescriptor(Object.prototype,&quot;constructor&quot;)</code> 可得到如下内容：</p><pre><code class="language-js">{
+console.log(student2.name); // Bob</code></pre><p>注意：constructor 并不是 JavaScript 专门为构造函数设计的特殊语法，也不是一种内部机制，而只是一个默认存在的普通属性。它是<strong>可以被任意更改</strong>的，只是<strong>默认指向它的构造函数</strong>。（如果 constructor 不存在，会在原型链上继续寻找 constructor，并且往往得到 <code>Object.prototype.constructor</code>，值是 Object。）</p><p>constructor 的存在为原型对象提供了一个 “构造它的构造函数” 的语义属性，可以用它为新对象分类（如 Student，Teacher 等），但由于它可被修改，因此不能绝对地将它用于判断对象的真实类型或创建来源。</p><h3 id="二-constructor-的属性描述">（二）constructor 的属性描述</h3><p>使用 <code>Object.getOwnPropertyDescriptor(Object.prototype,&quot;constructor&quot;)</code> 可得到如下内容：</p><pre><code class="language-js">{
     value: Object,
     writable: true,
     enumerable: false,
@@ -79,7 +79,7 @@ function Dog(name)          // 狗的构造函数
 }
 Dog.prototype.bark = function() { console.log(`${this.name} 正在汪汪叫`); };
 
-const a = new Dog(&#39;Bob&#39;);</code></pre><p>我们这里新建了 Animal、Dog 这两个原型函数。显然狗属于动物，因此我们自然地想到 Dog 可以继承 Animal 的方法，从而使对象 a 同时具有 Dog 的自身方法 bark() 和 Animal 的公共方法 eat()。但是，这里是行不通的，因为 a 的原型链是这样的：</p><pre><code class="language-js">a =&gt; Dog.prototype =&gt; Object.prototype =&gt; null</code></pre><p>这里的原型链是默认的。如果我们想要实现上述功能，就需要在 Dog.prototype 后面加上 Animal.prototype，使原型链变成这样：</p><pre><code class="language-js">a =&gt; Dog.prototype =&gt; Animal.prototype =&gt; Object.prototype =&gt; null</code></pre><p>这就涉及到了原型链的更改。</p><h3 id="二-实现原型继承">（二）实现原型继承</h3><p>如何更改原型链？或者说，应当如何指定某个对象的原型对象？答案是使用 <code>Object.create()</code> 方法。</p><p><code>Object.create()</code> 方法会创建一个新对象，并且将其原型指向一个现有对象。例如：</p><pre><code class="language-js">const obj1 = Object.create(obj2);             //  创建了对象 a，其内容是 {}，并且其 [[prototype]] 指向对象 b</code></pre><p>这就是 <strong>原型继承</strong>。</p><p>回到我们上面的示例，我们再加一行：</p><pre><code class="language-js">Dog.prototype = Object.create(Animal.prototype);      // 新建一个 [[prototype]] =&gt; Animal.prototype 的空对象，并且将其赋给 Dog.prototype</code></pre><p>这样，就使 Dog.prototype 的原型对象指向了 Animal.prototype。不过要注意的是，由于 <code>Object.create()</code> 是新建没有自身属性的新对象，因此 Dog.prototype 的原有内容（如 constructor）会被清空。</p><p>完整代码如下：</p><pre><code class="language-js">function Animal(name) { this.name = name; }
+const a = new Dog(&#39;Bob&#39;);</code></pre><p>我们这里新建了 Animal、Dog 这两个原型函数。显然狗属于动物，因此我们自然地想到 Dog 可以继承 Animal 的方法，从而使对象 a 同时具有 Dog 的自身方法 bark() 和 Animal 的公共方法 eat()。但是，这里是行不通的，因为 a 的原型链是这样的：</p><pre><code class="language-js">a =&gt; Dog.prototype =&gt; Object.prototype =&gt; null</code></pre><p>这里的原型链是默认的。如果我们想要实现上述功能，就需要在 <code>Dog.prototype</code> 后面加上 <code>Animal.prototype</code>，使原型链变成这样：</p><pre><code class="language-js">a =&gt; Dog.prototype =&gt; Animal.prototype =&gt; Object.prototype =&gt; null</code></pre><p>这就涉及到了原型链的更改。</p><h3 id="二-实现原型继承">（二）实现原型继承</h3><p>如何更改原型链？或者说，应当如何指定某个对象的原型对象？答案是使用 <code>Object.create()</code> 方法。</p><p><code>Object.create()</code> 方法会创建一个新对象，并且将其原型指向一个现有对象。例如：</p><pre><code class="language-js">const obj1 = Object.create(obj2);             //  创建了对象 a，其内容是 {}，并且其 [[prototype]] 指向对象 b</code></pre><p>这就是 <strong>原型继承</strong>。</p><p>回到我们上面的示例，我们再加一行：</p><pre><code class="language-js">Dog.prototype = Object.create(Animal.prototype);      // 新建一个 [[prototype]] =&gt; Animal.prototype 的空对象，并且将其赋给 Dog.prototype</code></pre><p>这样，就使 <code>Dog.prototype</code> 的原型对象指向了 <code>Animal.prototype</code>。不过要注意的是，由于 <code>Object.create()</code> 是新建没有自身属性的新对象，因此 <code>Dog.prototype</code> 的原有内容（如 constructor）会被清空。</p><p>完整代码如下：</p><pre><code class="language-js">function Animal(name) { this.name = name; }
 function Dog(name) { this.name = name; }
 
 Animal.prototype.eat = function() { console.log(`${this.name} 正在吃东西`); };
@@ -130,7 +130,7 @@ const Mac = new Doctor(&quot;Mac&quot;, 40, &quot;Internal Medicine&quot;);</cod
     getPrice() {
         console.log(this.price)        // 原型方法
     }
-}</code></pre><p>这里有几个比较主要的概念：</p><ul><li><p>class 关键字：用于声明一个类，其后跟着 <strong>类名</strong>（这里是 <code>Product</code>），后续可以用 new + 类名（ <code>new Product</code> ）构造新对象。</p></li><li><p>内部的 constructor 函数：这个类的构造函数，和普通构造函数完全一样，可以设置参数、进行 this 的属性指定、借用其他构造函数。</p></li><li><p>内部的其他函数：这个类的 <strong>原型方法</strong>，挂在构造函数的原型上。这里不需要 <code>function</code> 关键字。</p></li></ul><h4 id="2-与普通构造函数的关系">2、与普通构造函数的关系</h4><p>JS 的 class 实际上就是通过构造函数来发挥作用的。JavaScript 的 class 并没有抛弃原型继承，而是在原型机制之上提供了更清晰的语法。</p><p>以上面的代码为例。如果 <code>const apple = new Product(&#39;apple&#39;,50)</code>，原型链是这样的：</p><pre><code class="language-text">apple --&gt; Product.prototype(含有getPrice()方法) --&gt; Function.prototype --&gt; Object.prototype</code></pre><p>和下面的代码 <strong>完全一致</strong>：</p><pre><code class="language-js">function Product(name,price) {
+}</code></pre><p>这里有几个比较主要的概念：</p><ul><li><p>class 关键字：用于声明一个类，其后跟着 <strong>类名</strong>（这里是 <code>Product</code>），后续可以用 new + 类名（ <code>new Product</code> ）构造新对象。</p></li><li><p>内部的 constructor 函数：这个类的构造函数，和普通构造函数完全一样，可以设置参数、进行 this 的属性指定、借用其他构造函数。</p></li><li><p>内部的其他函数：这个类的 <strong>原型方法</strong>，挂在构造函数的原型上。这里不需要 <code>function</code> 关键字。</p></li></ul><h4 id="2-与普通构造函数的关系">2、与普通构造函数的关系</h4><p>JS 的 class 实际上就是通过构造函数来发挥作用的。JavaScript 的 class 并没有抛弃原型继承，而是在原型机制之上提供了更清晰的语法。</p><p>以上面的代码为例。如果 <code>const apple = new Product(&#39;apple&#39;,50)</code>，原型链是这样的：</p><pre><code class="language-text">apple --&gt; Product.prototype(含有getPrice()方法) --&gt; Function.prototype --&gt; Object.prototype</code></pre><p>和下面的代码 <strong>完全一致</strong>：</p><pre><code class="language-js">function Product(name, price) {
     this.name = name;
     this.price = price;
 }
@@ -145,11 +145,11 @@ Product.prototype.getPrice = function() {
     }
 }
 </code></pre><p>我们再定义一个 Teacher 类，直接借用 Human 类的构造函数：</p><pre><code class="language-js">class Teacher extends Human {
-    constructor(name,age,income,rank) {
-        super(name,age,income);
+    constructor(name, age, income, rank) {
+        super(name, age, income);
         this.rank = rank;
     }
-}</code></pre><p>关键字 <code>extends</code>（注意是 <strong>第三人称单数</strong>）表示此类是父类的下级子类，具备父类的原型链。</p><p>关键字 <code>super</code> 就是 <strong>借用构造函数</strong>，表示借用父类的构造函数来构造本类的对象。注意：必须先用 <code>super()</code>，再继续用 this。</p><p>例如：</p><pre><code class="language-js">const a = new Teacher(&#39;Alice&#39;,56,&#39;4200$&#39;,&#39;Senior Teacher&#39;);
+}</code></pre><p>关键字 <code>extends</code>（注意是 <strong>第三人称单数</strong>）表示此类是父类的下级子类，具备父类的原型链。</p><p>关键字 <code>super</code> 就是 <strong>借用构造函数</strong>，表示借用父类的构造函数来构造本类的对象。注意：必须先用 <code>super()</code>，再继续用 this。</p><p>例如：</p><pre><code class="language-js">const a = new Teacher(&#39;Alice&#39;, 56, &#39;4200$&#39;, &#39;Senior Teacher&#39;);
 console.log(a.isRetired());        // 借用了 Human 的原型方法，输出 false
 console.log(a.income);             // 4200$</code></pre>
         </article>

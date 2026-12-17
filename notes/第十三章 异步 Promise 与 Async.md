@@ -1,4 +1,4 @@
-# JS学习——第十三章 异步编程
+# JS学习——第十三章 异步 Promise 与 Async
 
 ## 一、同步和异步
 
@@ -25,7 +25,7 @@ setTimeout(<被调函数>,<时间>);      // 时间的单位是 ms
 
 ```
 setTimeout(() => {
-  console.log("A");
+    console.log("A");
 }, 1000);
 ```
 
@@ -37,13 +37,13 @@ setTimeout(() => {
 
 ```
 setTimeout(() => {
-  console.log("A");
+    console.log("A");
 }, 0);
 
 console.log("B");
 
 for (let i = 1; i <= 1000000; i++) {
-  // 大量运算
+    // 大量运算
 }
 
 console.log("C");
@@ -70,11 +70,11 @@ Promise 是 JavaScript 内置的对象，用于表示一个异步操作 **最终
 首先要使用 new 方法构造 Promise 对象：
 
 ```
-const a = new Promise((resolve,reject)=>{
-  setTimeout(()=>{
-    if(condition) resolve(result);
-    else reject(result);
-  },1000);      // 异步函数
+const a = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        if (condition) resolve(result);
+        else reject(result);
+    }, 1000);      // 异步函数
 });
 ```
 
@@ -88,7 +88,7 @@ Promise 的状态确定后就无法改变。如果 Promise 此前已被设为 fu
 
 ### （二）then/catch/finally 方法
 
-当 promise 的状态分别为 fulfilled 和 rejected 时，会分别执行 p\.then 和 p\.catch 中的代码。只要 promise 的状态确定为 fulfilled 或 rejected，就会执行 p\.finally。
+当 promise 的状态分别为 fulfilled 和 rejected 时，会分别执行 `p.then` 和 `p.catch` 中的代码。只要 promise 的状态确定为 fulfilled 或 rejected，就会执行 `p.finally`。
 
 ```
 p.then(<被调函数>);
@@ -96,9 +96,9 @@ p.catch(<被调函数>);
 p.finally(<被调函数>);
 ```
 
-p\.then 和 p\.catch 都会向被调函数中传入 Promise 的结果；p\.finally 不传入，因为没有必要。（这里有些类似 try \{\.\.\.\} catch \{\.\.\.\} finally \{\.\.\.\} 但并不完全相同。）
+`p.then` 和 `p.catch` 都会向被调函数中传入 Promise 的结果；`p.finally` 不传入，因为没有必要。（这里有些类似 try \{\.\.\.\} catch \{\.\.\.\} finally \{\.\.\.\} 但并不完全相同。）
 
-实际上 p\.catch\(fn\) 是 p\.then\(undefined, fn\) 的简写。p\.then 的完整写法是 p\.then\(<fulfilled 回调函数\>, <rejected 回调函数\>\)，只是后者经常缺省、用单独的 p\.catch 来实现，这样语义更清晰。
+实际上 `p.catch(fn)` 是 `p.then(undefined, fn)` 的简写。`p.then` 的完整写法是 `p.then`\(<fulfilled 回调函数\>, <rejected 回调函数\>\)，只是后者经常缺省、用单独的 `p.catch` 来实现，这样语义更清晰。
 
 ### （三）链式调用和错误传播
 
@@ -127,23 +127,23 @@ finally 的规则要特殊一些：
 #### 2、示例分析
 
 ```
-const p = new Promise(resolve=>resolve(100));
+const p = new Promise(resolve => resolve(100));
 
-p.then(result=>{
-  result = result * 2;
-  console.log(result);
-  return result;                    // [A]
-}).then(result=>{
-  throw new Error('Error!');        // [B]
-}).then(result=>{
-  console.log('C');                 // [C]
-}).finally(()=>{
-  console.log('A');
-}).catch(error=>{
-  console.log(error.message);
-  return 100;
-}).then(result=>{
-  console.log(result);              // [D]
+p.then(result => {
+    result = result * 2;
+    console.log(result);
+    return result;                    // [A]
+}).then(result => {
+    throw new Error('Error!');        // [B]
+}).then(result => {
+    console.log('C');                 // [C]
+}).finally(() => {
+    console.log('A');
+}).catch(error => {
+    console.log(error.message);
+    return 100;
+}).then(result => {
+    console.log(result);              // [D]
 })
 ```
 
@@ -156,7 +156,7 @@ p.then(result=>{
 注意，如果将 then 展开写：
 
 ```
-p.then(fnA,fnB);
+p.then(fnA, fnB);
 ```
 
 则 fnA 中抛出的异常不会被 fnB 接到，因为它们是并列的。
@@ -165,22 +165,22 @@ p.then(fnA,fnB);
 
 ### （四）常量方法
 
-如果想直接创建一个状态为 rejected/fulfilled 并且明确以某值为结果的 Promise，可以使用 Promise\.resolve\(\)、Promise\.reject\(\)。
+如果想直接创建一个状态为 rejected/fulfilled 并且明确以某值为结果的 Promise，可以使用 `Promise.resolve()`、`Promise.reject()`。
 
 ```
 Promise.resolve(500);                     // Fulfilled Promise, 结果 500
 Promise.reject(new Error('Error!'))       // Rejected Promise, 结果 Error 且其 message 为 'Error!'
 ```
 
-以 Promise\.resolve\(\) 为例，它可以等价为 new Promise\(resolve=\>resolve\(\)\)。
+以 `Promise.resolve()` 为例，它可以等价为 new Promise\(resolve=\>resolve\(\)\)。
 
 ## 四、Promise 进阶
 
-假设我们有三个并行操作（互不依赖），需要它们均执行结束后再执行某代码。then 链式调用需要等上一个 Promise 得到结果后再执行下一步操作，如果使用 then，需要依次、先后发起请求，会导致延迟叠加。对于这种情况，Promise 提供了一些组合方法，允许我们先分别发起这些操作，再使用 Promise\.all 等方法统一协调它们的结果。
+假设我们有三个并行操作（互不依赖），需要它们均执行结束后再执行某代码。then 链式调用需要等上一个 Promise 得到结果后再执行下一步操作，如果使用 then，需要依次、先后发起请求，会导致延迟叠加。对于这种情况，Promise 提供了一些组合方法，允许我们先分别发起这些操作，再使用 `Promise.all` 等方法统一协调它们的结果。
 
-### （一）Promise\.all
+### （一）`Promise.all`
 
-使用 Promise\.all 方法，可以允许我们同时协调三个异步操作，等它们全部执行结束后再返回 Fulfilled Promise，执行 then。
+使用 `Promise.all` 方法，可以允许我们同时协调三个异步操作，等它们全部执行结束后再返回 Fulfilled Promise，执行 then。
 
 例如：
 
@@ -189,19 +189,19 @@ const p1 = getUser();        // Promise p1, 结果 A
 const p2 = getProduct();     // Promise p2, 结果 B
 const p3 = getWallet();      // Promise p3, 结果 C
 
-Promise.all([p1,p2,p3])
-  .then(result => console.log(result));      // ['A','B','C']
+Promise.all([p1, p2, p3])
+    .then(result => console.log(result));      // ['A','B','C']
 ```
 
-Promise\.all 可接受一个数组，其中包括需要并行执行的几个 Promise；等这些 Promise 都 Fulfilled 时，Promise\.all 会变为 Fulfilled，从而触发 then 的执行。
+`Promise.all` 可接受一个数组，其中包括需要并行执行的几个 Promise；等这些 Promise 都 Fulfilled 时，`Promise.all` 会变为 Fulfilled，从而触发 then 的执行。
 
-传给 then 的 result 是一个数组，其中包括各个 Promise 的结果（按 Promise\.all\(\) 的顺序出现）。
+传给 then 的 result 是一个数组，其中包括各个 Promise 的结果（按 `Promise.all()` 的顺序出现）。
 
 数组也有类似对象的解构语法：
 
 ```
-const arr = [1,2,3];
-const [a,b,c] = arr;
+const arr = [1, 2, 3];
+const [a, b, c] = arr;
 console.log(b);        // 2
 ```
 
@@ -214,89 +214,89 @@ Promise.all([p1,p2,p3])
 
 括号表示 \[r1,r2,r3\] 是回调函数的参数列表。箭头函数中，若传入的参数在形参位置即被解构，则不能省略参数列表的括号。
 
-注意：只要有一个输入 Promise 被拒绝，Promise\.all 返回的 Promise 就会被拒绝，其拒绝原因是首先被处理到的拒绝原因。
+注意：只要有一个输入 Promise 被拒绝，`Promise.all` 返回的 Promise 就会被拒绝，其拒绝原因是首先被处理到的拒绝原因。
 
-传入空数组会使 Promise\.all 直接以空数组完成；数组内填入普通值，Promise\.all 会将其视为以该值完成的 Fulfilled Promise。
+传入空数组会使 `Promise.all` 直接以空数组完成；数组内填入普通值，`Promise.all` 会将其视为以该值完成的 Fulfilled Promise。
 
-Promise\.all 只负责判断，不负责管理。Promise\.all 变 Rejected 并不会导致剩下的 Promise 被停止；Promise\.all 也不负责启动传入给它的 Promise，启动是另外进行的。
+`Promise.all` 只负责判断，不负责管理。`Promise.all` 变 Rejected 并不会导致剩下的 Promise 被停止；`Promise.all` 也不负责启动传入给它的 Promise，启动是另外进行的。
 
-### （二）Promise\.allSettled
+### （二）`Promise.allSettled`
 
-在 Promise\.all 中，只要出现一个 Rejected Promise，Promise\.all 就会变为 Rejected。如果我们只是希望统一处理各个异步操作，不希望一个异步操作的失败连累其他所有异步操作，则可以使用 Promise\.allSettled。
+在 `Promise.all` 中，只要出现一个 Rejected Promise，`Promise.all` 就会变为 Rejected。如果我们只是希望统一处理各个异步操作，不希望一个异步操作的失败连累其他所有异步操作，则可以使用 `Promise.allSettled`。
 
-Promise\.allSettled 基本语法和 all 相同，但不会因为 Rejected Promise 而使自己变为 Rejected。正常使用情况下，Promise\.allSettled 会**等所有 Promise 都确定后再变为 fulfilled**，并且输出一个对象数组，描述各个 Promise 的情况：
+`Promise.allSettled` 基本语法和 all 相同，但不会因为 Rejected Promise 而使自己变为 Rejected。正常使用情况下，`Promise.allSettled` 会**等所有 Promise 都确定后再变为 fulfilled**，并且输出一个对象数组，描述各个 Promise 的情况：
 
 ```js
 const p1 = Promise.resolve(100);
 const p2 = Promise.reject(100);
 
-Promise.allSettled([p1,p2]).then(result => console.log(result));
+Promise.allSettled([p1, p2]).then(result => console.log(result));
 ```
 
 输出是：
 
 ```js
 [
-  { status:'fulfilled',value:100 },
-  { status:'rejected',reason:100 }
+    { status: 'fulfilled', value: 100 },
+    { status: 'rejected', reason: 100 }
 ]
 ```
 
 随后就可以根据对象的内容，分别对不同异步操作进行处理。对象数组中对象排列顺序仍然和 Promise 传入顺序一致。
 
-Promise\.allSettled、Promise\.all 都可以收到传回的 Rejected Promise，使之沿 allSettled、all 的调用链被处理。
+`Promise.allSettled`、`Promise.all` 都可以收到传回的 Rejected Promise，使之沿 allSettled、all 的调用链被处理。
 
-### （三）Promise\.race\(\) 和 Promise\.any\(\)
+### （三）`Promise.race()` 和 `Promise.any()`
 
-假设我们需要从多个不同渠道执行同一操作（例如，从三个服务器获取同一张图片，谁先到就用谁的），就不必等待所有 Promise 均得出结果，只要一个 Promise 得出结果就可继续。这时，就需要使用 Promise\.race\(\)、Promise\.any\(\) 方法，其参数、回调函数传入值等规则和 Promise\.all 一样。
+假设我们需要从多个不同渠道执行同一操作（例如，从三个服务器获取同一张图片，谁先到就用谁的），就不必等待所有 Promise 均得出结果，只要一个 Promise 得出结果就可继续。这时，就需要使用 `Promise.race()`、`Promise.any()` 方法，其参数、回调函数传入值等规则和 `Promise.all` 一样。
 
-#### 1、Promise\.race —— 取先得出结果的
+#### 1、`Promise.race` —— 取先得出结果的
 
-Promise\.race 规定：哪个 Promise 先得出结果（从 Pending 变为 Rejected 或 Fulfilled），就采用哪个 Promise 的状态和结果继续（“竞速”）。
+`Promise.race` 规定：哪个 Promise 先得出结果（从 Pending 变为 Rejected 或 Fulfilled），就采用哪个 Promise 的状态和结果继续（“竞速”）。
 
 例如，下面的代码实现了 httpRequest 超时处理：
 
 ```
 const a = fetch(url);
-const b = new Promise((resolve,reject)=>{
-  setTimeout(()=>{
-    reject(new Error('Timeout!'));
-  },1000);
+const b = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        reject(new Error('Timeout!'));
+    }, 1000);
 });
 
-Promise.race([a,b]).then(result => { /*业务代码*/ }).catch(error => { /*超时处理*/ });
+Promise.race([a, b]).then(result => { /*业务代码*/ }).catch(error => { /*超时处理*/ });
 ```
 
 如果计时器先于 fetch 得出结果，则直接抛出错误，走超时处理的相关操作。
 
-Promise\.race\(\[\]\) 的状态永远是 Pending。
+`Promise.race([])` 的状态永远是 Pending。
 
-#### 2、Promise\.any —— 取先成功的
+#### 2、`Promise.any` —— 取先成功的
 
-Promise\.race 取先得出结果的，而 Promise\.any 取先成功的。例如，从三个服务器获取同一张图片，第一个服务器立即返回 Rejected Promise，我们仍然希望能用后面的 Promise 中先到的那个。
+`Promise.race` 取先得出结果的，而 `Promise.any` 取先成功的。例如，从三个服务器获取同一张图片，第一个服务器立即返回 Rejected Promise，我们仍然希望能用后面的 Promise 中先到的那个。
 
 例如：
 
 ```
 const a = fetch('http://example.com/1/1.jpg');
 const b = fetch('http://example.com/2/1.jpg');
-Promise.any([a,b]).then( /*执行展示图片的代码*/ );
+Promise.any([a, b]).then( /*执行展示图片的代码*/);
 ```
 
 哪个 fetch 成功，就取该 fetch 的 Promise 状态和结果。
 
-如果全部失败，则 Promise\.any 会返回一个 Rejected Promise，且其结果（错误对象）为 AggregateError。AggregateError 是一种特殊的错误对象，其包含 errors 属性，以数组原因展示各个 Promise 的失败原因，顺序与 Promise\.any 传入数组顺序一致。例如：
+如果全部失败，则 `Promise.any` 会返回一个 Rejected Promise，且其结果（错误对象）为 AggregateError。AggregateError 是一种特殊的错误对象，其包含 errors 属性，以数组原因展示各个 Promise 的失败原因，顺序与 `Promise.any` 传入数组顺序一致。例如：
 
 ```
 const a = Promise.reject('Reason A');
 const b = Promise.reject('Reason B');
 
-Promise.any([a,b]).catch(error => {
-  console.log(error.errors);      // ['Reason A','Reason B']
+Promise.any([a, b]).catch(error => {
+    console.log(error.errors);      // ['Reason A','Reason B']
 });
 ```
 
-Promise\.any\(\[\]\) 的状态是 Rejected，并且会抛 AggregateError。
+`Promise.any`\(\[\]\) 的状态是 Rejected，并且会抛 AggregateError。
 
 ## 五、宏任务和微任务
 
@@ -305,13 +305,13 @@ Promise\.any\(\[\]\) 的状态是 Rejected，并且会抛 AggregateError。
 例如：
 
 ```
-const p = new Promise((resolve,reject)=>{
-  setTimeout(()=>{
-    console.log('A');
-  },0);
-  reject(100);
+const p = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        console.log('A');
+    }, 0);
+    reject(100);
 });
-p.catch((value)=>{ console.log('B'); });
+p.catch((value) => { console.log('B'); });
 ```
 
 结果是 B、A。这是因为 then、catch、finally 的回调函数是微任务，setTimeout\(\) 则是宏任务，排队时微任务更优先。
@@ -324,11 +324,11 @@ JS 的任务排队机制可以理解为：宏任务中的同步代码 \-\> 完�
 const a = Promise.reject(new Error('Rejected'));
 
 Promise.all([a]).then().catch(error => {
-  console.log(error.message);
+    console.log(error.message);
 });
 
 Promise.any([a]).catch(() => {
-  console.log('Any');
+    console.log('Any');
 });
 ```
 
@@ -368,14 +368,12 @@ const test = async () => {};        // 表达式中箭头函数声明
 异步函数的所有返回值都会被处理为 Promise，其内部代码可通过 return 来返回一个 Fulfilled Promise，通过 throw 异常值来返回一个 Rejected Promise。
 
 ```
-async function test()
-{
-  return 100;                         // Fulfilled Promise，结果为 100
+async function test() {
+    return 100;                         // Fulfilled Promise，结果为 100
 }
 
-async function test2()
-{
-  throw new Error('Error!');          // Rejected Promise，结果为 Error 对象
+async function test2() {
+    throw new Error('Error!');          // Rejected Promise，结果为 Error 对象
 }
 ```
 
@@ -395,16 +393,15 @@ await 用于等待一个值（通常是 Promise）的处理结果。若等待的
 <等待结果> = await <待等待的值>;
 ```
 
-某种意义上来说，await 有些类似于 promise\.then\(\)，只是回调函数内的代码被直接放到了后面。
+某种意义上来说，await 有些类似于 `promise.then()`，只是回调函数内的代码被直接放到了后面。
 
 例如：
 
 ```
-async function test()
-{
-  console.log('A');
-  const result = await new Promise(resolve => setTimeout(() => { resolve('B') } ,1000));
-  console.log(result);
+async function test() {
+    console.log('A');
+    const result = await new Promise(resolve => setTimeout(() => { resolve('B') }, 1000));
+    console.log(result);
 }
 ```
 
@@ -412,7 +409,7 @@ async function test()
 
 注意：await 后并不是只能接 Promise。如果接的不是 Promise，await 会将其包装为 Promise（普通值 \-\> 结果为该值的 Fulfilled Promise）再处理。
 
-还需要注意区别：await new Error\('A'\) 会得到 Fulfilled 但结果为 Error 对象的 Promise，因为它相当于 Promise\.resolve\(new Error\('A'\)\)；而 await Promise\.reject\(\) 则会抛出异常。
+还需要注意区别：await new Error\('A'\) 会得到 Fulfilled 但结果为 Error 对象的 Promise，因为它相当于 `Promise.resolve`\(new Error\('A'\)\)；而 await `Promise.reject()` 则会抛出异常。
 
 await 不会阻塞 JS 主线程的执行，而只是在并发工作中调度任务。例如：
 
@@ -439,24 +436,23 @@ console.log('D');
 下面是一个使用 Promise 写的异步代码片段：
 
 ```
-const p = new Promise(resolve=>resolve(100));
+const p = new Promise(resolve => resolve(100));
 
 p.then(result => {
-  return result * 2;
+    return result * 2;
 }).then(result => {
-  console.log(result);
+    console.log(result);
 });
 ```
 
 下面是 async / await 的简化写法：
 
 ```
-async function test()
-{
-  const p = new Promise(resolve=>resolve(100));
-  let result = await p;
-  result = result * 2;
-  console.log(result);
+async function test() {
+    const p = new Promise(resolve => resolve(100));
+    let result = await p;
+    result = result * 2;
+    console.log(result);
 }
 
 test();
@@ -477,13 +473,13 @@ await id = getId(name.value);
 
 这里 getId 会报错，因为 getName 这一异步操作要下一轮才求值，但本轮的 getId 就用了它。
 
-为了解决这个问题，我们可以在 Promise\.allSettled 前加上 await，这样就能保证 name 取到值后才轮到 getId 被调用。
+为了解决这个问题，我们可以在 `Promise.allSettled` 前加上 await，这样就能保证 name 取到值后才轮到 getId 被调用。
 
 ## 七、Async/Await 中错误的处理
 
 Async/Await 是建立在 Promise 上的语法糖，它允许我们用 return、throw 关键字和普通函数错误处理机制 try\-catch 等来自然地编写异步函数。
 
-这就要涉及到 Rejected Promise、Promise 结果、promise\.catch\(\) 和 JS 异常、普通值、try\-catch 错误处理机制之间的关系和转化。
+这就要涉及到 Rejected Promise、Promise 结果、`promise.catch()` 和 JS 异常、普通值、try\-catch 错误处理机制之间的关系和转化。
 
 ### （一）Async/Await 对 Promise 的转化
 
@@ -500,21 +496,20 @@ Async/Await 是建立在 Promise 上的语法糖，它允许我们用 return、t
 - Await 会将其接到的 Fulfilled Promise 转化为普通值，其内容是 Promise 的结果。（如果接到普通值，就把它变成 Promise，再重新变回普通值。）
 - 若 Await 接到了 Rejected Promise，则它会抛出异常。
 
-它们的规则和 promise\.then 的规则是类似的，其实就是保留信息量的前提下把普通值封装为 Promise，或者把 Promise 拆为普通值。Rejected 和异常相互转换，Promise 的值和异常原因/普通值相互转换，万变不离其宗。
+它们的规则和 `promise.then` 的规则是类似的，其实就是保留信息量的前提下把普通值封装为 Promise，或者把 Promise 拆为普通值。Rejected 和异常相互转换，Promise 的值和异常原因/普通值相互转换，万变不离其宗。
 
 ### （二）使用 try\-catch 处理错误
 
-promise\.catch\(\) 和 try\.\.\.catch 很像，但前者处理的是 Promise 链式调用中传播的 Rejected Promise，而后者处理的是异常。借助 Async/Await 对 Promise 的转化，我们可以同时利用这两个方法来处理错误。
+`promise.catch()` 和 try\.\.\.catch 很像，但前者处理的是 Promise 链式调用中传播的 Rejected Promise，而后者处理的是异常。借助 Async/Await 对 Promise 的转化，我们可以同时利用这两个方法来处理错误。
 
 #### 1、Await 错误处理
 
 先看一个出错场景：
 
 ```
-async function test()
-{
-  const result = await Promise.reject(100);
-  return result;
+async function test() {
+    const result = await Promise.reject(100);
+    return result;
 }
 test();
 ```
@@ -522,14 +517,13 @@ test();
 这里 await 接到 Rejected Promise 后将其转化为了异常。于是，我们就可以使用 try\-catch 处理错误了：
 
 ```
-async function test()
-{
-  try {
-    const result = await Promise.reject(100);
-  }
-  catch(error) {
-    console.log(error);        // 100
-  }
+async function test() {
+    try {
+        const result = await Promise.reject(100);
+    }
+    catch (error) {
+        console.log(error);        // 100
+    }
 }          // 最终得到 undefined，因为 catch 解决了异常，同时并无新的 return
 ```
 
@@ -542,19 +536,18 @@ async function test()
 还是上面的出错场景：
 
 ```
-async function test()
-{
-  const result = await Promise.reject(100);
-  return result;
+async function test() {
+    const result = await Promise.reject(100);
+    return result;
 }
 test();
 ```
 
-如果不在函数内侧使用 try\-catch，则 await 转化得到的异常会被 async 转化为 Rejected Promise。（如果它一直没有被处理，宿主环境会将其报告为未处理的 Promise rejection。）这时，我们就可以使用 promise\.catch\(\) 来处理了。
+如果不在函数内侧使用 try\-catch，则 await 转化得到的异常会被 async 转化为 Rejected Promise。（如果它一直没有被处理，宿主环境会将其报告为未处理的 Promise rejection。）这时，我们就可以使用 `promise.catch()` 来处理了。
 
 ```
 test().catch(error => {
-  console.log(error);        // 100
+    console.log(error);        // 100
 });
 ```
 
@@ -565,9 +558,8 @@ test().catch(error => {
 假如程序中有一个单独的异步函数：
 
 ```
-async function test()
-{
-  recordLog();
+async function test() {
+    recordLog();
 }
 ```
 
@@ -586,14 +578,14 @@ async function test()
 
 ## 八、综合使用异步函数编程
 
-我们已经有了 async 用于定义异步函数，有了 await 用于等待异步函数求出结果，有了 Promise\.all 等方法可以组合多个 Promise。这样，我们就可以组合使用它们，完成复杂的异步任务：
+我们已经有了 async 用于定义异步函数，有了 await 用于等待异步函数求出结果，有了 `Promise.all` 等方法可以组合多个 Promise。这样，我们就可以组合使用它们，完成复杂的异步任务：
 
 ```
 export async function loadProductPage(id) {
     try {
         showLoading();
 
-        const productTask = async function () {
+        const productTask = async function() {
             let product;
             try {
                 product = await getProduct(id);
@@ -613,7 +605,7 @@ export async function loadProductPage(id) {
             else showRecommendationsUnavailable(recommendations.reason);
         };
 
-        const commentsTask = async function () {
+        const commentsTask = async function() {
             let comments;
             try {
                 comments = await getComments(id);
@@ -648,11 +640,11 @@ export async function loadProductPage(id) {
 
 ```js
 try {
-  const product = await getProduct(id);
-  renderProduct(product);
+    const product = await getProduct(id);
+    renderProduct(product);
 }
 catch (error) {
-  showProductError(error);
+    showProductError(error);
 }
 ```
 

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>JS学习——第十六章 浏览器异步机制 · TECH NOTES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/style2.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/fontawesome.css">
+    <link rel="stylesheet" href="../assets/css/code-theme.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+
+<body class="article-page">
+    <nav aria-label="主导航">
+        <a class="title" href="../index.html">TECH NOTES</a>
+        <form class="searchBar" role="search">
+            <input type="search" aria-label="搜索笔记" aria-controls="search-results" placeholder="搜索笔记" autocomplete="off" />
+            <button class="button" type="submit" aria-label="搜索" aria-controls="search-results" aria-expanded="false"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
+        </form>
+        <div class="desktop-links"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div>
+<details class="mobile-links"><summary class="navBtn">更多</summary><div class="mobile-menu"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div></details>
+    </nav>
+    <div class="searchContent" id="search-results" hidden>
+        <p class="searchStatus" role="status"></p>
+        <div class="searchItems" aria-label="搜索结果"></div>
+    </div>
+    <main>
+        <h1 class="title">JS学习——第十六章 浏览器异步机制</h1>
+        <div class="descriptions">
+            <img src="../assets/img/avatar.jpg" alt="" />
+            <p class="text">SuArch</p>
+        </div>
+    </main>
+    <section class="content">
+        <div class="aside">
+            <div class="title">当前目录</div>
+            <a class="tab tabH2" href="#%E4%B8%80-%E5%AE%9A%E6%97%B6%E5%99%A8">（一）定时器</a>
+<a class="tab tabH4" href="#1-settimeout">1、setTimeout</a>
+<a class="tab tabH4" href="#2-setinterval">2、setInterval</a>
+        </div>
+        <div class="decorationLine"></div>
+        <article class="main" aria-label="笔记正文">
+            <h2 id="一-定时器">（一）定时器</h2><h4 id="1-settimeout">1、setTimeout</h4><p>之前已经学过 <code>setTimeout()</code>函数，但我们还未注意过 <code>setTimeout()</code> 的返回值。实际上它会返回一个计时器的 ID， 我们可以用这个 ID 来取消计时器：</p><pre><code class="language-js">const timer = setTimeout(() =&gt; {
+    console.log(&#39;Hello&#39;);
+}, 3000);
+
+clearTimeout(timer);</code></pre><p>这里出现了新方法：<code>clearTimeout(timer)</code> ，可以根据计时器的 ID 取消计时器。</p><h4 id="2-setinterval">2、setInterval</h4><p><code>setInterval()</code> 和 <code>setTimeout()</code> 一样，都是定时执行某任务，但后者只执行一次，前者则周期性执行：</p><pre><code class="language-js">setInterval(()=&gt;console.log(&#39;hello&#39;),1000);</code></pre><p>对于上面的代码，每过 1000ms 的周期，控制台会输出一次 hello。</p>
+        </article>
+    </section>
+    <footer id="about">
+        <div class="copyright">此网站主要为 HUMAN CODING</div>
+        <a class="link" href="https://github.com/suarc"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+    </footer>
+    <script src="../assets/js/search-index.js"></script>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/highlight.min.js"></script>
+    <script src="../assets/js/behavior2.js"></script>
+</body>
+
+</html>

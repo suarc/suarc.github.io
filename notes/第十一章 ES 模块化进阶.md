@@ -13,7 +13,7 @@ import { sayHello } from "./math.js";
 ```
 //math.js
 export function sayHello() {
-  console.log('Hello!');
+    console.log('Hello!');
 }
 ```
 
@@ -44,11 +44,11 @@ import { b } from "./b.js";
 
 ```
 //math.js
-let E = 1; 
+let E = 1;
 console.log('[LOG] math.js loaded successfully!');
 export function e(x) {
-  console.log('getE');
-  return E;
+    console.log('getE');
+    return E;
 }
 E = 2.74;
 ```
@@ -95,9 +95,8 @@ index.js            // 最后执行
 // count.js
 console.log('count.js被执行了！');
 export let count = 0;
-export function countAdd()
-{
-  count++;
+export function countAdd() {
+    count++;
 }
 ```
 
@@ -153,21 +152,21 @@ count1、count2 均来自同一个模块，引用相同的模块缓存，因此 
 ```
 // index.js
 import { a } from "./a.js";
-console.log("index:",a);
+console.log("index:", a);
 ```
 
 ```
 // a.js
 import { b } from "./b.js";
 export const a = 10;
-console.log("B:",b);
+console.log("B:", b);
 ```
 
 ```
 // b.js
 import { a } from "./a.js";
 export const b = 20;
-console.log("A:",a);
+console.log("A:", a);
 ```
 
 JS 会根据依赖关系，按 b\.js \-\-\> a\.js \-\-\> index\.js 顺序运行。最先执行的是 b\.js，而剩下两个 js 均未执行。这时 b\.js 中引用了 a\.js 中的 a，但 a\.js 尚未初始化、处在 **暂时性死区**（TDZ），导致 b\.js 无法得到 a，于是 ReferenceError 报错，程序停止。
@@ -182,9 +181,9 @@ JS 会根据依赖关系，按 b\.js \-\-\> a\.js \-\-\> index\.js 顺序运行�
 
 ```
 // a.js
-import { b,sayA } from "./b.js";
+import { b, sayA } from "./b.js";
 export const a = 10;
-console.log("B:",b);
+console.log("B:", b);
 sayA();
 ```
 
@@ -192,9 +191,8 @@ sayA();
 // b.js
 import { a } from "./a.js";
 export const b = 20;
-export function sayA()
-{
-  console.log("A:",a); 
+export function sayA() {
+    console.log("A:", a);
 }
 ```
 
@@ -226,7 +224,7 @@ const products = [
 可配合 map 新建数组和 \.\.\. 展开语法。例如：
 
 ```
-return products.map(item=>({...item}));
+return products.map(item => ({ ...item }));
 ```
 
 对象展开 \{\.\.\.\} 的花括号可能被误解析为箭头函数的函数体标志，因此加上 \( \) 用于说明 \{\.\.\.item\} 是一个 **表达式 **而不是一个函数。
@@ -247,7 +245,7 @@ structureClone\(\) 只关心对象自身的、可枚举的属性，对挂在用�
 
 ### （二）冻结原始数据
 
-使用 Object\.freeze\(\) 函数，可使对应的数据变成 “只读”，严格模式下修改会报 TypeError。其作用机制为：将对象的属性的属性描述 writable 和 configurable 设置为 false，且阻止向对象中增删属性。
+使用 `Object.freeze()` 函数，可使对应的数据变成 “只读”，严格模式下修改会报 TypeError。其作用机制为：将对象的属性的属性描述 writable 和 configurable 设置为 false，且阻止向对象中增删属性。
 
 例如：
 
@@ -256,7 +254,7 @@ Object.freeze(products[0]);
 products[0].name = "Surface Go";      // TypeError
 ```
 
-注意：Object\.freeze\(\) 是不可逆的，且同样是浅层的，对深层结构不生效。
+注意：`Object.freeze()` 是不可逆的，且同样是浅层的，对深层结构不生效。
 
 ## 六、在模块项目中抛出错误
 

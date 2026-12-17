@@ -14,7 +14,7 @@ const teacher1 = new Teacher("Alice");
 console.log(teacher1.constructor);        // Teacher
 ```
 
-teacher1 对象不具有 constructor 属性，因此到 Teacher\.prototype 中寻找，然后从 Teacher\.prototype\.constructor 得到了 Teacher 函数。
+teacher1 对象不具有 constructor 属性，因此到 `Teacher.prototype` 中寻找，然后从 `Teacher.prototype.constructor` 得到了 Teacher 函数。
 
 例如：
 
@@ -28,7 +28,7 @@ const student2 = new student.constructor("Bob");
 console.log(student2.name); // Bob
 ```
 
-注意：constructor 并不是 JavaScript 专门为构造函数设计的特殊语法，也不是一种内部机制，而只是一个默认存在的普通属性。它是**可以被任意更改**的，只是**默认指向它的构造函数**。（如果 constructor 不存在，会在原型链上继续寻找 constructor，并且往往得到 Object\.prototype\.constructor，值是 Object。）
+注意：constructor 并不是 JavaScript 专门为构造函数设计的特殊语法，也不是一种内部机制，而只是一个默认存在的普通属性。它是**可以被任意更改**的，只是**默认指向它的构造函数**。（如果 constructor 不存在，会在原型链上继续寻找 constructor，并且往往得到 `Object.prototype.constructor`，值是 Object。）
 
 constructor 的存在为原型对象提供了一个 “构造它的构造函数” 的语义属性，可以用它为新对象分类（如 Student，Teacher 等），但由于它可被修改，因此不能绝对地将它用于判断对象的真实类型或创建来源。
 
@@ -75,7 +75,7 @@ const a = new Dog('Bob');
 a => Dog.prototype => Object.prototype => null
 ```
 
-这里的原型链是默认的。如果我们想要实现上述功能，就需要在 Dog\.prototype 后面加上 Animal\.prototype，使原型链变成这样：
+这里的原型链是默认的。如果我们想要实现上述功能，就需要在 `Dog.prototype` 后面加上 `Animal.prototype`，使原型链变成这样：
 
 ```
 a => Dog.prototype => Animal.prototype => Object.prototype => null
@@ -101,7 +101,7 @@ const obj1 = Object.create(obj2);             //  创建了对象 a，其内容�
 Dog.prototype = Object.create(Animal.prototype);      // 新建一个 [[prototype]] => Animal.prototype 的空对象，并且将其赋给 Dog.prototype
 ```
 
-这样，就使 Dog\.prototype 的原型对象指向了 Animal\.prototype。不过要注意的是，由于 `Object.create()` 是新建没有自身属性的新对象，因此 Dog\.prototype 的原有内容（如 constructor）会被清空。
+这样，就使 `Dog.prototype` 的原型对象指向了 `Animal.prototype`。不过要注意的是，由于 `Object.create()` 是新建没有自身属性的新对象，因此 `Dog.prototype` 的原有内容（如 constructor）会被清空。
 
 完整代码如下：
 
@@ -242,7 +242,7 @@ apple --> Product.prototype(含有getPrice()方法) --> Function.prototype --> O
 和下面的代码 **完全一致**：
 
 ```
-function Product(name,price) {
+function Product(name, price) {
     this.name = name;
     this.price = price;
 }
@@ -275,8 +275,8 @@ class Human {
 
 ```
 class Teacher extends Human {
-    constructor(name,age,income,rank) {
-        super(name,age,income);
+    constructor(name, age, income, rank) {
+        super(name, age, income);
         this.rank = rank;
     }
 }
@@ -289,7 +289,7 @@ class Teacher extends Human {
 例如：
 
 ```
-const a = new Teacher('Alice',56,'4200$','Senior Teacher');
+const a = new Teacher('Alice', 56, '4200$', 'Senior Teacher');
 console.log(a.isRetired());        // 借用了 Human 的原型方法，输出 false
 console.log(a.income);             // 4200$
 ```

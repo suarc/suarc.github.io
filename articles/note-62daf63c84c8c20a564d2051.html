@@ -71,21 +71,18 @@
         </div>
         <div class="decorationLine"></div>
         <article class="main" aria-label="笔记正文">
-            <h2 id="一-边界处理">一、边界处理</h2><p>边界处理问题是编程语言中的一种重要问题，它问我们的是：当输入为边界情况（如空数组、空对象、空字符串等）时，程序应当如何响应？</p><p>例如：</p><pre><code class="language-js">function calc(a,b)
-{
-  console.log(a/b);
-}</code></pre><p>这是一个简单的除法计算函数。在大部分情况下它都可以正常工作，但一旦输入 b = 0，就会出现 c / 0 型问题，得到 Infinity；如果出现 a、b 均为 0，则 0 / 0 得到的结果是 NaN。这里的 b = 0 就是一种边界情况。</p><p>如果我们对 b = 0 的取值做特殊规定，提醒用户 b 输错了，例如：</p><pre><code class="language-js">function calc(a,b)
-{
-  if(b!=0) console.log(a/b);
-  else console.log(&#39;ERROR!&#39;);
+            <h2 id="一-边界处理">一、边界处理</h2><p>边界处理问题是编程语言中的一种重要问题，它问我们的是：当输入为边界情况（如空数组、空对象、空字符串等）时，程序应当如何响应？</p><p>例如：</p><pre><code class="language-js">function calc(a, b) {
+    console.log(a / b);
+}</code></pre><p>这是一个简单的除法计算函数。在大部分情况下它都可以正常工作，但一旦输入 b = 0，就会出现 c / 0 型问题，得到 Infinity；如果出现 a、b 均为 0，则 0 / 0 得到的结果是 NaN。这里的 b = 0 就是一种边界情况。</p><p>如果我们对 b = 0 的取值做特殊规定，提醒用户 b 输错了，例如：</p><pre><code class="language-js">function calc(a, b) {
+    if (b != 0) console.log(a / b);
+    else console.log(&#39;ERROR!&#39;);
 }</code></pre><p>这就是一种简单的边界处理。</p><h2 id="二-空内容及其布尔">二、空内容及其布尔</h2><p>边界问题的一大部分是在 <strong>空内容</strong> 上发生的，因此我们先介绍空内容。</p><h4 id="1-空内容">1、空内容</h4><p>JS 中有五种常见的空内容：</p><pre><code class="language-js">const a = [];          // 空数组
 const b = &quot;&quot;;          // 空字符串
 const c = {};          // 空对象
 const d = null;        // 空值
-let e;                 // undefined</code></pre><p>注意，[]、{} 是空数组/对象，但它们仍然是数组/对象。</p><h4 id="2-truthy-和-falsy">2、truthy 和 falsy</h4><p>现在设想一个函数：</p><pre><code class="language-js">function test(a)
-{
-  if(a) console.log(&#39;TRUE&#39;);
-  else console.log(&#39;FALSE&#39;);
+let e;                 // undefined</code></pre><p>注意，[]、{} 是空数组/对象，但它们仍然是数组/对象。</p><h4 id="2-truthy-和-falsy">2、truthy 和 falsy</h4><p>现在设想一个函数：</p><pre><code class="language-js">function test(a) {
+    if (a) console.log(&#39;TRUE&#39;);
+    else console.log(&#39;FALSE&#39;);
 }</code></pre><p>传入 undefined、NaN、null 时，正如我们的预期，得到的是 FALSE。然而当我们传入 []、{} 时，得到的却是 TRUE。为什么？</p><p>这是因为 JS 中除了普通布尔（true/false，0/1）外，还有<strong>广义上的布尔</strong>（truthy、falsy）。当非布尔内容被传入判断语句时，JS 会根据其 truthy、falsy，决定判断语句是否成立。</p><p>下面几种内容在 JS 中被判为 falsy：</p><pre><code class="language-text">false
 0
 -0
@@ -93,47 +90,42 @@ let e;                 // undefined</code></pre><p>注意，[]、{} 是空数组
 &quot;&quot;
 null
 undefined
-NaN</code></pre><p>除了这几个内容外，剩下的内容都会被判为 truthy，因此 []、{} 得到的是 TRUE。</p><h2 id="三-数组对空内容的处理">三、数组对空内容的处理</h2><h4 id="1-如何判断数组为空">1、如何判断数组为空？</h4><p>空数组 [] 仍然是数组，在 if 中会被判为 truthy，因此不能用 if(arr) 的方式判断是否为非空数组，我们需要改用 length 方式。例如：</p><pre><code class="language-js">if(arr.length == 0) console.log(&#39;empty&#39;);
-if(Object.keys(obj).length == 0) console.log(&#39;empty&#39;);</code></pre><h4 id="2-数组方法对空数组的处理">2、数组方法对空数组的处理</h4><p>map()、filter()、some() 都从 “存在性” 问题出发，因此处理方法符合直觉，不用直接记。</p><p>every() 方法对空数组的结果是 true，因为 every 看起来是 “全称问题”，但它是以 “是否存在不符合条件的元素” 的存在性方法来决定结果的。</p><p>reduce() 方法中，不事先声明 sum 累积变量的初始值，默认会以第一个元素的值作为初始值，并且从第二个元素开始 reduce。此时若数组为空，因为找不到第一个元素，会报 TypeError。</p><h2 id="四-对象的可选链和空值合并">四、对象的可选链和空值合并</h2><h3 id="一-可选链-操作符">（一）可选链 “ ?. ” 操作符</h3><h4 id="1-引入">1、引入</h4><p>设想现在有一段业务代码：</p><pre><code class="language-js">function getAddress(obj)
-{
-  return obj.location.city + &#39; &#39; + obj.location.street;
+NaN</code></pre><p>除了这几个内容外，剩下的内容都会被判为 truthy，因此 []、{} 得到的是 TRUE。</p><h2 id="三-数组对空内容的处理">三、数组对空内容的处理</h2><h4 id="1-如何判断数组为空">1、如何判断数组为空？</h4><p>空数组 [] 仍然是数组，在 if 中会被判为 truthy，因此不能用 if(arr) 的方式判断是否为非空数组，我们需要改用 length 方式。例如：</p><pre><code class="language-js">if (arr.length == 0) console.log(&#39;empty&#39;);
+if (Object.keys(obj).length == 0) console.log(&#39;empty&#39;);</code></pre><h4 id="2-数组方法对空数组的处理">2、数组方法对空数组的处理</h4><p>map()、filter()、some() 都从 “存在性” 问题出发，因此处理方法符合直觉，不用直接记。</p><p>every() 方法对空数组的结果是 true，因为 every 看起来是 “全称问题”，但它是以 “是否存在不符合条件的元素” 的存在性方法来决定结果的。</p><p>reduce() 方法中，不事先声明 sum 累积变量的初始值，默认会以第一个元素的值作为初始值，并且从第二个元素开始 reduce。此时若数组为空，因为找不到第一个元素，会报 TypeError。</p><h2 id="四-对象的可选链和空值合并">四、对象的可选链和空值合并</h2><h3 id="一-可选链-操作符">（一）可选链 “ ?. ” 操作符</h3><h4 id="1-引入">1、引入</h4><p>设想现在有一段业务代码：</p><pre><code class="language-js">function getAddress(obj) {
+    return obj.location.city + &#39; &#39; + obj.location.street;
 }
 const student1 = {
-  name:&quot;Bob&quot;,
-  score:90,
-  location: {
-    city:&#39;New York&#39;,
-    street:&#39;1234 Rd&#39;
-  }
+    name: &quot;Bob&quot;,
+    score: 90,
+    location: {
+        city: &#39;New York&#39;,
+        street: &#39;1234 Rd&#39;
+    }
 }
 const student2 = {
-  name:&quot;Alice&quot;,
-  score:90
+    name: &quot;Alice&quot;,
+    score: 90
 }
 console.log(getAddress(student1));        // New York 1234 Rd
 console.log(getAddress(student2));        // TypeError</code></pre><p>设想这里 Alice 的住址信息并未被采集，所以不具备 location 属性。当我们试图获取 Alice 的地址时，JS 报错 TypeError，导致程序无法继续执行。原因在于：obj.location 的结果是 undefined。JS 会尝试去取 undefined.city，这就得到了 TypeError。 </p><p>我们当然可以用使 student2 包含 location 属性（且其内容全部初始化为 undefined）的方法解决，但实际的业务代码中，我们并不总是有修改 obj 格式、事先用 undefined 填充好所有缺省属性的条件（例如，没有那么多的存储空间）。因此，这里我们要引入<strong>可选链</strong>操作符 “ ?. ”。</p><h4 id="2-可选链操作符">2、可选链操作符</h4><p>可选链操作符 ?. 的语法如下：</p><pre><code class="language-js">const address = obj.location?.city;</code></pre><p>它的意思是：如果 ?. 左侧的 obj.location 不是 null 或 undefined，则将对象链继续向右延申，获得 obj.location.city；否则不延申出去，直接报 undefined。</p><p>可选链操作符支持多次使用，例如：</p><pre><code class="language-js">const address = obj?.location?.city;</code></pre><p>这样，如果 obj 不存在，也不会报 TypeError，而是直接得到 undefined。</p><p>此外，可选链也可以访问方法，例如：</p><pre><code class="language-text">obj.getAddress?.();</code></pre><p>这行代码的意思是：如果 obj.getAddress 方法存在（非 undefined），则调用它；如果得到的是 undefined，否则不调用。</p><p>需要注意的是，下面的方法不会导致函数调用，不会报错。虽然 getAddress 属性存在，但其内容为 undefined，仍然会被可选链操作符放弃。</p><pre><code class="language-js">const obj = {
-  getAddress:undefined
+    getAddress: undefined
 }
 obj.getAddress?.();</code></pre><p>如果 getAddress 并非函数，仍然会报 TypeError。?. 不会帮我们判断 getAddress 是不是一个函数。</p><h3 id="二-空值合并运算符">（二）空值合并运算符</h3><p>下面是两个学生对象：</p><pre><code class="language-js">const student1 = {
-  location: {
-    city:&#39;New York&#39;,
-  }
+    location: {
+        city: &#39;New York&#39;,
+    }
 }
 const student2 = {
-  name:&#39;Bob&#39;
-}</code></pre><h4 id="1-空值合并">1、空值合并</h4><p>假设我们想要实现这样一个函数：如果某对象链上的某属性存在，则返回其内容；否则返回默认预设内容。用普通方法，需要这样实现：</p><pre><code class="language-js">function getAddress(student)
-{
-  if(student.location?.city !== undefined)
-  {
-    return student.location.city;
-  }
-  else
-  {
-    return &#39;Not New York&#39;;
-  }
-}</code></pre><p>当某属性为 undefined 时通过 if 取默认值。这样显然非常麻烦，更方便的方法是 JS 提供的 <strong>空值合并</strong>运算符（ ?? ）。</p><p>空值合并运算符的语法为：</p><pre><code class="language-js">const test = obj.property ?? &quot;Normal data&quot;;</code></pre><p>其语义为：当 “ ?? ” 左侧的内容为 <strong>null 或 undefined</strong> 时，采用右侧的内容。</p><h4 id="2-综合使用">2、综合使用</h4><p>我们经常将空值合并运算符和可选链操作符合并使用。例如，要实现上面的函数，只需要下面的代码即可：</p><pre><code class="language-js">function getAddress(student)
-{
-  return student.location?.city ?? &#39;Not New York&#39;;
+    name: &#39;Bob&#39;
+}</code></pre><h4 id="1-空值合并">1、空值合并</h4><p>假设我们想要实现这样一个函数：如果某对象链上的某属性存在，则返回其内容；否则返回默认预设内容。用普通方法，需要这样实现：</p><pre><code class="language-js">function getAddress(student) {
+    if (student.location?.city !== undefined) {
+        return student.location.city;
+    }
+    else {
+        return &#39;Not New York&#39;;
+    }
+}</code></pre><p>当某属性为 undefined 时通过 if 取默认值。这样显然非常麻烦，更方便的方法是 JS 提供的 <strong>空值合并</strong>运算符（ ?? ）。</p><p>空值合并运算符的语法为：</p><pre><code class="language-js">const test = obj.property ?? &quot;Normal data&quot;;</code></pre><p>其语义为：当 “ ?? ” 左侧的内容为 <strong>null 或 undefined</strong> 时，采用右侧的内容。</p><h4 id="2-综合使用">2、综合使用</h4><p>我们经常将空值合并运算符和可选链操作符合并使用。例如，要实现上面的函数，只需要下面的代码即可：</p><pre><code class="language-js">function getAddress(student) {
+    return student.location?.city ?? &#39;Not New York&#39;;
 }</code></pre><h2 id="五-被动处理错误">五、被动处理错误</h2><p>在编程中，我们往往希望程序不发生错误，然而这样的情况往往是不可能实现的。因此，我们便退而求其次，想使程序发生错误时能够对错误进行主动处理（例如，报错时主动决定哪些代码不执行，并且执行相关的保底操作代码），这就是 <strong>错误处理</strong>。</p><h3 id="一-运行时错误及其种类">（一）运行时错误及其种类</h3><p>语法错误（Syntax Error）和逻辑错误（Logic Error）都不是我们本节关注的主要对象，这里暂时不讨论。我们这里主要讨论 <strong>运行时错误</strong>（Runtime Error）—— 语法判断上正确，但在运行时导致程序无法实际执行下去的错误。</p><p>运行时错误有以下几个分类：</p><h4 id="1-typeerror-类型错误">1、TypeError —— 类型错误</h4><p>顾名思义，TypeError 就是对错误的类型运用某种操作时出现的错误。例如：</p><pre><code class="language-js">const username = &#39;Alice&#39;;
 username();        // TypeError</code></pre><pre><code class="language-js">const obj = {};
 obj.forEach(fun);      //TypeError</code></pre><p>这里把字符串当作函数调用、把数组的 forEach 方法运用到了对象上，因此报 TypeError。</p><h4 id="2-referenceerror-引用错误">2、ReferenceError —— 引用错误</h4><p>当试图引用不存在（或存在但还没有被定义）的变量时，会得到 ReferenceError。</p><p>例如：</p><pre><code class="language-js">console.log(a);
@@ -144,23 +136,21 @@ console.log(num.toFixed(101));</code></pre><h4 id="4-syntaxerror-语法解析错
     // 出现异常后执行的代码
 }</code></pre><p>这段代码是什么意思呢？意思是，先 try 某段代码，如果出错（catch 到 error），则终断后续 try 代码的执行，跳到 catch 部分，并继续执行完剩下的代码；否则忽略 catch 部分。</p><p>例如：</p><pre><code class="language-js">console.log(&#39;Round 1&#39;);
 try {
-  const user = &#39;Alice&#39;;
-  console.log(user.name.length);      // TypeError
-  console.log(&#39;Round 2&#39;);
+    const user = &#39;Alice&#39;;
+    console.log(user.name.length);      // TypeError
+    console.log(&#39;Round 2&#39;);
 }
-catch (error)
-{
-  console.log(&#39;You are wrong!&#39;);
+catch (error) {
+    console.log(&#39;You are wrong!&#39;);
 }
 console.log(&#39;Round 3&#39;);</code></pre><p>最后得到的结果是：</p><pre><code class="language-text">Round 1
 You are wrong!
-Round 3</code></pre><p>console.log(user.name.length) 抛出 Error 后即跳到了 catch 部分。</p><p>这样，我们就能从被动地防御错误的出现，改为主动地决定错误出现时采取什么操作。</p><h4 id="2-error-结构">2、error 结构</h4><p>这里可以注意到 catch 有一个 error 参数，它实际上会在错误出现时收到一个 Error 对象，其中包括 name、message、stack 三大属性。例如：</p><pre><code class="language-js">try {
-  const user = &#39;Alice&#39;;
-  console.log(user.name.length);
+Round 3</code></pre><p><code>console.log(user.name.length)</code> 抛出 Error 后即跳到了 catch 部分。</p><p>这样，我们就能从被动地防御错误的出现，改为主动地决定错误出现时采取什么操作。</p><h4 id="2-error-结构">2、error 结构</h4><p>这里可以注意到 catch 有一个 error 参数，它实际上会在错误出现时收到一个 Error 对象，其中包括 name、message、stack 三大属性。例如：</p><pre><code class="language-js">try {
+    const user = &#39;Alice&#39;;
+    console.log(user.name.length);
 }
-catch (error)
-{
-  console.log(error.name,&#39;\n&#39;,error.message,&#39;\n&#39;,error.stack);
+catch (error) {
+    console.log(error.name, &#39;\n&#39;, error.message, &#39;\n&#39;, error.stack);
 }
 </code></pre><p>得到的结果是：</p><pre><code class="language-js">TypeError 
  Cannot read properties of undefined (reading &#39;length&#39;) 
@@ -168,17 +158,14 @@ catch (error)
     at test (blob:http://example.com/7c49984f-d31d-4daa-a7d5-a9e855b8e777:5:25)
     at eval (eval at &lt;anonymous&gt; (blob:http://example.com/3528a5ad-d462-447d-b809-066184010101:165:23), &lt;anonymous&gt;:1:1)
     at eval (&lt;anonymous&gt;)
-    at blob:http://127.0.0.1:53631/3528a5ad-d462-447d-b809-066184010101:165:23</code></pre><h3 id="三-try-catch-的-finally-关键字">（三）try catch 的 finally 关键字</h3><p>除了 try、catch 两个关键字外，还有 finally 关键字，其规定了 “错误无论发生与否都必定执行的代码”。</p><pre><code class="language-js">try
-{
-  // 正常执行的代码
+    at blob:http://127.0.0.1:53631/3528a5ad-d462-447d-b809-066184010101:165:23</code></pre><h3 id="三-try-catch-的-finally-关键字">（三）try catch 的 finally 关键字</h3><p>除了 try、catch 两个关键字外，还有 finally 关键字，其规定了 “错误无论发生与否都必定执行的代码”。</p><pre><code class="language-js">try {
+    // 正常执行的代码
 }
-catch(error)
-{
-  // 错误时执行的代码
+catch (error) {
+    // 错误时执行的代码
 }
-finally
-{
-  // 必须执行的代码
+finally {
+    // 必须执行的代码
 }</code></pre><p>这里有一个很重要的问题，既然 try catch 无论是错误与否，都会继续执行下面的代码，那为什么不直接把代码放到 try catch 代码块外面，而是要专门定义一个 finally 块呢？</p><p>这种想法在普通情况下确实是正确的。然而，当 try 或 catch 中出现 return 语句时，情况就变了。例如：（...代表业务代码）</p><pre><code class="language-js">function test()
 {
   try { ... }
@@ -202,14 +189,13 @@ function getAddress(filename)
   {
     fileMethod.close(filename);
   }
-}</code></pre><p>无论文件中是否存储的是一个合法的对象，最后都会执行 finally 代码块的 fileMethod.close() 结束文件读取，这就是 “清理资源” 阶段。</p><p>如果 finally 中出现了错误或 return，则 finally 的错误或 return 会覆盖之前的错误或 return。</p><h2 id="六-主动创造错误-throw">六、主动创造错误 —— throw</h2><p>上面提到的错误，大部分都是运行时错误，JS 可自动检测出错误，然后由我们的兜底代码进行处理。但是实际的代码往往并不只有运行时错误，还有逻辑错误——代码符合 JS 标准，但并不是我们想要的业务代码。这样的代码，按照我们上面的知识，就不能使用 try catch 方法处理。</p><p>例如：</p><pre><code class="language-js">function totalPrice(obj)
-{
-  const { num,price } = obj;
-  return num * price;
+}</code></pre><p>无论文件中是否存储的是一个合法的对象，最后都会执行 finally 代码块的 <code>fileMethod.close()</code> 结束文件读取，这就是 “清理资源” 阶段。</p><p>如果 finally 中出现了错误或 return，则 finally 的错误或 return 会覆盖之前的错误或 return。</p><h2 id="六-主动创造错误-throw">六、主动创造错误 —— throw</h2><p>上面提到的错误，大部分都是运行时错误，JS 可自动检测出错误，然后由我们的兜底代码进行处理。但是实际的代码往往并不只有运行时错误，还有逻辑错误——代码符合 JS 标准，但并不是我们想要的业务代码。这样的代码，按照我们上面的知识，就不能使用 try catch 方法处理。</p><p>例如：</p><pre><code class="language-js">function totalPrice(obj) {
+    const { num, price } = obj;
+    return num * price;
 }
 const apple = {
-  price:-100,
-  num:5,
+    price: -100,
+    num: 5,
 }
 console.log(totalPrice(apple));</code></pre><p>得到的结果是 -500。代码没有问题，但作为商品计算函数，价格为负数显然是错误的。</p><p>面对这样的情况，我们可以用 throw 语句 <strong>显式抛出自定义错误</strong>，然后再复用之前的 try catch 语句来处理错误。</p><p>throw 语句的语法比较宽松，下面的写法等都是允许的：</p><pre><code class="language-js">throw &quot;错误！&quot;;
 throw -100;
@@ -223,30 +209,28 @@ Object.prototype
   ↓
 null</code></pre><p>注意：throw 实际上可以抛出任意值，例如我们可以通过 throw 100 来抛出一个异常。但 throw new Error(&#39;原因&#39;) 在工程上是更推荐的写法，因为标准、语义清晰。</p><h2 id="七-健壮函数">七、健壮函数</h2><p>什么是健壮函数？健壮函数就是不仅考虑了正常情况，而且还对错误情况进行了防备性设计的函数。</p><p>下面是设计健壮函数的方法。</p><h3 id="一-规定输入契约">（一）规定输入契约</h3><p>所谓输入契约，就是函数的传入值的标准。例如，一个商品价格计算函数，我们不希望商品的数量是负数；一个除法函数，我们不希望除数为 0。这些 JS 不会帮我们自动处理，我们需要自己设计相关 if 语句，并且决定不符合输入契约时采取的行动。</p><h3 id="二-类型检查">（二）类型检查</h3><p>使用类型检查方法，可以避免错误的输入值。</p><h4 id="1-typeof-方法">1、typeof 方法</h4><p>使用此方法，可以分辨输入内容的类型。例如：</p><pre><code class="language-js">console.log(typeof true);          // boolean
 console.log(typeof 100);           // number
-console.log([&#39;Hello&#39;,&#39;World&#39;]);    // object</code></pre><p>不过要注意：</p><pre><code class="language-js">console.log(typeof null);                 // object
+console.log([&#39;Hello&#39;, &#39;World&#39;]);    // object</code></pre><p>不过要注意：</p><pre><code class="language-js">console.log(typeof null);                 // object
 console.log(typeof NaN);                  // number
-console.log(typeof Infinity);             // number</code></pre><p>第一个是历史遗留问题（当初留下的 bug，现在为了兼容老软件而保留下来）。第二个、第三个则告诉我们，只用 typeof 判断数字是否合法还不够。</p><p>注意：在广义对象中，typeof 将数组归为对象，而将函数仍然归为函数；typeof 输出的结果是<strong>小写字母</strong>表示的。</p><h4 id="2-number-isfinite-等数字方法">2、Number.isFinite() 等数字方法</h4><p>此函数可判断一个数字是否为有限数字。例如：</p><pre><code class="language-js">Number.isFinite(-100);         // true
+console.log(typeof Infinity);             // number</code></pre><p>第一个是历史遗留问题（当初留下的 bug，现在为了兼容老软件而保留下来）。第二个、第三个则告诉我们，只用 typeof 判断数字是否合法还不够。</p><p>注意：在广义对象中，typeof 将数组归为对象，而将函数仍然归为函数；typeof 输出的结果是<strong>小写字母</strong>表示的。</p><h4 id="2-number-isfinite-等数字方法">2、<code>Number.isFinite()</code> 等数字方法</h4><p>此函数可判断一个数字是否为有限数字。例如：</p><pre><code class="language-js">Number.isFinite(-100);         // true
 Number.isFinite(Infinity);     // false
 Number.isFinite(NaN);          // false
-Number.isFinite([1,2,3,4]);    // false</code></pre><p>在检测数字时，这一方法很可靠。</p><p>此外，还有下面的可缩小范围的类似作用函数：</p><pre><code class="language-js">Number.isInteger();            // 是否是整数
-Number.isSafeInteger();        // 是否是安全整数</code></pre><h4 id="3-array-isarray">3、Array.isArray()</h4><pre><code class="language-js">Array.isArray(-100);          // false
+Number.isFinite([1, 2, 3, 4]);    // false</code></pre><p>在检测数字时，这一方法很可靠。</p><p>此外，还有下面的可缩小范围的类似作用函数：</p><pre><code class="language-js">Number.isInteger();            // 是否是整数
+Number.isSafeInteger();        // 是否是安全整数</code></pre><h4 id="3-array-isarray">3、<code>Array.isArray()</code></h4><pre><code class="language-js">Array.isArray(-100);          // false
 Array.isArray([]);            // true
-Array.isArray([1,2,3,4]);     // true</code></pre><p>可检测传入值是不是数组。</p><h3 id="三-综合运用">（三）综合运用</h3><p>下面是一段新手代码：</p><pre><code class="language-js">function add(a, b) {
+Array.isArray([1, 2, 3, 4]);     // true</code></pre><p>可检测传入值是不是数组。</p><h3 id="三-综合运用">（三）综合运用</h3><p>下面是一段新手代码：</p><pre><code class="language-js">function add(a, b) {
     try {
         return a + b;
     } catch (error) {
         return 0;
     }
-}</code></pre><p>这里 try catch 并不能捕获字符串 + 数字的错误。正确写法如下：</p><pre><code class="language-js">function add(a,b)
-{
-  try {
-    if(Number.isFinite(a) &amp;&amp; Number.isFinite(b)) return a+b;
-    else throw new TypeError(&#39;a or b is not a number!&#39;);
-  }
-  catch(error)
-  {
-    console.log(error.message);
-  }
+}</code></pre><p>这里 try catch 并不能捕获字符串 + 数字的错误。正确写法如下：</p><pre><code class="language-js">function add(a, b) {
+    try {
+        if (Number.isFinite(a) &amp;&amp; Number.isFinite(b)) return a + b;
+        else throw new TypeError(&#39;a or b is not a number!&#39;);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
 }</code></pre><p>更建议的写法是把 try catch 写在外面，这样有利于不同函数间的职责划分，语义更清楚。</p>
         </article>
     </section>

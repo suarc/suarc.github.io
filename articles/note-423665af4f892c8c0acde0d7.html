@@ -46,43 +46,55 @@
 <a class="tab tabH3" href="#%E5%9B%9B-%E7%A7%BB%E9%99%A4%E5%92%8C%E6%9B%BF%E6%8D%A2%E5%85%83%E7%B4%A0-remove-replacewith">（四）移除和替换元素 remove()、replaceWith()</a>
 <a class="tab tabH4" href="#1-%E7%A7%BB%E9%99%A4%E5%85%83%E7%B4%A0-remove">1、移除元素 remove()</a>
 <a class="tab tabH4" href="#2-%E6%9B%BF%E6%8D%A2%E5%85%83%E7%B4%A0-replacewith">2、替换元素 replaceWith()</a>
-<a class="tab tabH3" href="#%E4%BA%94-documentfragment">（五）DocumentFragment</a>
+<a class="tab tabH3" href="#%E4%BA%94-documentfragment-%E4%B8%8D%E6%98%AF-frane">（五）DocumentFragment（不是 Frane！）</a>
 <a class="tab tabH3" href="#%E5%85%AD-%E7%BB%BC%E5%90%88%E4%BD%BF%E7%94%A8">（六）综合使用</a>
+<a class="tab tabH2" href="#%E4%BA%8C-dom-%E4%BA%8B%E4%BB%B6%E7%B3%BB%E7%BB%9F">二、DOM 事件系统</a>
+<a class="tab tabH3" href="#%E4%B8%80-%E4%BA%8B%E4%BB%B6%E5%92%8C%E4%BA%8B%E4%BB%B6%E7%9B%91%E5%90%AC">（一）事件和事件监听</a>
+<a class="tab tabH3" href="#%E4%BA%8C-%E4%BA%8B%E4%BB%B6%E7%9B%91%E5%90%AC%E5%99%A8-eventlistener">（二）事件监听器 EventListener</a>
+<a class="tab tabH4" href="#1-%E4%BC%A0%E7%BB%9F%E5%8A%9E%E6%B3%95-%E4%B8%8D%E6%B3%A8%E5%86%8C%E7%9B%91%E5%90%AC%E5%99%A8">1、传统办法（不注册监听器）</a>
+<a class="tab tabH4" href="#2-%E6%B3%A8%E5%86%8C%E7%9B%91%E5%90%AC%E5%99%A8-addeventlistener">2、注册监听器 addEventListener()</a>
+<a class="tab tabH4" href="#3-%E7%A7%BB%E9%99%A4%E7%9B%91%E5%90%AC%E5%99%A8-removeeventlistener">3、移除监听器 removeEventListener()</a>
+<a class="tab tabH3" href="#%E4%B8%89-%E4%BA%8B%E4%BB%B6%E5%AF%B9%E8%B1%A1">（三）事件对象</a>
+<a class="tab tabH4" href="#1-%E5%9F%BA%E6%9C%AC%E6%96%B9%E6%B3%95">1、基本方法</a>
+<a class="tab tabH4" href="#2-%E5%B8%B8%E7%94%A8%E5%B1%9E%E6%80%A7">2、常用属性</a>
+<a class="tab tabH2" href="#%E4%B8%89-dom-%E4%BA%8B%E4%BB%B6%E4%BC%A0%E6%92%AD%E6%9C%BA%E5%88%B6">三、DOM 事件传播机制</a>
+<a class="tab tabH3" href="#%E4%B8%80-%E4%BA%8B%E4%BB%B6%E4%BC%A0%E6%92%AD%E6%9C%BA%E5%88%B6">（一）事件传播机制</a>
+<a class="tab tabH4" href="#1-%E5%86%92%E6%B3%A1%E7%9B%91%E5%90%AC%E5%92%8C%E6%8D%95%E8%8E%B7%E7%9B%91%E5%90%AC">1、冒泡监听和捕获监听</a>
+<a class="tab tabH4" href="#2-%E7%9B%AE%E6%A0%87%E7%9B%91%E5%90%AC">2、目标监听</a>
+<a class="tab tabH4" href="#3-%E4%BA%8B%E4%BB%B6%E7%B1%BB%E5%9E%8B">3、事件类型</a>
+<a class="tab tabH3" href="#%E4%BA%8C-%E5%81%9C%E6%AD%A2%E4%BA%8B%E4%BB%B6%E4%BC%A0%E6%92%AD">（二）停止事件传播</a>
+<a class="tab tabH4" href="#1-stoppropagation-%E5%92%8C-stopimmediatepropagation">1、stopPropagation() 和 stopImmediatePropagation()</a>
+<a class="tab tabH4" href="#2-preventdefault">2、preventDefault</a>
+<a class="tab tabH2" href="#%E5%9B%9B-dom-%E4%BA%8B%E4%BB%B6%E5%A7%94%E6%89%98%E6%9C%BA%E5%88%B6">四、DOM 事件委托机制</a>
+<a class="tab tabH3" href="#%E4%B8%80-%E5%AE%9E%E7%8E%B0%E4%BA%8B%E4%BB%B6%E5%A7%94%E6%89%98">（一）实现事件委托</a>
+<a class="tab tabH3" href="#%E4%BA%8C-%E5%8C%BA%E5%88%86%E4%BA%8B%E4%BB%B6">（二）区分事件</a>
+<a class="tab tabH3" href="#%E4%B8%89-%E4%BA%8B%E4%BB%B6%E5%A7%94%E6%89%98%E7%9A%84%E4%BC%98%E7%BC%BA%E7%82%B9">（三）事件委托的优缺点</a>
         </div>
         <div class="decorationLine"></div>
         <article class="main" aria-label="笔记正文">
-            <h2 id="一-动态创建-插入与删除-dom-元素">一、动态创建、插入与删除 DOM 元素</h2><p>我们之前学习的主要是获取和修改已有 DOM 元素。此外，浏览器 API 还提供了一些方法，允许我们动态地增删 DOM 元素。</p><h3 id="一-创建元素-createelement">（一）创建元素 createElement()</h3><p>可以使用 <code>document.createElement(&#39;标签名&#39;)</code> 创建元素，同时为元素添加所需属性。例如：</p><pre><code class="language-js">const a = document.createElement(&#39;a&#39;);            // 创建了一个 &lt;a&gt;
-a.href = &quot;https://example.com&quot;;
-a.textContent = &quot;Hello JavaScript DOM&quot;;</code></pre><p>这就相当于创建了下面的 HTML 元素：</p><pre><code class="language-html">&lt;a href=&quot;https://example.com&quot;&gt;Hello JavaScript DOM&lt;/a&gt;</code></pre><p>但是创建元素后，JS 并不会把元素自动添加到网页中，即该 DOM 元素是游离的，并不属于当前文档的 DOM 树。JS 允许一个 DOM 元素暂时处于文档的 DOM 树之外，从而允许我们先将一切都准备好、再把它放进去。</p><p>可以用 <code>el.isConnected</code> 判断元素是否属于 DOM 树：</p><pre><code class="language-js">console.log(a.isConnected);        // false</code></pre><p>接下来我们可以使用插入元素的方法，将新元素插入到某个父节点中。<strong>如果父节点已经连接到文档，新元素就会出现在页面中了</strong>。</p><h3 id="二-向下级插入元素-append-prepend">（二）向下级插入元素 append()、prepend()</h3><h4 id="1-插入元素">1、插入元素</h4><p>可以使用 <code>parent.append(child)</code> 或 <code>parent.prepend(child)</code> 函数将 child 元素插入到 parent 元素内。区别在于前者将 child 元素插入到父元素的末尾，后者则插入到父元素的最开头位置；两者语法非常接近，下面全部以 append 为例介绍。</p><p>例如，对于上面的元素 a：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const parent = document.getElementById(&#39;content&#39;);
+            <h2 id="一-动态创建-插入与删除-dom-元素">一、动态创建、插入与删除 DOM 元素</h2><p>我们之前学习的主要是获取和修改已有 DOM 元素。此外，浏览器 API 还提供了一些方法，允许我们动态地增删 DOM 元素。</p><h3 id="一-创建元素-createelement">（一）创建元素 createElement()</h3><p>可以使用 <code>document.createElement(&#39;标签名&#39;)</code> 创建元素，同时为元素添加所需属性。例如：</p><pre><code class="language-js">const a = document.createElement(&#39;a&#39;);
+a.textContent = &quot;Hello JavaScript DOM&quot;;            // 结果是 &lt;a&gt;Hello JavaScript DOM&lt;/a&gt;
+console.log(a.isConnected);                        // false</code></pre><p>创建元素后，JS 不会自动将它加到网页里，即该 DOM 元素是游离的（<code>el.isConnected == false</code>），不属于 DOM 文档树。如果要显示它，需要将它插入到已经存在于页面上的节点中。</p><h3 id="二-向下级插入元素-append-prepend">（二）向下级插入元素 append()、prepend()</h3><h4 id="1-插入元素">1、插入元素</h4><p><code>parent.append(child)</code> 或 <code>parent.prepend(child)</code> 可将 child 插入到 parent 内，前者插入到末尾，后者插入到开头。两者语法非常接近，下面以 append 为例。</p><p>例如，对于上面的元素 a：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const parent = document.getElementById(&#39;content&#39;);
 parent.append(a);        // &lt;div id=&quot;content&quot;&gt;&lt;a href=&quot;https://example.com&quot;&gt;Hello JavaScript DOM&lt;/a&gt;&lt;/div&gt;</code></pre><p>还支持并列插入多个元素（用逗号分隔）：</p><pre><code class="language-js">const title = document.createElement(&#39;h1&#39;), text = document.createElement(&#39;p&#39;), button = document.createElement(&#39;button&#39;);
-parent.append(title, text, button);</code></pre><p>结果是：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;
-    &lt;h1&gt;&lt;/h1&gt;
-    &lt;p&gt;&lt;/p&gt;
-    &lt;button&gt;&lt;/button&gt;
-&lt;/div&gt;</code></pre><h4 id="2-移动元素">2、移动元素</h4><p>如果传入的是已经存在的元素，append 方法可以将其移动过来：</p><pre><code class="language-html">&lt;div id=&quot;first&quot;&gt;&lt;/div&gt;
+parent.append(title, text, button);        // &lt;div id=&quot;content&quot;&gt;&lt;h1&gt;&lt;/h1&gt;&lt;p&gt;&lt;/p&gt;&lt;button&gt;&lt;/button&gt;&lt;/div&gt;</code></pre><h4 id="2-移动元素">2、移动元素</h4><p>如果传入的是已经存在的元素，append 方法可以将其移动过来：</p><pre><code class="language-html">&lt;div id=&quot;first&quot;&gt;&lt;/div&gt;
 &lt;div id=&quot;second&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const [first, second] = [&#39;first&#39;, &#39;second&#39;].map(item =&gt; document.getElementById(item));
-first.append(second);</code></pre><p>当需要批量操作元素时，手写长串的 document 方法会非常麻烦，因此这里用了数组解构+数组方法的技巧来批量操作，比较简便。</p><p>结果是：</p><pre><code class="language-html">&lt;div id=&quot;first&quot;&gt;
+first.append(second);</code></pre><p>批量操作元素时，数组解构+数组方法在批量操作方面比较简便。上面的结果是：</p><pre><code class="language-html">&lt;div id=&quot;first&quot;&gt;
     &lt;div id=&quot;second&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;</code></pre><h4 id="3-插入文本节点">3、插入文本节点</h4><p>append 函数除了接受 DOM 元素外，还支持传入字符串，这时它创建的是文本节点（类似 textContent），传入内容不会被解析为 HTML，因此在显示时会被转义。</p><pre><code class="language-js">parent.append(&#39;&lt;div&gt;Hello!&lt;/div&gt;&#39;);        // HTML 显示出来的结果是 &lt;div id=&quot;content&quot;&gt;&amp;lt;div&amp;gt;Hello!&amp;lt;/div&amp;gt;&lt;/div&gt;
-</code></pre><h4 id="4-appendchild">4、appendChild()</h4><p>JS 还提供 <code>.appendChild()</code> 方法，和 append 类似，但它不支持插入字符串，也不支持同时插入多个节点。append 的返回值是 undefined，则 appendChild 返回成功插入的节点。显然，这两个方法的返回值很少需要使用。</p><h3 id="三-向平级插入元素-before-after">（三）向平级插入元素 before()、after()</h3><p>append、prepend 均为向已有父元素的下级插入子元素；而 <code>.before()</code>、<code>.after()</code> 允许向已有元素的本级前后插入元素。它们的用法和 append 一致，只是插入位置不同。</p><p>例如：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const content = document.getElementById(&#39;content&#39;);
-const title = document.createElement(&#39;h1&#39;);
+&lt;/div&gt;</code></pre><h4 id="3-插入文本节点">3、插入文本节点</h4><p>append 函数除了接受 DOM 元素外，还支持字符串，这时它创建文本节点，传入内容在显示时会被转义。</p><pre><code class="language-js">parent.append(&#39;&lt;div&gt;Hello!&lt;/div&gt;&#39;);        // HTML 显示出来的结果是 &lt;div id=&quot;content&quot;&gt;&amp;lt;div&amp;gt;Hello!&amp;lt;/div&amp;gt;&lt;/div&gt;
+</code></pre><h4 id="4-appendchild">4、appendChild()</h4><p>JS 还有 <code>.appendChild()</code> 方法，和 append 类似，但不支持插入字符串、不支持同时插入多个节点。append 的返回值是 undefined，而 appendChild 返回成功插入的节点。</p><h3 id="三-向平级插入元素-before-after">（三）向平级插入元素 before()、after()</h3><p><code>.before()</code>、<code>.after()</code> 允许向已有元素的本级前后插入元素，语法和 append 一致：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const title = document.createElement(&#39;h1&#39;);
 title.textContent = &quot;Hello World&quot;;
 content.before(title);</code></pre><p>结果是：</p><pre><code class="language-html">&lt;h1&gt;Hello World!&lt;/h1&gt;
-&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><p>显然，被作为相对参照物的元素不能没有父节点，否则先后没有意义。如果参照元素没有父节点，before、after 不会报错，但也不会产生任何效果。</p><h3 id="四-移除和替换元素-remove-replacewith">（四）移除和替换元素 remove()、replaceWith()</h3><h4 id="1-移除元素-remove">1、移除元素 remove()</h4><p>如果一个元素不再需要，可以使用 <code>el.remove()</code> 将其从 DOM 树中移除。</p><pre><code class="language-html">&lt;div id=&quot;test&quot;&gt;Hello&lt;/div&gt;</code></pre><pre><code class="language-js">const test = document.getElementById(&#39;test&#39;);
+&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><p>显然，被作为相对参照物的元素不能没有父节点，否则先后没有意义，不会报错，但也不会产生任何效果。</p><h3 id="四-移除和替换元素-remove-replacewith">（四）移除和替换元素 remove()、replaceWith()</h3><h4 id="1-移除元素-remove">1、移除元素 remove()</h4><p>如果一个元素不再需要，可以使用 <code>el.remove()</code> 将其从 DOM 树中移除。</p><pre><code class="language-html">&lt;div id=&quot;test&quot;&gt;Hello&lt;/div&gt;</code></pre><pre><code class="language-js">const test = document.getElementById(&#39;test&#39;);
 test.remove();
 console.log(test.isConnected);        // false
-</code></pre><p>注意：remove 只是将元素从 DOM 树中移出去，并不是将该 DOM 对象直接从 JS 中删除。例如，执行完上面的代码后，仍然可以执行：</p><pre><code class="language-js">console.log(test.textContent);        // Hello</code></pre><h4 id="2-替换元素-replacewith">2、替换元素 replaceWith()</h4><p>如果想用一个新元素替换一个原有元素，可以使用 <code>old.replaceWith(new)</code> 方法。</p><pre><code class="language-js">const newEl = document.createElement(&#39;div&#39;);
+</code></pre><p>remove() 只是将元素移出 DOM 树，如果还保存了引用，该 DOM 元素仍然能在 JS 中被操作。</p><h4 id="2-替换元素-replacewith">2、替换元素 replaceWith()</h4><p>可以用 <code>old.replaceWith(new)</code> 替换掉一个元素。</p><pre><code class="language-js">const newEl = document.createElement(&#39;div&#39;);
 newEl.id = &quot;learn&quot;;
-test.replaceWith(newEl);</code></pre><p>结果 <code>&lt;div id=&quot;test&quot;&gt;Hello&lt;/div&gt;</code> 被替换为 <code>&lt;div id=&quot;learn&quot;&gt;&lt;/div&gt;</code> 。</p><p>替换元素同样不会在 JS 中删掉原有元素，只要原有元素的引用还在，就仍然可以在 JS 中使用它。</p><p>replaceWith() 语法同样支持传入字符串，此时它会把原有的 HTML 元素替换为一个转义过的文本节点。</p><h3 id="五-documentfragment">（五）DocumentFragment</h3><p>DocumentFragment 是 JS 中一种特殊的 DOM 节点，可以理解为一个并不在 DOM 树中的临时 DOM 对象。我们可以先将需要生成的 DOM 子结构添加到 DocumentFragment 中，然后再一次性把 DocumentFragment 中的内容移动到 DOM 树内。（注意，是 Fragment，不是 Frame！）</p><p>在使用前，要先创建该节点：</p><pre><code class="language-js">const fragment = document.createDocumentFragment();</code></pre><p>使用方法很简单：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const content = document.getElementById(&#39;content&#39;);        // DOM 中要插入新元素的一个节点
-
+test.replaceWith(newEl);            // &lt;div id=&quot;test&quot;&gt;Hello&lt;/div&gt; 被替换为 &lt;div id=&quot;learn&quot;&gt;&lt;/div&gt;</code></pre><p>被替换的元素也不会从 JS 中消失。replaceWith 也支持字符串，传入内容在显示时会被转义、不会被解析为 HTML。</p><h3 id="五-documentfragment-不是-frane">（五）DocumentFragment（不是 Frane！）</h3><p>DocumentFragment 是一种特殊的 DOM 节点，一个不在 DOM 树中的临时 DOM 容器。可以先将需要的 DOM 元素加到它里面，再统一把 DocumentFragment 中的内容移到 DOM 树内。</p><p>先创建 DocumentFragment：</p><pre><code class="language-js">const fragment = document.createDocumentFragment();</code></pre><p>使用方法很简单：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;&lt;/div&gt;</code></pre><pre><code class="language-js">const content = document.getElementById(&#39;content&#39;);        // DOM 中要插入新元素的一个节点
 const a = document.createElement(&#39;h1&#39;);
-const b = document.createElement(&#39;p&#39;);
-fragment.append(a, b);
-
+fragment.append(a);
 content.append(fragment);</code></pre><p>结果是：</p><pre><code class="language-html">&lt;div id=&quot;content&quot;&gt;
     &lt;h1&gt;&lt;/h1&gt;
-    &lt;p&gt;&lt;/p&gt;
-&lt;/div&gt;</code></pre><p>注意：DocumentFragment 被 append 到一个具体元素上后，它会把自己的子节点全部 append 上去，而它自己是不会被放进去的；append 后 DocumentFragment 自身会被清空。</p><p>也可以使用普通游离元素的 append 实现类似 DocumentFragment 的效果，不过两者各有各的优势，应当择优选择。</p><p>DocumentFragment 主要支持以下方法：<code>getElementById()</code>、<code>querySelector()</code>、<code>querySelectorAll()</code>、<code>prepend()</code>、<code>append()</code>。</p><h3 id="六-综合使用">（六）综合使用</h3><p>下面是一个显示 5s 后自动关闭的通知弹窗的例子。（暂时忽略 CSS）</p><pre><code class="language-js">async function showWindow(titleBar, textArea, btnText) {
+&lt;/div&gt;</code></pre><p>注意：DocumentFragment 不会把自己 append 进去。操作完成后，DocumentFragment 会被清空。</p><p>DocumentFragment 本身支持 <code>getElementById()</code>、<code>querySelector()</code>、<code>querySelectorAll()</code>、<code>prepend()</code>、<code>append()</code>。</p><h3 id="六-综合使用">（六）综合使用</h3><p>下面是一个显示 5s 后自动关闭的通知弹窗的例子。</p><pre><code class="language-js">async function showWindow(titleBar, textArea, btnText) {
     const [div, title, text, btn] = [&#39;div&#39;, &#39;h1&#39;, &#39;p&#39;, &#39;button&#39;].map(item =&gt; document.createElement(item));
 
     title.textContent = titleBar;
@@ -94,11 +106,94 @@ content.append(fragment);</code></pre><p>结果是：</p><pre><code class="langu
 
     await new Promise(resolve =&gt; setTimeout(resolve, 5000));
     div.remove();
-
-    // 也可用更加简洁的 setTimeout(()=&gt;div.remove(),5000);
 }
 
-showWindow(&#39;Hello&#39;, &#39;Welcome to JavaScript DOM learning.&#39;, &#39;OK&#39;);</code></pre>
+showWindow(&#39;Hello&#39;, &#39;Welcome to JavaScript DOM learning.&#39;, &#39;OK&#39;);</code></pre><h2 id="二-dom-事件系统">二、DOM 事件系统</h2><h3 id="一-事件和事件监听">（一）事件和事件监听</h3><p>事件是浏览器对某种行为或变化进行通知的机制。下面是常见事件：</p><div class="md-table"><table><thead><tr><th>事件</th><th>发生条件</th><th>事件</th><th>发生条件</th></tr></thead><tbody><tr><td>click</td><td>用户点击元素（左键触发）</td><td>keydown</td><td>键盘按键按下</td></tr><tr><td>dblclick</td><td>用户双击元素（左键触发）</td><td>keyup</td><td>键盘按键释放</td></tr><tr><td>mouseenter</td><td>鼠标进入元素</td><td>input</td><td>输入框内容发生变化</td></tr><tr><td>mouseleave</td><td>鼠标离开元素</td><td>change</td><td>表单控件的值发生提交式变化</td></tr><tr><td>mousedown</td><td>鼠标按键按下（左/中/右键均触发）</td><td>submit</td><td>表单提交</td></tr><tr><td>mouseup</td><td>鼠标按键释放（左/中/右键均触发）</td><td>focus</td><td>元素获得焦点</td></tr><tr><td>——</td><td>——</td><td>blur</td><td>元素失去焦点</td></tr></tbody></table></div><p>事件不是 JS 主动轮询的，而是由浏览器通知给 JS 的，因此需要提前注册好 <strong>事件监听器</strong> 并提供回调函数。</p><h3 id="二-事件监听器-eventlistener">（二）事件监听器 EventListener</h3><h4 id="1-传统办法-不注册监听器">1、传统办法（不注册监听器）</h4><p>DOM 对象本身具有事件属性（ <code>element.eventType</code> ），可以接受一个事件发生时调用的回调函数：</p><pre><code class="language-js">button.onclick = () =&gt; console.log(&#39;A&#39;);</code></pre><p>一个事件属性只能存放一个函数，重复设置会导致覆盖。</p><h4 id="2-注册监听器-addeventlistener">2、注册监听器 addEventListener()</h4><p>使用 <code>.addEventListener()</code>可以给 DOM 元素增加事件监听器，基本语法是 <code>element.addEventListener(eventType, callback)</code> 。</p><pre><code class="language-js">content.addEventListener(&#39;click&#39;, () =&gt; { console.log(&#39;Hello JS&#39;); });        // 点击 content 输出 Hello JS</code></pre><p>一个 DOM 元素可以注册多个监听器。监听器的事件可以相同，但回调函数必须不同，回调函数相同时只注册一次。</p><h4 id="3-移除监听器-removeeventlistener">3、移除监听器 removeEventListener()</h4><p>可以通过 <code>element.removeEventListener(eventType, callback)</code> 移除事件监听器，需要在对应 DOM 对象上传入事件和对应的回调函数：</p><pre><code class="language-js">function sayHello() {
+    console.log(&#39;Hello!&#39;);
+}
+content.addEventListener(&#39;click&#39;, sayHello);
+content.removeEventListener(&#39;click&#39;, sayHello);         // 点击 content 后不再输出 Hello</code></pre><p>注意：remove 的函数必须和 add 时的 <strong>完全一致</strong>，而不是字面一致。下面的代码是无效的，两个箭头函数并不相同：</p><pre><code class="language-js">content.addEventListener(&#39;click&#39;, () =&gt; console.log(&#39;Hello&#39;));
+content.removeEventListener(&#39;click&#39;, () =&gt; console.log(&#39;Hello&#39;));        // 无效！</code></pre><h3 id="三-事件对象">（三）事件对象</h3><p>有时候只知道事件发生不够，还需要知道事件的具体细节（例如，键盘上按下了哪个键）。JS 为我们提供了 <strong>事件对象</strong>，允许我们得知这些信息。</p><h4 id="1-基本方法">1、基本方法</h4><p>当事件发生时，JS 会将事件对象作为参数传入事件监听器的回调函数。</p><pre><code class="language-js">btn.addEventListener(&#39;click&#39;, event =&gt; {
+    console.log(typeof event);            // object
+})</code></pre><h4 id="2-常用属性">2、常用属性</h4><ul><li><p><code>.type</code> 事件类型（如 click）。</p></li><li><p><code>.target</code> 事件最初发生的元素（返回 DOM 对象）。</p></li><li><p><code>.currentTarget</code> 当前正在执行监听器的元素（返回 DOM 对象）。</p></li></ul><p>target 和 currentTarget 并不总是相同。例如：</p><pre><code class="language-html">&lt;div id=&quot;parent&quot;&gt;
+    &lt;div id=&quot;child&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre><code class="language-js">parent.addEventListener(&#39;click&#39;, (e) =&gt; {
+    console.log(e.target.id, e.currentTarget.id)        // child, parent
+});
+</code></pre><p>当子元素被点击时，父元素也会响应事件，因此 currentTarget 得到 parent；而第一个触发点击事件的元素是 child，因此 target 得到 child。</p><ul><li><p><code>.button</code> 按下鼠标时对应的键，0、1、2 分别为左、中、右键。</p></li><li><p><code>.key</code> 按下键盘时对应按键的字符串，例如 <code>&#39; &#39;</code>、<code>&#39;A&#39;</code>、<code>&#39;a&#39;</code>。</p></li></ul><p>此外还有两个和表单有联系的属性：</p><ul><li><p><code>.value</code> Text Input（文本框）中填写的值。</p></li><li><p><code>.checked</code> Check（复选框）是否被选中。</p></li></ul><h2 id="三-dom-事件传播机制">三、DOM 事件传播机制</h2><p>看下面的代码：</p><pre><code class="language-html">&lt;div id=&quot;parent&quot;&gt;
+    &lt;div id=&quot;child&quot;&gt;
+        &lt;button id=&quot;btn&quot;&gt;点击我&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre><pre><code class="language-js">const [parent, child, btn] = [&#39;parent&#39;, &#39;child&#39;, &#39;btn&#39;].map(item =&gt; document.getElementById(item));
+
+parent.addEventListener(&#39;click&#39;, () =&gt; console.log(&#39;parent&#39;));
+child.addEventListener(&#39;click&#39;, () =&gt; console.log(&#39;child&#39;));
+btn.addEventListener(&#39;click&#39;, () =&gt; console.log(&#39;btn&#39;));</code></pre><p>点击 button 时，不止会输出 btn，而是会输出 btn、child、parent。浏览器不仅会处理事件发生的目标元素，还会 <strong>按一定的规则处理其上级元素</strong>。这就是 <strong>事件传播机制</strong>。</p><h3 id="一-事件传播机制">（一）事件传播机制</h3><p>事件传播机制主要分为三个阶段：</p><ul><li><p>捕获过程：浏览器从 DOM 根节点开始 <strong>由外向内</strong> 将事件通知给沿路元素，上面是 <code>DOM 根节点 ==&gt; parent --&gt; child --&gt; [btn]</code> 。</p></li><li><p>目标阶段：浏览器到达了发生对应事件的 DOM 元素，上面是 btn。</p></li><li><p>冒泡过程：浏览器再从该元素出发，<strong>由内向外</strong> 将事件通知给沿路元素，上面是 <code>[btn] --&gt; child --&gt; parent ==&gt; DOM 根节点</code> 。</p></li></ul><pre><code class="language-js">        DOM 根节点 ==&gt; parent --&gt; child --&gt; [btn] --&gt; child --&gt; parent ==&gt; DOM 根节点
+        |            捕获阶段            | 目标阶段 |            冒泡阶段            |</code></pre><h4 id="1-冒泡监听和捕获监听">1、冒泡监听和捕获监听</h4><p><code>.addEventListener()</code> 还有第三个参数，规定它监听的是冒泡过程（false，默认）还是捕获过程（true）：</p><pre><code class="language-js">element.addEventListener(&#39;click&#39;, fn);             // 冒泡监听，默认
+element.addEventListener(&#39;click&#39;, fn, true);       // 捕获监听</code></pre><p>冒泡阶段只触发冒泡监听器，捕获阶段只触发捕获监听器。最上面的代码使用的是冒泡监听。</p><h4 id="2-目标监听">2、目标监听</h4><p>当事件到达目标时，会执行目标上的监听器。由于目标元素是事件的触发元素，它的所有监听器都会被触发（但 <strong>捕获监听器优先执行</strong>）：</p><pre><code class="language-js">input.addEventListener(&#39;focus&#39;, () =&gt; console.log(&#39;A&#39;));
+input.addEventListener(&#39;focus&#39;, () =&gt; console.log(&#39;B&#39;), true);
+// 最终输出 B A</code></pre><h4 id="3-事件类型">3、事件类型</h4><p>不是所有的事件都会冒泡，例如 <code>focus、blur、mouseenter、mouseleave</code>。它们的特异性较高，直接作用于触发元素，一般不必冒泡，在冒泡阶段不触发冒泡监听器。（注意：非冒泡事件只是规定了事件达到目标元素后不继续进入冒泡阶段，目标元素上的冒泡监听器仍会被触发。）（focusin、focusout 冒泡。）</p><p>可通过 event.bubbles 判断事件是否冒泡；</p><pre><code class="language-js">input.addEventListener(&#39;focus&#39;, (event) =&gt; console.log(event.bubbles));        // false</code></pre><p>此外，event 对象还具有 <code>event.eventPhase</code>，可以知道事件的阶段（1 是捕获，2 是目标，3 是冒泡）：</p><pre><code class="language-js">btn.addEventListener(&#39;click&#39;, (event) =&gt; console.log(event.eventPhase), true);        // 输出 1，因为该捕获处理器是目标阶段执行的</code></pre><h3 id="二-停止事件传播">（二）停止事件传播</h3><h4 id="1-stoppropagation-和-stopimmediatepropagation">1、stopPropagation() 和 stopImmediatePropagation()</h4><p>如果我们不想让事件继续传播，可以使用 <code>event.stopPropagation()</code> 终止：</p><pre><code class="language-html">&lt;div id=&quot;parent&quot;&gt;
+    &lt;button id=&quot;btn&quot;&gt;点击我&lt;/button&gt;
+&lt;/div&gt;</code></pre><pre><code class="language-js">const [parent, btn] = [&#39;parent&#39;, &#39;btn&#39;].map(item =&gt; document.getElementById(item));
+parent.addEventListener(&#39;click&#39;, (event) =&gt; {
+    console.log(&#39;parent&#39;);
+    event.stopPropagation();
+}, true);
+btn.addEventListener(&#39;click&#39;, () =&gt; console.log(&#39;btn&#39;), true);</code></pre><p>此时点击 button，只会输出 parent，因为事件捕获阶段 parent 终止了事件继续传给 btn。</p><p><code>event.stopPropagation()</code> 只会终止事件向上下级元素的传播，若本元素仍有其他监听器，它们仍会被触发：</p><pre><code class="language-js">btn.addEventListener(&#39;click&#39;, e =&gt; e.stopPropagation());
+btn.addEventListener(&#39;click&#39;, () =&gt; console.log(&#39;A&#39;));        // 点 btn 时仍然会输出 A</code></pre><p>这时可以用 <code>event.stopImmediatePropagation()</code> ，它会立即终止事件，不再触发后续任何监听器。</p><h4 id="2-preventdefault">2、preventDefault</h4><p>有时事件触发时，浏览器有一套自己的默认行为（在 JS 处理完事件后才发生），例如 &lt;a&gt; 的链接跳转：</p><pre><code class="language-html">&lt;a href=&quot;https://www.example.com&quot;&gt;example&lt;/a&gt;</code></pre><p>假设链接失效了、要暂时禁用跳转，不能使用 <code>event.stopPropagation()</code>（因为这不是 JS 的事件），而应该使用 <code>event.preventDefault()</code> ，它允许我们阻止浏览器的默认事件：</p><pre><code class="language-js">a.addEventListener(&#39;click&#39;, e =&gt; e.preventDefault());</code></pre><h2 id="四-dom-事件委托机制">四、DOM 事件委托机制</h2><p>下面是一个商品展示卡片页：</p><pre><code class="language-html">&lt;div id=&quot;parent&quot; class=&quot;productDispPage&quot;&gt;
+    &lt;div class=&quot;card&quot; id=&quot;p1&quot;&gt;
+        &lt;h2&gt;KeyBoard&lt;/h2&gt;
+        &lt;p&gt;50$&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot; id=&quot;p2&quot;&gt;
+        &lt;h2&gt;Surface Pro 4&lt;/h2&gt;
+        &lt;p&gt;4000$&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre><p>要实现点击商品打开详情页（已写好 <code>productOpen(id)</code>），普通方法如下：</p><pre><code class="language-js">const parent = document.getElementById(&#39;parent&#39;);
+Array.from(parent.children).forEach(item =&gt; item.addEventListener(&#39;click&#39;, () =&gt; {
+    const id = item.id;
+    productOpen(id);
+}));</code></pre><p>我们需要遍历各个 DOM 对象，依次为它们添加监听器；如果中途还有新增 DOM 对象，还需要专门为它们添加监听器，比较麻烦。</p><p>一种解决方法是把监听器绑定写在 addCard() 和 removeCard() 这两个负责加、删卡片的函数中。这样可以自动为新元素增加监听器，但仍然有一个问题：每一个元素都具有自己的监听器，如果元素很多，过多的监听器会影响浏览器的性能。</p><p>事实上，我们可以只在父元素上加一个监听器，然后让子元素的事件冒泡到父元素上、由父元素代为处理，这就是 <strong>事件委托</strong>。</p><h3 id="一-实现事件委托">（一）实现事件委托</h3><p>上面的代码通过事件委托是这样实现的：</p><pre><code class="language-js">const parent = document.getElementById(&#39;parent&#39;);
+parent.addEventListener(&#39;click&#39;, (e) =&gt; {
+    const card = e.target.closest(&#39;.card&#39;);
+    if (card &amp;&amp; parent.contains(card)) productOpen(card.id);            // 加入 card &amp;&amp; 是为了保证成功获取了 card
+});</code></pre><p>点击事件从 card 冒泡到 parent 上，parent 再通过 <code>event.target</code> 确定事件最初是在哪个元素上发生的，从而确定被点击的卡片，执行对应动作。</p><ul><li><p>若点中了 card 内的 p，则 event.target 会是 p 而不是 card，因此需要 <code>event.target.closest(&#39;.card&#39;)</code> 来向上选中 card（会从自己开始查找）。</p></li><li><p>为了保证是 card 而不是 parent 的其他空白区域被点中，需要使用 “card &amp;&amp;”。</p></li><li><p>为了防止意外选中外面的 card，用 <code>parent.contains()</code> 确定选中的是 parent 内的元素。</p></li></ul><h3 id="二-区分事件">（二）区分事件</h3><p>下面是一个商品卡片页：</p><pre><code class="language-html">&lt;div id=&quot;parent&quot;&gt;
+    &lt;div class=&quot;card&quot; id=&quot;p1&quot;&gt;
+        &lt;h2 class=&quot;title&quot;&gt;Surface 4 Pro, 4000$&lt;/h2&gt;
+        &lt;div class=&quot;options&quot;&gt;
+            &lt;!--省略其他按钮--&gt;
+            &lt;button class=&quot;removeButton&quot;&gt;&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre><p>如果需要点删除按钮时删除 card（已实现 <code>productRemove(id)</code> ），点其他区域时则打开详情页，则传统方法需要：</p><pre><code class="language-js">Array.from(parent.children).forEach(item =&gt; {
+    // 给删除按钮绑定监听器
+    item.querySelector(&#39;.removeButton&#39;).addEventListener(&#39;click&#39;, (e) =&gt; {
+        productRemove(item.id);
+        e.stopPropagation();
+    });
+    // 给卡片绑定监听器
+    item.addEventListener(&#39;click&#39;, () =&gt; productOpen(item.id));
+});</code></pre><p>这里借助了事件冒泡和 stopPropagation() 来实现删除按钮的点击不会导致页面详情页被打开，比较巧妙。用事件委托则是这样实现的：</p><pre><code class="language-js">parent.addEventListener(&#39;click&#39;, (event) =&gt; {
+    // 检测是否点到了卡片
+    const card = event.target.closest(&#39;.card&#39;);
+    if (!card || !parent.contains(card)) return;
+    // 检测是否点到了删除按钮
+    const removeButton = event.target.closest(&#39;.removeButton&#39;);
+    if (removeButton &amp;&amp; parent.contains(removeButton)) productRemove(card.id);
+    else productOpen(card.id);
+});</code></pre><p>如果按钮很多，可以使用函数映射表的方法来优化：</p><pre><code class="language-html">&lt;div class=&quot;options&quot; id=&quot;parent&quot;&gt;
+    &lt;button data-type=&quot;remove&quot;&gt;Remove&lt;/button&gt;
+    &lt;button data-type=&quot;share&quot;&gt;Share&lt;/button&gt;
+&lt;/div&gt;</code></pre><pre><code class="language-js">function cardremove(id) {...}
+function cardshare(id) {...}
+const actions = {
+    remove: cardremove,
+    share: cardshare
+}
+parent.addEventListener(&#39;click&#39;,(e)=&gt;{
+    const btn = e.target.closest(&#39;button&#39;);
+    if (btn &amp;&amp; parent.contains(btn)) actions[btn.dataset.type]?.(card.id);        // 这里其实没必要 closest 和检测 contains，其他情况下可能需要
+});</code></pre><p>直接从 data-type 中取得函数名，然后调用对应函数，这样可以避免大量的 if...else 语句。</p><h3 id="三-事件委托的优缺点">（三）事件委托的优缺点</h3><p>事件委托方法具有以下优点：</p><ul><li><p>可以大量减少监听器的使用，提升页面性能；</p></li><li><p>语义更清晰，不用在元素增删时管理监听器的增删，只要将元素放进去，它就会自然地具有对应行为；</p></li><li><p>代码全部集中在一处，管理起来也更加方便。</p></li></ul><p>逐个添加监听器的方法也有它的优点，例如它的特异性更高，可以为每个不同元素添加不同行为，等等。并没有哪一个是绝对最好的，应当在合适时选择合适的工具。</p><p>值得一提的是，现代浏览器已经能很好地处理大量监听器带来的性能问题，因此性能优势已经不是事件委托机制的主要优势。实际开发中，事件委托的优势更多体现在动态元素管理和代码组织上，不应单纯为了性能而使用事件委托。</p><p>还有一点：事件委托依赖事件传播，通常使用冒泡机制，因此不适合直接处理不冒泡的事件。例如，focus 是不能使用事件委托的。</p>
         </article>
     </section>
     <footer id="about">
