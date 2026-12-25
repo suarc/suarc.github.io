@@ -51,7 +51,11 @@
         <div class="decorationLine"></div>
         <article class="main" aria-label="笔记正文">
             <h2 id="一-js-的基本语法">一、JS 的基本语法</h2><p>JavaScript 是一门编程语言，DOM 中 getElement 等都是提供给 JavaScript 的 API，而非 JS 本身。JS 本身也可以写后端，如 NodeJS。</p><h4 id="1-基础语法"><strong>1、基础语法</strong></h4><p>JS 在语法风格上属于 C 系语言，JavaScript 的基本内容，如 for、if 等，与 C 语言差距不大，可以直接复用。</p><p>注意：JavaScript 中 == 表示宽松相等（执行类型转换），而 === 表示严格相等（不执行类型转换）。例如：</p><pre><code class="language-js">console.log(1 == &quot;1&quot;);      //true
-console.log(1 === &quot;1&quot;);     //false</code></pre><p>补一个三元运算符，C 语言中有，但我 C 语言学习时漏了：</p><pre><code class="language-text">语句 条件 ? 若为True则采用的表达式 : 若为False则采用的表达式 ;</code></pre><h4 id="2-数据类型"><strong>2、数据类型</strong></h4><p>JS 没有严格的类型区分，不执行严格的数据类型检查。例如 int、double 等（统一为number）。</p><p>JS 使用 let 定义变量、而 const 定义固定量（不能简单理解为常量。例如，const a=对象A，则不能将 a 指定为其他对象，但可以通过a改变对象A的属性内容）。</p><p>在 JS 中，若数据运算得不到有效的数字/值缺失时，一般有两种值：</p><ul><li><p>NaN —— <strong>非法数字</strong>，Not a Number，例如 0/0 的结果。NaN属于js的number类型。</p></li></ul><pre><code class="language-js">console.log(0 / 0);            // NaN
+console.log(1 === &quot;1&quot;);     //false</code></pre><p>补一个三元运算符，C 语言中有，但我 C 语言学习时漏了：</p><pre><code class="language-text">语句 条件 ? 若为True则采用的表达式 : 若为False则采用的表达式 ;</code></pre><p>for 循环中还有 break 和 continue 关键字。break 直接跳出循环，而 continue 则只结束循环的本次运行，仍然会进入下一次运行：</p><pre><code class="language-js">for (let i = 1; i &lt;= 5; i++) {
+    if (i == 2) continue;
+    if (i == 4) break;
+    console.log(i);             // 输出 1 3
+}</code></pre><h4 id="2-数据类型"><strong>2、数据类型</strong></h4><p>JS 没有严格的类型区分，不执行严格的数据类型检查。例如 int、double 等（统一为number）。</p><p>JS 使用 let 定义变量、而 const 定义固定量（不能简单理解为常量。例如，const a=对象A，则不能将 a 指定为其他对象，但可以通过a改变对象A的属性内容）。</p><p>在 JS 中，若数据运算得不到有效的数字/值缺失时，一般有两种值：</p><ul><li><p>NaN —— <strong>非法数字</strong>，Not a Number，例如 0/0 的结果。NaN属于js的number类型。</p></li></ul><pre><code class="language-js">console.log(0 / 0);            // NaN
 console.log(&quot;abc&quot; - 1);        // NaN
 //注意：1 / 0 返回的是 Infinity（无穷大）</code></pre><ul><li><p>undefined —— <strong>未定义值</strong>，即值缺失/未赋值。</p></li></ul><pre><code class="language-js">let b;
 console.log(b);                //undefined</code></pre><p>此外还有一个 Null，是显示表示“空值”的写法。</p><h4 id="3-字符串"><strong>3、字符串</strong></h4><p>可以用反引号来声明字符串模板:</p><pre><code class="language-text">`I am ${变量}`</code></pre><p>字符串模板允许引入变量作为字符串的内容。</p><p>字符串间可以直接使用加法、直接判断相等，例如：</p><pre><code class="language-js">console.log(&quot;AAA&quot; == &quot;AAA&quot;);         // true

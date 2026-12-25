@@ -141,7 +141,7 @@ Promise.any([a, b]).catch(error =&gt; {
     }, 0);
     reject(100);
 });
-p.catch((value) =&gt; { console.log(&#39;B&#39;); });</code></pre><p>结果是 B、A。这是因为 then、catch、finally 的回调函数是微任务，setTimeout() 则是宏任务，排队时微任务更优先。</p><p>JS 的任务排队机制可以理解为：宏任务中的同步代码 -&gt; 完成微任务 -&gt; 从头循环。每执行完一个宏任务，事件循环会检查并持续执行微任务队列，直到微任务队列清空，然后才进入后续任务。微任务执行期间如果又产生了新的微任务，也需要继续处理，而不是直接跳到下一个宏任务。整个 .js 文件中的初始同步代码可以认为是第一个宏任务。</p><p>再看下面的代码：</p><pre><code class="language-js">const a = Promise.reject(new Error(&#39;Rejected&#39;));
+p.catch((value) =&gt; { console.log(&#39;B&#39;); });</code></pre><p>结果是 B、A。这是因为 then、catch、finally 的回调函数是微任务，setTimeout() 注册的回调函数则是宏任务，排队时微任务更优先。</p><p>JS 的任务排队机制可以理解为：宏任务中的同步代码 -&gt; 完成微任务 -&gt; 从头循环。每执行完一个宏任务，事件循环会检查并持续执行微任务队列，直到微任务队列清空，然后才进入后续任务。微任务执行期间如果又产生了新的微任务，也需要继续处理，而不是直接跳到下一个宏任务。整个 .js 文件中的初始同步代码可以认为是第一个宏任务。</p><p>再看下面的代码：</p><pre><code class="language-js">const a = Promise.reject(new Error(&#39;Rejected&#39;));
 
 Promise.all([a]).then().catch(error =&gt; {
     console.log(error.message);

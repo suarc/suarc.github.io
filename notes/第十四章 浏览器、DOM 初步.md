@@ -2,7 +2,7 @@
 
 ## 一、类数组对象及其行为
 
-浏览器 JS 会涉及很多类数组对象，因此需要提前介绍。
+浏览器 JS 会涉及很多类数组对象，这里先行介绍。
 
 ### （一）类数组对象
 
@@ -81,9 +81,7 @@ for (const item in a) { console.log(item); }            // "0","1","length" 枚�
 
 ### （一）DOM
 
-浏览器为 JS 提供了很多 API，例如 document（管理 DOM）、window（管理浏览器窗口）、localStorage（管理本地存储数据）；其中DOM（Document Object Model，**文档对象模型**）是一种将 HTML 网页文档表示为对象树的模型。浏览器提供了一套 DOM API，让 JavaScript 等程序可以访问和修改文档。
-
-我们往往将 DOM 称作 DOM 树：
+浏览器为 JS 提供了很多 API，例如 document（管理 DOM）、window（管理浏览器窗口）、localStorage（管理本地存储数据）；其中DOM（Document Object Model，**文档对象模型**）是一种将 HTML 网页文档表示为对象树（**DOM 树**）的模型。下面是一棵 DOM 树：
 
 ```js
 Document
@@ -99,7 +97,7 @@ Document
 
 DOM 中有多种节点对象，比较重要的是三种：Document 整个文档、Element 元素节点、Text 文本节点。
 
-JS 可以通过浏览器 API 获取 DOM 对象（指向页面中的各个元素），然后对这些对象进行修改，浏览器会根据改动修改 DOM，从而动态改变当前页面。
+JS 可以通过浏览器 API 获取 DOM 对象（指向页面中的各个元素），然后对这些对象进行修改，浏览器会根据这些改动，动态地改变当前页面。
 
 ### （二）获取 DOM 对象
 
@@ -107,7 +105,7 @@ JS 提供了几种方法用于获取 DOM 对象。
 
 #### 1、getElement\(s\) 系列方法
 
-DOM 中的 document 对象可以直接在浏览器中使用，其包含三个方法：`getElementById`、`getElementsByClassName`、`getElementsByTagName`，分别可以使用 id、class 名、HTML 标签名来获取 DOM 元素：
+DOM 中的 document 对象可以直接使用，它的三个方法`.getElementById()`、`.getElementsByClassName()`、`.getElementsByTagName()` 分别可以用 id、class、HTML 标签名获取元素：
 
 ```
 <div id="a"></div>
@@ -125,12 +123,12 @@ TagName、ClassName 获取的都是类数组，按 DOM 中自上而下的顺序�
 可以使用 document 的 `querySelector`、`querySelectorAll` 加 CSS 选择器来选择元素。前者选中第一个出现的元素，后者选中所有元素，并且构成一个 NodeList：
 
 ```
-<div data-type="true" class="hello"></div>
-<div data-type="false" class="hello"></div>
+<div data-type="status" class="hello"></div>
+<div data-type="status" class="hello"></div>
 ```
 
 ```
-document.querySelector("[data-type='true']");
+document.querySelector("[data-status='true']");
 document.querySelectorAll(".hello");
 ```
 
@@ -142,9 +140,9 @@ CSS 选择器方法取到的是 NodeList，而 getElements 取到的是 HTMLColl
 - HTMLCollection 是 HTML 文档集合，包括元素节点。它是实时动态的，会随着 DOM 的动态更新而更新。
 - NodeList 和 HTMLCollection 都是类数组对象，但它们都实现了迭代协议，是可迭代的（可使用如 for \.\.\. of、数组展开语法），但不能使用数组语法（如 forEach）。
 
-JS 绑定的是元素，不是元素的位置（只是绑定时需要临时通过位置来找到这个元素），因此 DOM、NodeList 变动后，原来引用的元素仍然能正常引用，不会因位置改变而失效。
+JS 绑定的是元素，不是元素的位置（只是绑定时需要用位置来取到这个元素），因此 DOM、NodeList 变动后，原来引用的元素仍然能正常引用，不会失效。
 
-如果要遍历 DOM 元素，又要对 DOM 元素进行删改，可能会因为删改影响动态 HTMLCollection 的 length 而导致意外情况。例如：
+如果要遍历 DOM 元素，又要对 DOM 元素进行删改，可能会因为删改影响动态 HTMLCollection 的 length 而导致意外情况：
 
 ```js
 // 借用数组字面量表示法，假设 a 是 ["div1","div2"] 这样一个动态 HTMLCollection 类数组
@@ -223,7 +221,7 @@ test.closest(".A");            // 选中 id 为 D 的元素
 
 ## 三、DOM 对象的文本内容
 
-DOM 对象有 textContent 和 innerHTML 两个属性，分别对应着其中的文本节点和 HTML 内容。（为了描述方便，下面全部省略 `const test = document.getElementById('test')`）
+DOM 对象有 textContent 和 innerHTML 两个属性，分别对应着其中的文本节点和 HTML 内容。（下面全部省略 `const test = document.getElementById('test')`）
 
 ### （一）textContent
 
@@ -277,17 +275,17 @@ test.innerHTML = '<div>JavaScript</div>';           // <div id="test"><div>JavaS
 
 ### （三）innerText
 
-innerText 和 textContent 类似，但会考虑 CSS 样式造成的影响。例如，`display:none` 的 p 元素的文本不会被 innerText 获取，但可被 textContent 获取。
+innerText 和 textContent 类似，但会考虑 CSS 样式造成的影响。例如，`display:none` 元素中的文本不会被 innerText 获取，但可被 textContent 获取。
 
 ## 四、DOM 对象的 HTML 属性
 
-例如，有一个 DOM 元素：
+对于下面的 DOM 元素：
 
 ```
 <img id="test" src="./img/1.png" height="100" />
 ```
 
-这个元素有 id、src 和 height 三个 HTML 属性，它们可以被 JS 获取和修改。DOM 对象提供了 getAttribute、setAttribute 等用于读写 HTML 属性。
+它有 id、src 和 height 三个 HTML 属性，它们可以被 JS 获取和修改。DOM 对象提供了 getAttribute、setAttribute 等用于读写 HTML 属性。
 
 ### （一）Attribute 系列方法
 
@@ -302,12 +300,12 @@ Attribute 系列主要有四个方法：
 console.log(test.getAttribute('id'));                        // test
 test.setAttribute('id', 'picture');
 test.removeAttribute('id');
-console.log(test.hasAttribute('id'));         // false
+console.log(test.hasAttribute('id'));                        // false
 ```
 
 ### （二）直接从 DOM 访问 HTML 属性
 
-对于标准 HTML 属性，浏览器会直接将其映射到 DOM 元素的属性上。例如 `test.href`、`test.id`、`test.className` 等。
+对于标准 HTML 属性，浏览器会将其映射到 DOM 元素的属性上。例如 `test.href`、`test.id`、`test.className` 等。
 
 ```
 <button id="test" class="btn active" data-type="continue" disabled></button>
@@ -324,7 +322,7 @@ console.log(test.dataset.type);        // 输出 continue
 test.dataset.type = "next";            // data-type="next"
 ```
 
-返回的属性内容都是字符串，可使用 `Number()` 转数字。
+返回的属性内容都是字符串，如有需要，可使用 `Number()` 转数字。
 
 如果属性出现了连字符，需要使用驼峰命名法，例如 data\-user\-id 应该写 `.dataset.userId`。（为避免歧义，不能写 `.dataset['user-id']`）
 
@@ -364,7 +362,7 @@ DOM 属性和 HTML 属性相似但并不一致。例如：
 - `test.value` 返回 Bob，因为它反应的是 DOM 元素的实时实际状态。
 - `test.getAttribute('value')`  返回 Alice，因为它读取的是 HTML 标签中 value 属性的内容。
 
-再比如 href 属性：
+再比如：
 
 ```
 <a id="test" href="/product.html"></a>

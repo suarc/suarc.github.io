@@ -1,8 +1,8 @@
-# JS学习——第十五章 DOM 进阶
+# JS学习——第十五章 DOM 进阶（一）
 
 ## 一、动态创建、插入与删除 DOM 元素
 
-我们之前学习的主要是获取和修改已有 DOM 元素。此外，浏览器 API 还提供了一些方法，允许我们动态地增删 DOM 元素。
+浏览器 API 为 JS 提供了一些方法，允许我们动态地增删 DOM 元素。
 
 ### （一）创建元素 createElement\(\)
 
@@ -28,17 +28,18 @@ console.log(a.isConnected);                        // false
 <div id="content"></div>
 ```
 
-```
-const parent = document.getElementById('content');
-parent.append(a);        // <div id="content"><a href="https://example.com">Hello JavaScript DOM</a></div>
+```js
+content.append(a);        // <div id="content"><a>Hello JavaScript DOM</a></div>
 ```
 
-还支持并列插入多个元素（用逗号分隔）：
+用逗号分隔，可按序插入多个并列元素：
 
 ```
-const title = document.createElement('h1'), text = document.createElement('p'), button = document.createElement('button');
-parent.append(title, text, button);        // <div id="content"><h1></h1><p></p><button></button></div>
+const [title, text, button] = ['h1', 'p', 'button'].map(item => document.createElement(item));
+content.append(title, text, button);        // <div id="content"><h1></h1><p></p><button></button></div>
 ```
+
+这里借助了数组解构\+数组方法批量操作，比较简便。
 
 #### 2、移动元素
 
@@ -49,12 +50,9 @@ parent.append(title, text, button);        // <div id="content"><h1></h1><p></p>
 <div id="second"></div>
 ```
 
-```
-const [first, second] = ['first', 'second'].map(item => document.getElementById(item));
+```js
 first.append(second);
 ```
-
-批量操作元素时，数组解构\+数组方法在批量操作方面比较简便。上面的结果是：
 
 ```
 <div id="first">
@@ -62,18 +60,11 @@ first.append(second);
 </div>
 ```
 
-#### 3、插入文本节点
+#### 3、其他方法
 
 append 函数除了接受 DOM 元素外，还支持字符串，这时它创建文本节点，传入内容在显示时会被转义。
 
-```
-parent.append('<div>Hello!</div>');        // HTML 显示出来的结果是 <div id="content">&lt;div&gt;Hello!&lt;/div&gt;</div>
-
-```
-
-#### 4、appendChild\(\)
-
-JS 还有 `.appendChild()` 方法，和 append 类似，但不支持插入字符串、不支持同时插入多个节点。append 的返回值是 undefined，而 appendChild 返回成功插入的节点。
+此外，还有 `.appendChild()` 方法，和 append 类似，但不支持插入字符串、不支持同时插入多个节点。
 
 ### （三）向平级插入元素 before\(\)、after\(\)
 
@@ -89,8 +80,6 @@ title.textContent = "Hello World";
 content.before(title);
 ```
 
-结果是：
-
 ```
 <h1>Hello World!</h1>
 <div id="content"></div>
@@ -100,36 +89,24 @@ content.before(title);
 
 ### （四）移除和替换元素 remove\(\)、replaceWith\(\)
 
-#### 1、移除元素 remove\(\)
-
-如果一个元素不再需要，可以使用 `el.remove()` 将其从 DOM 树中移除。
+如果一个元素不再需要，可以使用 `el.remove()` 将其从 DOM 树中移除，或使用 `old.replaceWith(new)` 把它替换掉。
 
 ```
 <div id="test">Hello</div>
 ```
 
 ```
-const test = document.getElementById('test');
-test.remove();
-console.log(test.isConnected);        // false
-
-```
-
-remove\(\) 只是将元素移出 DOM 树，如果还保存了引用，该 DOM 元素仍然能在 JS 中被操作。
-
-#### 2、替换元素 replaceWith\(\)
-
-可以用 `old.replaceWith(new)` 替换掉一个元素。
-
-```
 const newEl = document.createElement('div');
-newEl.id = "learn";
-test.replaceWith(newEl);            // <div id="test">Hello</div> 被替换为 <div id="learn"></div>
+test.replaceWith(newEl);              // <div id="test">Hello</div> 被替换成了 <div></div>
+
+test.remove();
+console.log(test.isConnected);        // false，test 被移除了
+
 ```
 
-被替换的元素也不会从 JS 中消失。replaceWith 也支持字符串，传入内容在显示时会被转义、不会被解析为 HTML。
+`remove()`、`replaceWith()` 只是将元素移出 DOM 树，如果还保存了引用，该 DOM 元素仍然能在 JS 中被操作。replaceWith 也支持字符串（将旧节点替换为新的文字节点）。
 
-### （五）DocumentFragment（不是 Frane！）
+### （五）DocumentFragment（不是 Frame）
 
 DocumentFragment 是一种特殊的 DOM 节点，一个不在 DOM 树中的临时 DOM 容器。可以先将需要的 DOM 元素加到它里面，再统一把 DocumentFragment 中的内容移到 DOM 树内。
 
@@ -146,7 +123,6 @@ const fragment = document.createDocumentFragment();
 ```
 
 ```
-const content = document.getElementById('content');        // DOM 中要插入新元素的一个节点
 const a = document.createElement('h1');
 fragment.append(a);
 content.append(fragment);
@@ -220,7 +196,7 @@ button.onclick = () => console.log('A');
 
 使用 `.addEventListener()`可以给 DOM 元素增加事件监听器，基本语法是 `element.addEventListener(eventType, callback)` 。
 
-```
+```js
 content.addEventListener('click', () => { console.log('Hello JS'); });        // 点击 content 输出 Hello JS
 ```
 
@@ -247,25 +223,21 @@ content.removeEventListener('click', () => console.log('Hello'));        // 无�
 
 ### （三）事件对象
 
-有时候只知道事件发生不够，还需要知道事件的具体细节（例如，键盘上按下了哪个键）。JS 为我们提供了 **事件对象**，允许我们得知这些信息。
-
-#### 1、基本方法
-
-当事件发生时，JS 会将事件对象作为参数传入事件监听器的回调函数。
+有时候只知道事件发生不够，还需要知道具体细节（例如，键盘上按下了哪个键）。事件发生时，JS 会向监听器的回调函数传入一个 **事件对象**，提供这些信息。
 
 ```
 btn.addEventListener('click', event => {
     console.log(typeof event);            // object
-})
+});
 ```
 
-#### 2、常用属性
+一些常用的属性如下：
 
 - `.type` 事件类型（如 click）。
 - `.target` 事件最初发生的元素（返回 DOM 对象）。
 - `.currentTarget` 当前正在执行监听器的元素（返回 DOM 对象）。
 
-target 和 currentTarget 并不总是相同。例如：
+target 和 currentTarget 并不总是相同。例如，事件可能发生在子元素，但被父元素监听到（事件委托）：
 
 ```
 <div id="parent">
@@ -279,8 +251,6 @@ parent.addEventListener('click', (e) => {
 });
 
 ```
-
-当子元素被点击时，父元素也会响应事件，因此 currentTarget 得到 parent；而第一个触发点击事件的元素是 child，因此 target 得到 child。
 
 - `.button` 按下鼠标时对应的键，0、1、2 分别为左、中、右键。
 - `.key` 按下键盘时对应按键的字符串，例如 `' '`、`'A'`、`'a'`。
@@ -303,22 +273,20 @@ parent.addEventListener('click', (e) => {
 ```
 
 ```
-const [parent, child, btn] = ['parent', 'child', 'btn'].map(item => document.getElementById(item));
-
 parent.addEventListener('click', () => console.log('parent'));
 child.addEventListener('click', () => console.log('child'));
 btn.addEventListener('click', () => console.log('btn'));
 ```
 
-点击 button 时，不止会输出 btn，而是会输出 btn、child、parent。浏览器不仅会处理事件发生的目标元素，还会 **按一定的规则处理其上级元素**。这就是 **事件传播机制**。
+点击 button 时，不止输出 btn，而是输出 btn、child、parent。浏览器不仅会处理事件发生的目标元素，还会 **按一定的规则处理其上级元素**。这就是 **事件传播机制**。
 
 ### （一）事件传播机制
 
 事件传播机制主要分为三个阶段：
 
-- 捕获过程：浏览器从 DOM 根节点开始 **由外向内** 将事件通知给沿路元素，上面是 `DOM 根节点 ==> parent --> child --> [btn]` 。
-- 目标阶段：浏览器到达了发生对应事件的 DOM 元素，上面是 btn。
-- 冒泡过程：浏览器再从该元素出发，**由内向外** 将事件通知给沿路元素，上面是 `[btn] --> child --> parent ==> DOM 根节点` 。
+- 捕获过程：浏览器从根 DOM 节点 **由外向内** 将事件通知给沿路元素，上面是 `DOM 根节点 ==> parent --> child --> [btn]` 。
+- 目标阶段：浏览器到达了发生对应事件的 DOM 元素，上面是 `btn`。
+- 冒泡过程：浏览器再 **由内向外** 将事件通知给沿路元素，上面是 `[btn] --> child --> parent ==> DOM 根节点` 。
 
 ```js
         DOM 根节点 ==> parent --> child --> [btn] --> child --> parent ==> DOM 根节点
@@ -338,7 +306,7 @@ element.addEventListener('click', fn, true);       // 捕获监听
 
 #### 2、目标监听
 
-当事件到达目标时，会执行目标上的监听器。由于目标元素是事件的触发元素，它的所有监听器都会被触发（但 **捕获监听器优先执行**）：
+当事件到达目标时，会执行目标上的监听器。由于目标元素是事件的触发元素，它的所有监听器都会被触发（**捕获监听器优先执行**）：
 
 ```
 input.addEventListener('focus', () => console.log('A'));
@@ -359,7 +327,7 @@ input.addEventListener('focus', (event) => console.log(event.bubbles));        /
 此外，event 对象还具有 `event.eventPhase`，可以知道事件的阶段（1 是捕获，2 是目标，3 是冒泡）：
 
 ```
-btn.addEventListener('click', (event) => console.log(event.eventPhase), true);        // 输出 1，因为该捕获处理器是目标阶段执行的
+btn.addEventListener('click', (event) => console.log(event.eventPhase), true);        // 输出 2，因为该捕获处理器是目标阶段执行的
 ```
 
 ### （二）停止事件传播
@@ -375,7 +343,6 @@ btn.addEventListener('click', (event) => console.log(event.eventPhase), true);  
 ```
 
 ```
-const [parent, btn] = ['parent', 'btn'].map(item => document.getElementById(item));
 parent.addEventListener('click', (event) => {
     console.log('parent');
     event.stopPropagation();
@@ -413,22 +380,18 @@ a.addEventListener('click', e => e.preventDefault());
 下面是一个商品展示卡片页：
 
 ```
-<div id="parent" class="productDispPage">
+<div id="parent">
     <div class="card" id="p1">
         <h2>KeyBoard</h2>
         <p>50$</p>
     </div>
-    <div class="card" id="p2">
-        <h2>Surface Pro 4</h2>
-        <p>4000$</p>
-    </div>
+    <!-- 省略若干其他卡片 -->
 </div>
 ```
 
 要实现点击商品打开详情页（已写好 `productOpen(id)`），普通方法如下：
 
 ```
-const parent = document.getElementById('parent');
 Array.from(parent.children).forEach(item => item.addEventListener('click', () => {
     const id = item.id;
     productOpen(id);
@@ -446,7 +409,6 @@ Array.from(parent.children).forEach(item => item.addEventListener('click', () =>
 上面的代码通过事件委托是这样实现的：
 
 ```
-const parent = document.getElementById('parent');
 parent.addEventListener('click', (e) => {
     const card = e.target.closest('.card');
     if (card && parent.contains(card)) productOpen(card.id);            // 加入 card && 是为了保证成功获取了 card
@@ -467,11 +429,10 @@ parent.addEventListener('click', (e) => {
 <div id="parent">
     <div class="card" id="p1">
         <h2 class="title">Surface 4 Pro, 4000$</h2>
-        <div class="options">
-            <!--省略其他按钮-->
-            <button class="removeButton"></button>
-        </div>
+        <!--省略其他按钮-->
+        <button class="removeButton"></button>
     </div>
+    <!-- 省略若干其他卡片 -->
 </div>
 ```
 

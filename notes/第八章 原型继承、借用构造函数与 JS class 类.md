@@ -114,13 +114,13 @@ Dog.prototype = Object.create(Animal.prototype);
 Dog.prototype.bark = function() { console.log(`${this.name} 正在汪汪叫`); };
 
 const a = new Dog('Bob');
-a.bark();         // 正在汪汪叫
-a.eat();          // 正在吃东西
+a.bark();         // Bob 正在汪汪叫
+a.eat();          // Bob 正在吃东西
 ```
 
 这里有一个细节，定义 bark 方法必须放在 `Object.create()` 语句的后面，否则会被新建的空对象清空。
 
-注意：不可直接 `Dog.prototype = Animal.prototype`，否则两者会指向 “同一个对象”，使 Dog 的局部方法错误地升级为 Animal 的方法。
+注意：不可直接 `Dog.prototype = Animal.prototype`，否则两者会指向 “同一个对象”，使 Dog 的局部方法错误地升级为 Animal 的方法。我们需要的是 `Dog.prototype` 的 `[[prototype]]` 指向 `Animal.prototype`，而不是把 `Dog.prototype` 变成 `Animal.prototype`。
 
 此外，可以通过 `Object.setPrototypeOf(obj, XXX.prototype)` 来指定已有对象的原型。
 
