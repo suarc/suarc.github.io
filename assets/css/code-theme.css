@@ -1,14 +1,67 @@
-/* Local theme for the existing highlight.js bundle; no CDN needed. */
-.hljs { color: #abb2bf; background: #282c34; }
-.hljs-comment, .hljs-quote { color: #929aa8; font-style: italic; }
-.hljs-doctag, .hljs-keyword, .hljs-formula { color: #c678dd; }
-.hljs-section, .hljs-name, .hljs-selector-tag, .hljs-deletion, .hljs-subst { color: #e06c75; }
-.hljs-literal { color: #56b6c2; }
-.hljs-string, .hljs-regexp, .hljs-addition, .hljs-attribute, .hljs-meta .hljs-string { color: #98c379; }
-.hljs-attr, .hljs-variable, .hljs-template-variable, .hljs-type, .hljs-selector-class,
-.hljs-selector-attr, .hljs-selector-pseudo, .hljs-number { color: #d19a66; }
-.hljs-symbol, .hljs-bullet, .hljs-link, .hljs-meta, .hljs-selector-id, .hljs-title { color: #61aeee; }
-.hljs-built_in, .hljs-class .hljs-title { color: #e6c07b; }
-.hljs-emphasis { font-style: italic; }
-.hljs-strong { font-weight: bold; }
-.hljs-link { text-decoration: underline; }
+/* Shared palette for editor overlays, Markdown blocks, console and Agent output.
+   Keep tokens limited to color: font metrics must match the input textarea. */
+.tok-comment { color: #6a9955; }
+.tok-string { color: #ce9178; }
+.tok-keyword { color: #c586c0; }
+.tok-number { color: #b5cea8; }
+.tok-function { color: #dcdcaa; }
+.tok-tag { color: #569cd6; }
+.tok-attr, .tok-property, .tok-variable { color: #9cdcfe; }
+.tok-flag { color: #c586c0; }
+.tok-selector { color: #d7ba7d; }
+.tok-atrule { color: #c586c0; }
+.tok-punct { color: #d4d4d4; }
+
+/* Notes use CSS Highlights so editing never rebuilds the text DOM. */
+::highlight(notes-code-comment) { color: #6a9955; }
+::highlight(notes-code-string) { color: #ce9178; }
+::highlight(notes-code-keyword) { color: #c586c0; }
+::highlight(notes-code-number) { color: #b5cea8; }
+::highlight(notes-code-function) { color: #dcdcaa; }
+::highlight(notes-code-tag) { color: #569cd6; }
+::highlight(notes-code-attr) { color: #9cdcfe; }
+::highlight(notes-code-property) { color: #9cdcfe; }
+::highlight(notes-code-variable) { color: #9cdcfe; }
+::highlight(notes-code-flag) { color: #c586c0; }
+::highlight(notes-code-selector) { color: #d7ba7d; }
+::highlight(notes-code-atrule) { color: #c586c0; }
+::highlight(notes-code-punct) { color: #d4d4d4; }
+
+/* Semantic notes: labels are presentation, never editable document text. */
+:is(body,.article-page .content .main) blockquote[data-callout]{
+  padding:12px 16px; margin:14px 0; border-radius:5px; color:inherit;
+  background:color-mix(in srgb,var(--tone) 7%,transparent);
+  border:1px solid color-mix(in srgb,var(--tone) 27%,transparent);
+}
+blockquote[data-callout]::before{
+  content:attr(data-caption);display:block; font:600 .92em/22px var(--ui,system-ui);
+  color:var(--tone);padding-left:24px;margin-bottom:6px;background:var(--symbol) left center/17px 17px no-repeat;
+}
+blockquote[data-callout]>:first-child{margin-top:0}
+blockquote[data-callout]>:last-child{margin-bottom:0}
+:is(blockquote,.callout-choice)[data-callout=NOTE]{--tone:#78b9fa;--symbol:url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2378b9fa%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2011v6m0-10v.3%20M22%2012a10%2010%200%201%201-20%200%2010%2010%200%200%201%2020%200%22%2F%3E%3C%2Fsvg%3E")}
+.article-page :is(blockquote,.callout-choice)[data-callout=NOTE]{--tone:#1c63aa;--symbol:url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231c63aa%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2011v6m0-10v.3%20M22%2012a10%2010%200%201%201-20%200%2010%2010%200%200%201%2020%200%22%2F%3E%3C%2Fsvg%3E")}
+:is(blockquote,.callout-choice)[data-callout=TIP]{--tone:#76cf9c;--symbol:url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2376cf9c%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017c0-4-4-4-4-9a7%207%200%200%201%2014%200c0%205-4%205-4%209zm1%204h4M12%2017v-6m-2-2%202%202%202-2%22%2F%3E%3C%2Fsvg%3E")}
+.article-page :is(blockquote,.callout-choice)[data-callout=TIP]{--tone:#217347;--symbol:url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23217347%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017c0-4-4-4-4-9a7%207%200%200%201%2014%200c0%205-4%205-4%209zm1%204h4M12%2017v-6m-2-2%202%202%202-2%22%2F%3E%3C%2Fsvg%3E")}
+:is(blockquote,.callout-choice)[data-callout=IMPORTANT]{--tone:#bd9df9;--symbol:url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23bd9df9%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202%2022%2012%2012%2022%202%2012zM12%207v6m0%203v.3%22%2F%3E%3C%2Fsvg%3E")}
+.article-page :is(blockquote,.callout-choice)[data-callout=IMPORTANT]{--tone:#7748af;--symbol:url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%237748af%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202%2022%2012%2012%2022%202%2012zM12%207v6m0%203v.3%22%2F%3E%3C%2Fsvg%3E")}
+:is(blockquote,.callout-choice)[data-callout=WARNING]{--tone:#e7b75c;--symbol:url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e7b75c%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%201.8%2021h20.4zM12%209v5m0%203v.3%22%2F%3E%3C%2Fsvg%3E")}
+.article-page :is(blockquote,.callout-choice)[data-callout=WARNING]{--tone:#95630a;--symbol:url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2395630a%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%201.8%2021h20.4zM12%209v5m0%203v.3%22%2F%3E%3C%2Fsvg%3E")}
+:is(blockquote,.callout-choice)[data-callout=CAUTION]{--tone:#f68983;--symbol:url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f68983%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202h8l6%206v8l-6%206H8l-6-6V8zM9%209l6%206m0-6-6%206%22%2F%3E%3C%2Fsvg%3E")}
+.article-page :is(blockquote,.callout-choice)[data-callout=CAUTION]{--tone:#b83235;--symbol:url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23b83235%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202h8l6%206v8l-6%206H8l-6-6V8zM9%209l6%206m0-6-6%206%22%2F%3E%3C%2Fsvg%3E")}
+pre:has(>code:is(.language-output,.language-error,.language-terminal))>code{color:inherit}
+.article-page .content .main pre{border-radius:12px;color:#ddd;background:#282c34}
+.resource-menu button.callout-choice{background-image:var(--symbol);background-size:16px;background-repeat:no-repeat;background-position:10px center;padding-left:34px}
+
+pre mark.code-emphasis{color:inherit;background:#d9a84630;box-shadow:0 0 0 2px #d9a84630;border-radius:2px}
+
+/* Shared read-only code surfaces; never insert labels into copied text. */
+:is(.article-page .content .main,body.article-page) pre:has(>code.language-output){background:#1e2d2a;color:#bae4d1}
+:is(.article-page .content .main,body.article-page) pre:has(>code.language-terminal){background:#212329;color:#e3e6eb}
+:is(.article-page .content .main,body) pre:has(>code.language-error){background:#301f23;color:#ffaaa6}
+:is(.article-page .content .main,body.article-page) pre:has(>code:is(.language-error,.language-output,.language-terminal)){border-inline-start:3px solid currentColor}
+.article-page pre > code{white-space:inherit;word-break:normal;overflow-wrap:normal}
+.article-page pre mark.code-emphasis{background:#d9a84638}
+@media(max-width:600px){
+  .article-page .content .main pre code{padding:10px 12px;font-size:.92em}
+}

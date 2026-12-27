@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>JS学习——第十七章 资源的生命周期 · TECH NOTES</title>
+    <title>JS 学习 —— 第十七章 资源的生命周期 · TECH NOTES</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" type="text/css" href="../assets/css/style2.css">
     <link rel="stylesheet" type="text/css" href="../assets/css/fontawesome.css">
@@ -26,7 +26,7 @@
         <div class="searchItems" aria-label="搜索结果"></div>
     </div>
     <main>
-        <h1 class="title">JS学习——第十七章 资源的生命周期</h1>
+        <h1 class="title">JS 学习 —— 第十七章 资源的生命周期</h1>
         <div class="descriptions">
             <img src="../assets/img/avatar.jpg" alt="" />
             <p class="text">SuArch</p>
@@ -42,124 +42,125 @@
 <a class="tab tabH3" href="#%E4%B8%80-%E7%9B%91%E5%90%AC%E5%99%A8%E6%AE%8B%E7%95%99%E4%B8%8E%E6%B8%85%E7%90%86%E5%87%BD%E6%95%B0">（一）监听器残留与清理函数</a>
 <a class="tab tabH3" href="#%E4%BA%8C-%E7%9B%91%E5%90%AC%E5%99%A8%E5%AF%BC%E8%87%B4%E7%9A%84-dom-%E5%85%83%E7%B4%A0%E6%AE%8B%E7%95%99">（二）监听器导致的 DOM 元素残留</a>
 <a class="tab tabH3" href="#%E4%B8%89-%E5%BC%82%E6%AD%A5%E6%93%8D%E4%BD%9C%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F">（三）异步操作的生命周期</a>
+<a class="tab tabH3" href="#%E5%9B%9B-%E5%BC%82%E6%AD%A5%E6%93%8D%E4%BD%9C%E4%B8%AD%E5%8F%98%E9%87%8F%E4%BD%9C%E7%94%A8%E5%9F%9F-%E5%8F%98%E9%87%8F%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F-%E7%9A%84%E8%AE%BE%E8%AE%A1">（四）异步操作中变量作用域（变量生命周期）的设计</a>
         </div>
         <div class="decorationLine"></div>
         <article class="main" aria-label="笔记正文">
-            <h2 id="一-自动垃圾回收-gc">一、自动垃圾回收（GC）</h2><p>在分析资源的生命周期前，需要先了解 JS 等高级语言的 GC 自动垃圾回收机制。</p><h3 id="一-手动内存管理">（一）手动内存管理</h3><p>C 语言需要程序员手动分配和管理内存：</p><pre><code class="language-js">int *p = malloc(10 * sizeof(int));
-// 省略若干代码
-free(p);</code></pre><p>这种方式对程序员管理内存的要求较高（例如，已经无用的内存需要程序员自己手动释放）。如果程序员释放了一块自己以为已经 “无用”（实际上有用）的内存，就可能发生 <strong>悬空指针 </strong>等未定义行为，例如：</p><pre><code class="language-js">typedef struct {
-    int score;
-} student;
+            <h2 id="一-自动垃圾回收-gc">一、自动垃圾回收（GC）</h2><p>在分析资源的生命周期前，需要先了解 JS 等高级语言的 GC 自动垃圾回收机制。</p><h3 id="一-手动内存管理">（一）手动内存管理</h3><p>C 语言需要程序员手动分配和管理内存：</p><pre><code class="language-js">int <span class="tok-punct">*</span>p <span class="tok-punct">=</span> <span class="tok-function">malloc</span><span class="tok-punct">(</span><span class="tok-number">10</span> <span class="tok-punct">*</span> <span class="tok-function">sizeof</span><span class="tok-punct">(</span>int<span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-comment">// 省略若干代码</span>
+<span class="tok-function">free</span><span class="tok-punct">(</span>p<span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>这种方式对程序员管理内存的要求较高（例如，已经无用的内存需要程序员自己手动释放）。如果程序员释放了一块自己以为已经 “无用”（实际上有用）的内存，就可能发生 <strong>悬空指针 </strong>等未定义行为，例如：</p><pre><code class="language-c"><span class="tok-keyword">typedef</span> <span class="tok-keyword">struct</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">int</span> score<span class="tok-punct">;</span>
+<span class="tok-punct">}</span> student<span class="tok-punct">;</span>
 
-student *p = malloc(sizeof(*p));
-if(p == NULL) return 1;
-(*p).score = 94;
+student <span class="tok-punct">*</span>p <span class="tok-punct">=</span> <span class="tok-function">malloc</span><span class="tok-punct">(</span><span class="tok-keyword">sizeof</span><span class="tok-punct">(</span><span class="tok-punct">*</span>p<span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-keyword">if</span><span class="tok-punct">(</span>p <span class="tok-punct">==</span> <span class="tok-keyword">NULL</span><span class="tok-punct">)</span> <span class="tok-keyword">return</span> <span class="tok-number">1</span><span class="tok-punct">;</span>
+<span class="tok-punct">(</span><span class="tok-punct">*</span>p<span class="tok-punct">)</span><span class="tok-punct">.</span>score <span class="tok-punct">=</span> <span class="tok-number">94</span><span class="tok-punct">;</span>
 
-free(p);
-printf(&quot;%d&quot;,(*p).score);        // 悬空指针！已经释放了 p 指针所指向的内存，却仍然试图访问 (*p).score，会导致未定义行为</code></pre><p>为了避免这个问题，JS 等高级语言没有选择 C 语言那样的手动申请、释放的内存管理机制，而采用了 <strong>GC 自动垃圾回收</strong> 机制，程序员无需自己担心无用内存，GC 会自动分析哪些内存是无用的、自动回收它们。</p><h3 id="二-自动垃圾回收-garbage-collection-gc">（二）自动垃圾回收（Garbage Collection，GC）</h3><p>JS 自动垃圾回收的基本判断机制是：如果 <strong>某个对象从根对象（GC Root）出发是可达的，那么它就是有效的</strong>；否则它就是无效的，会由 JS 引擎在适当的时候回收。</p><p>根对象通常是当前的顶部全局作用域。例如：</p><pre><code class="language-js">let obj = {
-    names: [&#39;Alice&#39;, &#39;Bob&#39;],
-    score: [94, 80],
-}
-const arr = obj.names;
-delete obj.names;
-obj = null;
+<span class="tok-function">free</span><span class="tok-punct">(</span>p<span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-function">printf</span><span class="tok-punct">(</span><span class="tok-string">&quot;%d&quot;</span><span class="tok-punct">,</span><span class="tok-punct">(</span><span class="tok-punct">*</span>p<span class="tok-punct">)</span><span class="tok-punct">.</span>score<span class="tok-punct">)</span><span class="tok-punct">;</span>        <span class="tok-comment">// 悬空指针！已经释放了 p 指针所指向的内存，却仍然试图访问 (*p).score，会导致未定义行为</span></code></pre><p>为了避免这个问题，JS 等高级语言没有选择 C 语言那样的手动申请、释放的内存管理机制，而采用了 <strong>GC 自动垃圾回收</strong> 机制，程序员无需自己担心无用内存，GC 会自动分析哪些内存是无用的、自动回收它们。</p><h3 id="二-自动垃圾回收-garbage-collection-gc">（二）自动垃圾回收（Garbage Collection，GC）</h3><p>JS 自动垃圾回收的基本判断机制是：如果 <strong>某个对象从根对象（GC Root）出发是可达的，那么它就是有效的</strong>；否则它就是无效的，会由 JS 引擎在适当的时候回收。</p><p>根对象通常是当前的顶部全局作用域。例如：</p><pre><code><span class="tok-keyword">let</span> obj <span class="tok-punct">=</span> <span class="tok-punct">{</span>
+    <span class="tok-property">names</span><span class="tok-punct">:</span> <span class="tok-punct">[</span><span class="tok-string">&#39;Alice&#39;</span><span class="tok-punct">,</span> <span class="tok-string">&#39;Bob&#39;</span><span class="tok-punct">]</span><span class="tok-punct">,</span>
+    <span class="tok-property">score</span><span class="tok-punct">:</span> <span class="tok-punct">[</span><span class="tok-number">94</span><span class="tok-punct">,</span> <span class="tok-number">80</span><span class="tok-punct">]</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+<span class="tok-keyword">const</span> arr <span class="tok-punct">=</span> obj<span class="tok-punct">.</span>names<span class="tok-punct">;</span>
+<span class="tok-keyword">delete</span> obj<span class="tok-punct">.</span>names<span class="tok-punct">;</span>
+obj <span class="tok-punct">=</span> <span class="tok-keyword">null</span><span class="tok-punct">;</span>
 
-console.log(arr[0]);            // &quot;Alice&quot;
-console.log(obj.names[0]);      // TypeError</code></pre><p>obj 被指定为 null 后 <code>[94, 80]</code> 这份数据不可达了，GC 会将其回收；而 <code>[&#39;Alice&#39;,&#39;Bob&#39;]</code> 这份数据虽然已无法通过 obj 访问（无论是因为 delete，还是因为 obj 被设为 null），但还可以通过 arr 引用，因此可达，GC 不会回收它。JS 会自动把可达（即还在被引用）的东西保留下来，这样就可以不用担心类似 C 语言那样的悬空指针问题。</p><p>注意：可达要求外界可达。如果两个变量互相可以到达对方，但仍然无法被外界到达，它仍然会被判断为不可达，会被 GC 回收。例如：</p><pre><code class="language-js">function test() {
-    const objA = {}, objB = {};
-    objA.ref = objB;
-    objB.ref = objA;
-}
+console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>arr<span class="tok-punct">[</span><span class="tok-number">0</span><span class="tok-punct">]</span><span class="tok-punct">)</span><span class="tok-punct">;</span>            <span class="tok-comment">// &quot;Alice&quot;</span>
+console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>obj<span class="tok-punct">.</span>names<span class="tok-punct">[</span><span class="tok-number">0</span><span class="tok-punct">]</span><span class="tok-punct">)</span><span class="tok-punct">;</span>      <span class="tok-comment">// TypeError</span></code></pre><p>obj 被指定为 null 后 <code><span class="tok-punct">[</span><span class="tok-number">94</span><span class="tok-punct">,</span> <span class="tok-number">80</span><span class="tok-punct">]</span></code> 这份数据不可达了，GC 会将其回收；而 <code><span class="tok-punct">[</span><span class="tok-string">&#39;Alice&#39;</span><span class="tok-punct">,</span><span class="tok-string">&#39;Bob&#39;</span><span class="tok-punct">]</span></code> 这份数据虽然已无法通过 obj 访问（无论是因为 delete，还是因为 obj 被设为 null），但还可以通过 arr 引用，因此可达，GC 不会回收它。JS 会自动把可达（即还在被引用）的东西保留下来，这样就可以不用担心类似 C 语言那样的悬空指针问题。</p><p>注意：可达要求外界可达。如果两个变量互相可以到达对方，但仍然无法被外界到达，它仍然会被判断为不可达，会被 GC 回收。例如：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">test</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">const</span> objA <span class="tok-punct">=</span> <span class="tok-punct">{</span><span class="tok-punct">}</span><span class="tok-punct">,</span> objB <span class="tok-punct">=</span> <span class="tok-punct">{</span><span class="tok-punct">}</span><span class="tok-punct">;</span>
+    objA<span class="tok-punct">.</span>ref <span class="tok-punct">=</span> objB<span class="tok-punct">;</span>
+    objB<span class="tok-punct">.</span>ref <span class="tok-punct">=</span> objA<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
 
-test();</code></pre><p>objA、objB 只存在循环引用 <code>objA &lt;-&gt; objB</code>，<code>test()</code> 执行结束后外界不可达 objA、objB，因此它们都会被 GC 回收。</p><p>再看 DOM 元素：</p><pre><code class="language-js">const card = document.createElement(&#39;div&#39;);
-document.body.append(card);
-card.remove();</code></pre><p>这段代码只能将 card 从 DOM 树中移出去，但并不会将 card 删除，因为 card 仍然能通过 card 变量引用。</p><pre><code class="language-js">[删除前]
+<span class="tok-function">test</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>objA、objB 只存在循环引用 <code>objA &lt;-&gt; objB</code>，<code><span class="tok-function">test</span><span class="tok-punct">(</span><span class="tok-punct">)</span></code> 执行结束后外界不可达 objA、objB，因此它们都会被 GC 回收。</p><p>再看 DOM 元素：</p><pre><code><span class="tok-keyword">const</span> card <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-function">createElement</span><span class="tok-punct">(</span><span class="tok-string">&#39;div&#39;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-function">append</span><span class="tok-punct">(</span>card<span class="tok-punct">)</span><span class="tok-punct">;</span>
+card<span class="tok-punct">.</span><span class="tok-function">remove</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>这段代码只能将 card 从 DOM 树中移出去，但并不会将 card 删除，因为 card 仍然能通过 card 变量引用。</p><pre><code class="language-text">[删除前]
 document ───► card DOM 对象
                     ▲
                 变量 card
 [删除后]
 document      card DOM 对象
                     ▲
-                变量 card</code></pre><p>还有函数的闭包：</p><pre><code class="language-js">function createTester() {
-    const a = { score: 94 };
-    const b = { score: 80 };
+                变量 card</code></pre><p>还有函数的闭包：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">createTester</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">const</span> a <span class="tok-punct">=</span> <span class="tok-punct">{</span> <span class="tok-property">score</span><span class="tok-punct">:</span> <span class="tok-number">94</span> <span class="tok-punct">}</span><span class="tok-punct">;</span>
+    <span class="tok-keyword">const</span> b <span class="tok-punct">=</span> <span class="tok-punct">{</span> <span class="tok-property">score</span><span class="tok-punct">:</span> <span class="tok-number">80</span> <span class="tok-punct">}</span><span class="tok-punct">;</span>
 
-    return function() {
-        console.log(a.score);
-    };
-}
+    <span class="tok-keyword">return</span> <span class="tok-keyword">function</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+        console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>a<span class="tok-punct">.</span>score<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-punct">}</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
 
-const test = Tester();
-test();                        // 94</code></pre><p>Tester 函数执行结束后，b 对象作为局部对象，不再可达，会被 GC 回收；而 a 通过闭包被 test 函数引用了，因此 a 仍然可达，不会被 GC 自动回收。</p><pre><code class="language-js">    test
+<span class="tok-keyword">const</span> test <span class="tok-punct">=</span> <span class="tok-function">Tester</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-function">test</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>                        <span class="tok-comment">// 94</span></code></pre><p>Tester 函数执行结束后，b 对象作为局部对象，不再可达，会被 GC 回收；而 a 通过闭包被 test 函数引用了，因此 a 仍然可达，不会被 GC 自动回收。</p><pre><code class="language-js">    test
      ▼
 返回的函数对象
      ▼
 闭包所访问的变量 a
      ▼
-{ score: 94 }  ◄ 仍然可达
+<span class="tok-punct">{</span> <span class="tok-property">score</span><span class="tok-punct">:</span> <span class="tok-number">94</span> <span class="tok-punct">}</span>  ◄ 仍然可达
 
-{ score: 80 }  ◄ 不再被需要，不可达，可以被优化或回收</code></pre><h2 id="二-资源生命周期管理">二、资源生命周期管理</h2><p>生命周期指一个对象从创建到销毁的一整个周期。当一个资源已经无用时，我们需要结束它的生命周期，否则就可能造成一些麻烦，这就是 <strong>资源生命周期管理</strong>。</p><h3 id="一-监听器残留与清理函数">（一）监听器残留与清理函数</h3><p>看代码：</p><pre><code class="language-js">const main = document.createElement(&#39;main&#39;);
+<span class="tok-punct">{</span> <span class="tok-property">score</span><span class="tok-punct">:</span> <span class="tok-number">80</span> <span class="tok-punct">}</span>  ◄ 不再被需要，不可达，可以被优化或回收</code></pre><h2 id="二-资源生命周期管理">二、资源生命周期管理</h2><p>生命周期指一个对象从创建到销毁的一整个周期。当一个资源已经无用时，我们需要结束它的生命周期，否则就可能造成一些麻烦，这就是 <strong>资源生命周期管理</strong>。</p><h3 id="一-监听器残留与清理函数">（一）监听器残留与清理函数</h3><p>看代码：</p><pre><code><span class="tok-keyword">const</span> main <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-function">createElement</span><span class="tok-punct">(</span><span class="tok-string">&#39;main&#39;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
 
-function openPage() {
-    document.body.append(main);
-    window.addEventListener(&#39;resize&#39;, () =&gt; {
-        console.log(main.offsetWidth);
-    });
-}
+<span class="tok-keyword">function</span> <span class="tok-function">openPage</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-function">append</span><span class="tok-punct">(</span>main<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    window<span class="tok-punct">.</span><span class="tok-function">addEventListener</span><span class="tok-punct">(</span><span class="tok-string">&#39;resize&#39;</span><span class="tok-punct">,</span> <span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">=&gt;</span> <span class="tok-punct">{</span>
+        console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>main<span class="tok-punct">.</span>offsetWidth<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-punct">}</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
 
-function closePage() {
-    main.remove();
-}</code></pre><p>再假设用户的操作触发了下面操作，最后再调整浏览器的窗口大小：</p><pre><code class="language-js">openPage();
-closePage();
-openPage();
-closePage();
-openPage();
-closePage();</code></pre><p>控制台中的结果是：</p><pre><code class="language-js">[main的布局宽度]
+<span class="tok-keyword">function</span> <span class="tok-function">closePage</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    main<span class="tok-punct">.</span><span class="tok-function">remove</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre><p>再假设用户的操作触发了下面操作，最后再调整浏览器的窗口大小：</p><pre><code><span class="tok-function">openPage</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-function">closePage</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-function">openPage</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-function">closePage</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-function">openPage</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-function">closePage</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>控制台中的结果是：</p><pre><code class="language-output">[main的布局宽度]
 [main的布局宽度]
-[main的布局宽度]</code></pre><p>main 的布局宽度被输出了三次！</p><p>这是因为，每次调用 openPage 时都会注册一次监听器，导致最后有三个监听器执行完全相同的代码。这就是因为我们没有即时地结束监听器的生命周期，导致已经被关闭的页面的监听器未能被销毁，在页面被关闭后仍然发挥意外作用。</p><p>解决方法是增加清理函数：</p><pre><code class="language-js">const main = document.createElement(&#39;main&#39;);
+[main的布局宽度]</code></pre><p>main 的布局宽度被输出了三次！</p><p>这是因为，每次调用 openPage 时都会注册一次监听器，导致最后有三个监听器执行完全相同的代码。这就是因为我们没有即时地结束监听器的生命周期，导致已经被关闭的页面的监听器未能被销毁，在页面被关闭后仍然发挥意外作用。</p><p>解决方法是增加清理函数：</p><pre><code><span class="tok-keyword">const</span> main <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-function">createElement</span><span class="tok-punct">(</span><span class="tok-string">&#39;main&#39;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
 
-function openPage() {
-    document.body.append(main);
-    function logOffsetWidth() {
-        console.log(main.offsetWidth);
-    }
-    window.addEventListener(&#39;resize&#39;, logOffsetWidth);
-    return function() {
-        window.removeEventListener(&#39;resize&#39;, logOffsetWidth);
-        main.remove();
-    };
-}
+<span class="tok-keyword">function</span> <span class="tok-function">openPage</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-function">append</span><span class="tok-punct">(</span>main<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-keyword">function</span> <span class="tok-function">logOffsetWidth</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+        console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>main<span class="tok-punct">.</span>offsetWidth<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-punct">}</span>
+    window<span class="tok-punct">.</span><span class="tok-function">addEventListener</span><span class="tok-punct">(</span><span class="tok-string">&#39;resize&#39;</span><span class="tok-punct">,</span> logOffsetWidth<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-keyword">return</span> <span class="tok-keyword">function</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+        window<span class="tok-punct">.</span><span class="tok-function">removeEventListener</span><span class="tok-punct">(</span><span class="tok-string">&#39;resize&#39;</span><span class="tok-punct">,</span> logOffsetWidth<span class="tok-punct">)</span><span class="tok-punct">;</span>
+        main<span class="tok-punct">.</span><span class="tok-function">remove</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-punct">}</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
 
-const closePage = openPage();</code></pre><p>这样，调用 closePage() 后，就会清除监听器。</p><h3 id="二-监听器导致的-dom-元素残留">（二）监听器导致的 DOM 元素残留</h3><p>先看一个例子：</p><pre><code class="language-js">function createCard() {
-    const card = document.createElement(&#39;div&#39;);
-    document.body.append(card);
-    window.addEventListener(&#39;resize&#39;, () =&gt; {
-        console.log(card.offsetWidth);
-    });
+<span class="tok-keyword">const</span> closePage <span class="tok-punct">=</span> <span class="tok-function">openPage</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>这样，调用 closePage() 后，就会清除监听器。</p><h3 id="二-监听器导致的-dom-元素残留">（二）监听器导致的 DOM 元素残留</h3><p>先看一个例子：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">createCard</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">const</span> card <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-function">createElement</span><span class="tok-punct">(</span><span class="tok-string">&#39;div&#39;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+    document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-function">append</span><span class="tok-punct">(</span>card<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    window<span class="tok-punct">.</span><span class="tok-function">addEventListener</span><span class="tok-punct">(</span><span class="tok-string">&#39;resize&#39;</span><span class="tok-punct">,</span> <span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">=&gt;</span> <span class="tok-punct">{</span>
+        console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>card<span class="tok-punct">.</span>offsetWidth<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-punct">}</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
 
-    return card;
-}
-createCard().remove();</code></pre><p>虽然 card 被 remove 了，但挂在 window 上的监听器通过闭包仍然能得到 card，还存在引用：window -&gt; 监听器回调函数 -&gt; card，因此 card 不能被 GC 回收。这样，即使 card 早就没用了，JS 仍然会在内存中保留 card、处理 card 相关的事件，造成无用的计算。</p><p>解决这个问题的方法，也是在移除 card 时清空 window 上挂载的和它有关的监听器。</p><h3 id="三-异步操作的生命周期">（三）异步操作的生命周期</h3><p>看下面的代码：</p><pre><code class="language-js">async function loadProducts() {
-    const products = await getNextPage();
+    <span class="tok-keyword">return</span> card<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-function">createCard</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">.</span><span class="tok-function">remove</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>虽然 card 被 remove 了，但挂在 window 上的监听器通过闭包仍然能得到 card，还存在引用：window -&gt; 监听器回调函数 -&gt; card，因此 card 不能被 GC 回收。这样，即使 card 早就没用了，JS 仍然会在内存中保留 card、处理 card 相关的事件，造成无用的计算。</p><p>解决这个问题的方法，也是在移除 card 时清空 window 上挂载的和它有关的监听器。</p><h3 id="三-异步操作的生命周期">（三）异步操作的生命周期</h3><p>看下面的代码：</p><pre><code><span class="tok-keyword">async</span> <span class="tok-keyword">function</span> <span class="tok-function">loadProducts</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">const</span> products <span class="tok-punct">=</span> <span class="tok-keyword">await</span> <span class="tok-function">getNextPage</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
 
-    renderProducts(products);
-}</code></pre><p>假设用户执行了下面的操作：</p><pre><code class="language-js">openProducts();                // 将会触发 loadProducts()
-closeProducts();
-openCart();</code></pre><p>用户打开产品页，触发了 getNextPage()，发出了一个异步请求。随后用户关闭了产品页，打开了购物车。这时 getNextPage 的结果回来了，触发 renderProducts(products)，于是购物车页面的内容被渲染成了产品页的产品！</p><p>这是为什么？因为 getNextPage 的生命周期没有随着其页面生命周期的结束而结束。用户关闭产品页时它就不应该生效了，但它却意外地生效了，导致了意料之外的改动。</p><p>如何解决这个问题？我们需要规定：当页面的生命周期结束时，其异步操作的生命周期也应该结束。如果一个异步操作可以中途取消，那么就在关闭页面时取消它；否则我们可以设置一个布尔变量，决定当这个异步操作结束时，我们是否承认它的结果，并且继续向下执行。</p><p>例如：</p><pre><code class="language-js">function openProducts() {
-    let active = true;
-    async function loadProducts() {
-        const products = await getNextPage();
-        if (!active) return;
-        renderProducts(products);
-    }
-    loadProducts();
-    return function clean() {
-        active = false;
-    }
-}
+    <span class="tok-function">renderProducts</span><span class="tok-punct">(</span>products<span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre><p>假设用户执行了下面的操作：</p><pre><code><span class="tok-function">openProducts</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>                <span class="tok-comment">// 将会触发 loadProducts()</span>
+<span class="tok-function">closeProducts</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-function">openCart</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>用户打开产品页，触发了 getNextPage()，发出了一个异步请求。随后用户关闭了产品页，打开了购物车。这时 getNextPage 的结果回来了，触发 renderProducts(products)，于是购物车页面的内容被渲染成了产品页的产品！</p><p>这是为什么？因为 getNextPage 的生命周期没有随着其页面生命周期的结束而结束。用户关闭产品页时它就不应该生效了，但它却意外地生效了，导致了意料之外的改动。</p><p>如何解决这个问题？我们需要规定：当页面的生命周期结束时，其异步操作的生命周期也应该结束。如果一个异步操作可以中途取消，那么就在关闭页面时取消它；否则我们可以设置一个布尔变量，决定当这个异步操作结束时，我们是否承认它的结果，并且继续向下执行。</p><p>例如：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">openProducts</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">let</span> active <span class="tok-punct">=</span> <span class="tok-keyword">true</span><span class="tok-punct">;</span>
+    <span class="tok-keyword">async</span> <span class="tok-keyword">function</span> <span class="tok-function">loadProducts</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+        <span class="tok-keyword">const</span> products <span class="tok-punct">=</span> <span class="tok-keyword">await</span> <span class="tok-function">getNextPage</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+        <span class="tok-keyword">if</span> <span class="tok-punct">(</span><span class="tok-punct">!</span>active<span class="tok-punct">)</span> <span class="tok-keyword">return</span><span class="tok-punct">;</span>
+        <span class="tok-function">renderProducts</span><span class="tok-punct">(</span>products<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-punct">}</span>
+    <span class="tok-function">loadProducts</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-keyword">return</span> <span class="tok-keyword">function</span> <span class="tok-function">clean</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+        active <span class="tok-punct">=</span> <span class="tok-keyword">false</span><span class="tok-punct">;</span>
+    <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
 
-const closeProducts = openProducts();
-closeProducts();</code></pre><p>如果一个 await 接下来的操作需要当前页面仍然有效，就要在它的后面添加 <code>if(!active) return;</code> 的条件判断。</p>
+<span class="tok-keyword">const</span> closeProducts <span class="tok-punct">=</span> <span class="tok-function">openProducts</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-function">closeProducts</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>如果一个 await 接下来的操作需要当前页面仍然有效，就要在它的后面添加 <code><span class="tok-keyword">if</span><span class="tok-punct">(</span><span class="tok-punct">!</span>active<span class="tok-punct">)</span> <span class="tok-keyword">return</span><span class="tok-punct">;</span></code> 的条件判断。</p><h3 id="四-异步操作中变量作用域-变量生命周期-的设计">（四）异步操作中<strong>变量作用域（变量生命周期）的设计</strong></h3><p>在设计异步程序时，应当区分组件级共享状态和单次操作的局部状态。共享状态应声明在多个回调共同能够访问的词法环境中，单次操作的状态则应声明在该次操作独立的词法环境中。闭包使异步回调能够在后续执行时继续访问这些变量。</p>
         </article>
     </section>
     <footer id="about">
@@ -168,7 +169,6 @@ closeProducts();</code></pre><p>如果一个 await 接下来的操作需要当�
     </footer>
     <script src="../assets/js/search-index.js"></script>
     <script src="../assets/js/site.js"></script>
-    <script src="../assets/js/highlight.min.js"></script>
     <script src="../assets/js/behavior2.js"></script>
 </body>
 

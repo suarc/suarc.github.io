@@ -1,4 +1,4 @@
-# JS学习——第十五章 DOM 进阶（一）
+# JS 学习 —— 第十五章 DOM 进阶（一）
 
 ## 一、动态创建、插入与删除 DOM 元素
 
@@ -39,7 +39,8 @@ const [title, text, button] = ['h1', 'p', 'button'].map(item => document.createE
 content.append(title, text, button);        // <div id="content"><h1></h1><p></p><button></button></div>
 ```
 
-这里借助了数组解构\+数组方法批量操作，比较简便。
+> [!TIP]
+> 这里借助了数组解构\+数组方法批量创建 DOM 元素，更加简洁。
 
 #### 2、移动元素
 

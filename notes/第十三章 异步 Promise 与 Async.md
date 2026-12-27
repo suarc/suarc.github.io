@@ -1,4 +1,4 @@
-# JS学习——第十三章 异步 Promise 与 Async
+# JS 学习 —— 第十三章 异步 Promise 与 Async
 
 ## 一、同步和异步
 
@@ -31,7 +31,8 @@ setTimeout(() => {
 
 意思是执行到此语句后，延迟 1s 再在控制台打印 A。
 
-另外，setTimeout 不是 JavaScript 基本语法，而是 NodeJS 和浏览器 API 提供的通用功能。
+> [!NOTE]
+> setTimeout 不是 JavaScript 基本语法，而是 NodeJS 和浏览器 API 提供的通用功能。
 
 注意：由于异步执行是并发而非并行，setTimeout 并不保证被调函数的执行时间是规定的时间，setTimeout 中规定的时间只是一个 “最早运行时间”。例如：
 
@@ -59,7 +60,8 @@ A
 
 定时器把 A 作为异步任务，然后先执行完 B、C ；之后才轮到 A。A 是以 setTimeout 异步方式声明的，因此会被往后排；定时器只规定了 JS 在多久后尝试执行它。
 
-（这里 setTimeout、B、for 循环、C 属于同一个任务——模块主干代码自上而下的同步执行。）
+> [!NOTE]
+> 这里 setTimeout、B、for 循环、C 属于同一个任务——模块主干代码自上而下的同步执行。
 
 ## 三、Promise 对象及基本运用
 
@@ -178,7 +180,7 @@ Promise.reject(new Error('Error!'))       // Rejected Promise, 结果 Error 且�
 
 假设我们有三个并行操作（互不依赖），需要它们均执行结束后再执行某代码。then 链式调用需要等上一个 Promise 得到结果后再执行下一步操作，如果使用 then，需要依次、先后发起请求，会导致延迟叠加。对于这种情况，Promise 提供了一些组合方法，允许我们先分别发起这些操作，再使用 `Promise.all` 等方法统一协调它们的结果。
 
-### （一）`Promise.all`
+### （一）Promise\.all
 
 使用 `Promise.all` 方法，可以允许我们同时协调三个异步操作，等它们全部执行结束后再返回 Fulfilled Promise，执行 then。
 
@@ -218,9 +220,10 @@ Promise.all([p1,p2,p3])
 
 传入空数组会使 `Promise.all` 直接以空数组完成；数组内填入普通值，`Promise.all` 会将其视为以该值完成的 Fulfilled Promise。
 
-`Promise.all` 只负责判断，不负责管理。`Promise.all` 变 Rejected 并不会导致剩下的 Promise 被停止；`Promise.all` 也不负责启动传入给它的 Promise，启动是另外进行的。
+> [!NOTE]
+> `Promise.all` 只负责判断，不负责管理。`Promise.all` 变 Rejected 并不会导致剩下的 Promise 被停止；`Promise.all` 也不负责启动传入给它的 Promise，启动是另外进行的。
 
-### （二）`Promise.allSettled`
+### （二）Promise\.allSettled
 
 在 `Promise.all` 中，只要出现一个 Rejected Promise，`Promise.all` 就会变为 Rejected。如果我们只是希望统一处理各个异步操作，不希望一个异步操作的失败连累其他所有异步操作，则可以使用 `Promise.allSettled`。
 
@@ -246,11 +249,11 @@ Promise.allSettled([p1, p2]).then(result => console.log(result));
 
 `Promise.allSettled`、`Promise.all` 都可以收到传回的 Rejected Promise，使之沿 allSettled、all 的调用链被处理。
 
-### （三）`Promise.race()` 和 `Promise.any()`
+### （三）Promise\.race\(\) 和 Promise\.any\(\)
 
 假设我们需要从多个不同渠道执行同一操作（例如，从三个服务器获取同一张图片，谁先到就用谁的），就不必等待所有 Promise 均得出结果，只要一个 Promise 得出结果就可继续。这时，就需要使用 `Promise.race()`、`Promise.any()` 方法，其参数、回调函数传入值等规则和 `Promise.all` 一样。
 
-#### 1、`Promise.race` —— 取先得出结果的
+#### 1、Promise\.race —— 取先得出结果的
 
 `Promise.race` 规定：哪个 Promise 先得出结果（从 Pending 变为 Rejected 或 Fulfilled），就采用哪个 Promise 的状态和结果继续（“竞速”）。
 
@@ -269,9 +272,10 @@ Promise.race([a, b]).then(result => { /*业务代码*/ }).catch(error => { /*超
 
 如果计时器先于 fetch 得出结果，则直接抛出错误，走超时处理的相关操作。
 
-`Promise.race([])` 的状态永远是 Pending。
+> [!NOTE]
+> `Promise.race([])` 的状态永远是 Pending。
 
-#### 2、`Promise.any` —— 取先成功的
+#### 2、Promise\.any —— 取先成功的
 
 `Promise.race` 取先得出结果的，而 `Promise.any` 取先成功的。例如，从三个服务器获取同一张图片，第一个服务器立即返回 Rejected Promise，我们仍然希望能用后面的 Promise 中先到的那个。
 
@@ -529,7 +533,8 @@ async function test() {
 
 这里使用 await，是因为 Rejected Promise 本身不是异常，不能被 try\.\.\.catch 捕获；await 将 Rejected Promise 转化为了异常，使之能使用 try\.\.\.catch 处理。
 
-\(try/catch 不需要知道错误来自同步代码还是异步操作，只要异常在 try 的执行流程中被抛出，就可以捕获；且一旦抛出错误，程序直接跳到 catch，try 的剩下部分不会执行。\)
+> [!NOTE]
+> try/catch 不需要知道错误来自同步代码还是异步操作，只要异常在 try 的执行流程中被抛出，就可以捕获；且一旦抛出错误，程序直接跳到 catch，try 的剩下部分不会执行。
 
 #### 2、Async 错误处理
 

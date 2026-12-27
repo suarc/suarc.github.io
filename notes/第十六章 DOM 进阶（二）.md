@@ -1,4 +1,4 @@
-# JS学习——第十六章 DOM 进阶（二）
+# JS 学习 —— 第十六章 DOM 进阶（二）
 
 ## 一、定时器
 
@@ -146,7 +146,7 @@ content.addEventListener('scroll', throttleUpdateProgress);
 
 一个简化的浏览器渲染机制如下：
 
-```js
+```text
         HTML                 CSS
           ▼                   ▼
        DOM 树              CSSOM
@@ -442,9 +442,8 @@ console.log('C');
 
 ResizeObserver 是观察元素的大小改动的，而 IntersectionObserver 观察的则是元素是否进入视口（例如，隐藏的元素通过滚动被显示出来了）。它们的基本语法和 MutationObserver 基本一致，也有相关开关、也会传入事件的 records 并且附上相关信息等。但是，ResizeObserver 在浏览器渲染阶段执行，而 IntersectionObserver 则作为普通任务执行。
 
-### （三）注意死循环问题
-
-如果 Observer 内部的改动仍然能触发 Observer，就可能导致 Observer 进入触发死循环，无法停止，需要特别注意。
+> [!IMPORTANT]
+> 如果 Observer 内部的改动仍然能触发 Observer，就可能导致 Observer 进入触发死循环，无法停止，需要特别注意。
 
 ## 六、再探浏览器任务调度机制
 

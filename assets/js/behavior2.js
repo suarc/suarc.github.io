@@ -12,13 +12,4 @@
   }
   window.addEventListener('hashchange', sync);
   sync();
-
-  const highlighter = window.hljs;
-  if (highlighter) {
-    for (const code of document.querySelectorAll('.content > .main pre > code')) {
-      const language = [...code.classList].find(name => name.startsWith('language-'))?.slice(9);
-      if (!language || language === 'text' || !highlighter.getLanguage(language)) code.className = 'hljs language-plaintext';
-      else highlighter.highlightElement(code);
-    }
-  }
 })();

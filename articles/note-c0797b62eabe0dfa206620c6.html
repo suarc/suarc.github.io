@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>JS学习——第八章 面向对象编程进阶 · TECH NOTES</title>
+    <title>JS 学习 —— 第八章 面向对象编程进阶 · TECH NOTES</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" type="text/css" href="../assets/css/style2.css">
     <link rel="stylesheet" type="text/css" href="../assets/css/fontawesome.css">
@@ -26,7 +26,7 @@
         <div class="searchItems" aria-label="搜索结果"></div>
     </div>
     <main>
-        <h1 class="title">JS学习——第八章 面向对象编程进阶</h1>
+        <h1 class="title">JS 学习 —— 第八章 面向对象编程进阶</h1>
         <div class="descriptions">
             <img src="../assets/img/avatar.jpg" alt="" />
             <p class="text">SuArch</p>
@@ -52,106 +52,106 @@
         </div>
         <div class="decorationLine"></div>
         <article class="main" aria-label="笔记正文">
-            <h2 id="一-原型对象的-constructor-属性">一、原型对象的 constructor 属性</h2><h3 id="一-constructor-属性">（一）constructor 属性</h3><p>当普通函数作为构造函数时，其一般会获得 prototype 这一原型属性。prototype 本身是一个原型对象，它一般有一个 constructor 属性，默认指向<strong>这个构造函数</strong>。例如：</p><pre><code class="language-js">function Teacher(name) {
-    this.name = name;
-}
-const teacher1 = new Teacher(&quot;Alice&quot;);
-console.log(teacher1.constructor);        // Teacher</code></pre><p>teacher1 对象不具有 constructor 属性，因此到 <code>Teacher.prototype</code> 中寻找，然后从 <code>Teacher.prototype.constructor</code> 得到了 Teacher 函数。</p><p>例如：</p><pre><code class="language-js">function Student(name) {
-    this.name = name;
-}
-const student = new Student(&quot;Alice&quot;);
-// 通过 student.constructor 找到 Student
-const student2 = new student.constructor(&quot;Bob&quot;);
-console.log(student2.name); // Bob</code></pre><p>注意：constructor 并不是 JavaScript 专门为构造函数设计的特殊语法，也不是一种内部机制，而只是一个默认存在的普通属性。它是<strong>可以被任意更改</strong>的，只是<strong>默认指向它的构造函数</strong>。（如果 constructor 不存在，会在原型链上继续寻找 constructor，并且往往得到 <code>Object.prototype.constructor</code>，值是 Object。）</p><p>constructor 的存在为原型对象提供了一个 “构造它的构造函数” 的语义属性，可以用它为新对象分类（如 Student，Teacher 等），但由于它可被修改，因此不能绝对地将它用于判断对象的真实类型或创建来源。</p><h3 id="二-constructor-的属性描述">（二）constructor 的属性描述</h3><p>使用 <code>Object.getOwnPropertyDescriptor(Object.prototype,&quot;constructor&quot;)</code> 可得到如下内容：</p><pre><code class="language-js">{
-    value: Object,
-    writable: true,
-    enumerable: false,
-    configurable: true
-}</code></pre><p>这说明 constructor 是一个可写、不可被枚举、可被配置的属性。</p><h2 id="二-原型继承机制">二、原型继承机制</h2><h3 id="一-原型链的更改">（一）原型链的更改</h3><p>先看下面的代码：</p><pre><code class="language-js">function Animal(name)      // 动物构造函数
-{
-    this.name = name;
-}
-Animal.prototype.eat = function() { console.log(`${this.name} 正在吃东西`); };
+            <h2 id="一-原型对象的-constructor-属性">一、原型对象的 constructor 属性</h2><h3 id="一-constructor-属性">（一）constructor 属性</h3><p>当普通函数作为构造函数时，其一般会获得 prototype 这一原型属性。prototype 本身是一个原型对象，它一般有一个 constructor 属性，默认指向<strong>这个构造函数</strong>。例如：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">Teacher</span><span class="tok-punct">(</span><span class="tok-variable">name</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-keyword">const</span> teacher1 <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Teacher</span><span class="tok-punct">(</span><span class="tok-string">&quot;Alice&quot;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>teacher1<span class="tok-punct">.</span>constructor<span class="tok-punct">)</span><span class="tok-punct">;</span>        <span class="tok-comment">// Teacher</span></code></pre><p>teacher1 对象不具有 constructor 属性，因此到 <code><span class="tok-tag">Teacher</span><span class="tok-punct">.</span>prototype</code> 中寻找，然后从 <code><span class="tok-tag">Teacher</span><span class="tok-punct">.</span>prototype<span class="tok-punct">.</span>constructor</code> 得到了 Teacher 函数。</p><p>例如：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">Student</span><span class="tok-punct">(</span><span class="tok-variable">name</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-keyword">const</span> student <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Student</span><span class="tok-punct">(</span><span class="tok-string">&quot;Alice&quot;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-comment">// 通过 student.constructor 找到 Student</span>
+<span class="tok-keyword">const</span> student2 <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">student<span class="tok-punct">.</span>constructor</span><span class="tok-punct">(</span><span class="tok-string">&quot;Bob&quot;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>student2<span class="tok-punct">.</span>name<span class="tok-punct">)</span><span class="tok-punct">;</span> <span class="tok-comment">// Bob</span></code></pre><p>注意：constructor 并不是 JavaScript 专门为构造函数设计的特殊语法，也不是一种内部机制，而只是一个默认存在的普通属性。它是<strong>可以被任意更改</strong>的，只是<strong>默认指向它的构造函数</strong>。（如果 constructor 不存在，会在原型链上继续寻找 constructor，并且往往得到 <code><span class="tok-tag">Object</span><span class="tok-punct">.</span>prototype<span class="tok-punct">.</span>constructor</code>，值是 Object。）</p><p>constructor 的存在为原型对象提供了一个 “构造它的构造函数” 的语义属性，可以用它为新对象分类（如 Student，Teacher 等），但由于它可被修改，因此不能绝对地将它用于判断对象的真实类型或创建来源。</p><h3 id="二-constructor-的属性描述">（二）constructor 的属性描述</h3><p>使用 <code>Object<span class="tok-punct">.</span><span class="tok-function">getOwnPropertyDescriptor</span><span class="tok-punct">(</span><span class="tok-tag">Object</span><span class="tok-punct">.</span>prototype<span class="tok-punct">,</span><span class="tok-string">&quot;constructor&quot;</span><span class="tok-punct">)</span></code> 可得到如下内容：</p><pre><code><span class="tok-punct">{</span>
+    <span class="tok-property">value</span><span class="tok-punct">:</span> Object<span class="tok-punct">,</span>
+    <span class="tok-property">writable</span><span class="tok-punct">:</span> <span class="tok-keyword">true</span><span class="tok-punct">,</span>
+    <span class="tok-property">enumerable</span><span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
+    <span class="tok-property">configurable</span><span class="tok-punct">:</span> <span class="tok-keyword">true</span>
+<span class="tok-punct">}</span></code></pre><p>这说明 constructor 是一个可写、不可被枚举、可被配置的属性。</p><h2 id="二-原型继承机制">二、原型继承机制</h2><h3 id="一-原型链的更改">（一）原型链的更改</h3><p>先看下面的代码：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">Animal</span><span class="tok-punct">(</span><span class="tok-variable">name</span><span class="tok-punct">)</span>      <span class="tok-comment">// 动物构造函数</span>
+<span class="tok-punct">{</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-tag">Animal</span><span class="tok-punct">.</span>prototype<span class="tok-punct">.</span><span class="tok-function">eat</span> <span class="tok-punct">=</span> <span class="tok-keyword">function</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span> console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span><span class="tok-string">`</span><span class="tok-punct">${</span><span class="tok-keyword">this</span><span class="tok-punct">.</span>name<span class="tok-punct">}</span><span class="tok-string"> 正在吃东西</span><span class="tok-string">`</span><span class="tok-punct">)</span><span class="tok-punct">;</span> <span class="tok-punct">}</span><span class="tok-punct">;</span>
 
-function Dog(name)          // 狗的构造函数
-{
-    this.name = name;
-}
-Dog.prototype.bark = function() { console.log(`${this.name} 正在汪汪叫`); };
+<span class="tok-keyword">function</span> <span class="tok-function">Dog</span><span class="tok-punct">(</span><span class="tok-variable">name</span><span class="tok-punct">)</span>          <span class="tok-comment">// 狗的构造函数</span>
+<span class="tok-punct">{</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-tag">Dog</span><span class="tok-punct">.</span>prototype<span class="tok-punct">.</span><span class="tok-function">bark</span> <span class="tok-punct">=</span> <span class="tok-keyword">function</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span> console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span><span class="tok-string">`</span><span class="tok-punct">${</span><span class="tok-keyword">this</span><span class="tok-punct">.</span>name<span class="tok-punct">}</span><span class="tok-string"> 正在汪汪叫</span><span class="tok-string">`</span><span class="tok-punct">)</span><span class="tok-punct">;</span> <span class="tok-punct">}</span><span class="tok-punct">;</span>
 
-const a = new Dog(&#39;Bob&#39;);</code></pre><p>我们这里新建了 Animal、Dog 这两个原型函数。显然狗属于动物，因此我们自然地想到 Dog 可以继承 Animal 的方法，从而使对象 a 同时具有 Dog 的自身方法 bark() 和 Animal 的公共方法 eat()。但是，这里是行不通的，因为 a 的原型链是这样的：</p><pre><code class="language-js">a =&gt; Dog.prototype =&gt; Object.prototype =&gt; null</code></pre><p>这里的原型链是默认的。如果我们想要实现上述功能，就需要在 <code>Dog.prototype</code> 后面加上 <code>Animal.prototype</code>，使原型链变成这样：</p><pre><code class="language-js">a =&gt; Dog.prototype =&gt; Animal.prototype =&gt; Object.prototype =&gt; null</code></pre><p>这就涉及到了原型链的更改。</p><h3 id="二-实现原型继承">（二）实现原型继承</h3><p>如何更改原型链？或者说，应当如何指定某个对象的原型对象？答案是使用 <code>Object.create()</code> 方法。</p><p><code>Object.create()</code> 方法会创建一个新对象，并且将其原型指向一个现有对象。例如：</p><pre><code class="language-js">const obj1 = Object.create(obj2);             //  创建了对象 a，其内容是 {}，并且其 [[prototype]] 指向对象 b</code></pre><p>这就是 <strong>原型继承</strong>。</p><p>回到我们上面的示例，我们再加一行：</p><pre><code class="language-js">Dog.prototype = Object.create(Animal.prototype);      // 新建一个 [[prototype]] =&gt; Animal.prototype 的空对象，并且将其赋给 Dog.prototype</code></pre><p>这样，就使 <code>Dog.prototype</code> 的原型对象指向了 <code>Animal.prototype</code>。不过要注意的是，由于 <code>Object.create()</code> 是新建没有自身属性的新对象，因此 <code>Dog.prototype</code> 的原有内容（如 constructor）会被清空。</p><p>完整代码如下：</p><pre><code class="language-js">function Animal(name) { this.name = name; }
-function Dog(name) { this.name = name; }
+<span class="tok-keyword">const</span> a <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Dog</span><span class="tok-punct">(</span><span class="tok-string">&#39;Bob&#39;</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>我们这里新建了 Animal、Dog 这两个原型函数。显然狗属于动物，因此我们自然地想到 Dog 可以继承 Animal 的方法，从而使对象 a 同时具有 Dog 的自身方法 <code><span class="tok-function">bark</span><span class="tok-punct">(</span><span class="tok-punct">)</span></code> 和 Animal 的公共方法 <code><span class="tok-function">eat</span><span class="tok-punct">(</span><span class="tok-punct">)</span></code>。但是，这里是行不通的，因为 a 的原型链是这样的：</p><pre><code><span class="tok-variable">a</span> <span class="tok-punct">=&gt;</span> <span class="tok-tag">Dog</span><span class="tok-punct">.</span><span class="tok-variable">prototype</span> <span class="tok-punct">=&gt;</span> <span class="tok-tag">Object</span><span class="tok-punct">.</span><span class="tok-variable">prototype</span> <span class="tok-punct">=&gt;</span> <span class="tok-keyword">null</span></code></pre><p>这里的原型链是默认的。如果我们想要实现上述功能，就需要在 <code><span class="tok-tag">Dog</span><span class="tok-punct">.</span>prototype</code> 后面加上 <code><span class="tok-tag">Animal</span><span class="tok-punct">.</span>prototype</code>，使原型链变成这样：</p><pre><code><span class="tok-variable">a</span> <span class="tok-punct">=&gt;</span> <span class="tok-tag">Dog</span><span class="tok-punct">.</span><span class="tok-variable">prototype</span> <span class="tok-punct">=&gt;</span> <span class="tok-tag">Animal</span><span class="tok-punct">.</span><span class="tok-variable">prototype</span> <span class="tok-punct">=&gt;</span> <span class="tok-tag">Object</span><span class="tok-punct">.</span><span class="tok-variable">prototype</span> <span class="tok-punct">=&gt;</span> <span class="tok-keyword">null</span></code></pre><p>这就涉及到了原型链的更改。</p><h3 id="二-实现原型继承">（二）实现原型继承</h3><p>如何更改原型链？或者说，应当如何指定某个对象的原型对象？答案是使用 <code>Object<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">(</span><span class="tok-punct">)</span></code> 方法。</p><p><code>Object<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">(</span><span class="tok-punct">)</span></code> 方法会创建一个新对象，并且将其原型指向一个现有对象。例如：</p><pre><code><span class="tok-keyword">const</span> obj1 <span class="tok-punct">=</span> Object<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">(</span>obj2<span class="tok-punct">)</span><span class="tok-punct">;</span>             <span class="tok-comment">//  创建了对象 a，其内容是 {}，并且其 [[prototype]] 指向对象 b</span></code></pre><p>这就是 <strong>原型继承</strong>。</p><p>回到我们上面的示例，我们再加一行：</p><pre><code><span class="tok-tag">Dog</span><span class="tok-punct">.</span>prototype <span class="tok-punct">=</span> Object<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">(</span><span class="tok-tag">Animal</span><span class="tok-punct">.</span>prototype<span class="tok-punct">)</span><span class="tok-punct">;</span>      <span class="tok-comment">// 新建一个 [[prototype]] =&gt; Animal.prototype 的空对象，并且将其赋给 Dog.prototype</span></code></pre><p>这样，就使 <code><span class="tok-tag">Dog</span><span class="tok-punct">.</span>prototype</code> 的原型对象指向了 <code><span class="tok-tag">Animal</span><span class="tok-punct">.</span>prototype</code>。不过要注意的是，由于 <code>Object<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">(</span><span class="tok-punct">)</span></code> 是新建没有自身属性的新对象，因此 <code><span class="tok-tag">Dog</span><span class="tok-punct">.</span>prototype</code> 的原有内容（如 constructor）会被清空。</p><p>完整代码如下：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">Animal</span><span class="tok-punct">(</span><span class="tok-variable">name</span><span class="tok-punct">)</span> <span class="tok-punct">{</span> <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span> <span class="tok-punct">}</span>
+<span class="tok-keyword">function</span> <span class="tok-function">Dog</span><span class="tok-punct">(</span><span class="tok-variable">name</span><span class="tok-punct">)</span> <span class="tok-punct">{</span> <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span> <span class="tok-punct">}</span>
 
-Animal.prototype.eat = function() { console.log(`${this.name} 正在吃东西`); };
-Dog.prototype = Object.create(Animal.prototype);
-Dog.prototype.bark = function() { console.log(`${this.name} 正在汪汪叫`); };
+<span class="tok-tag">Animal</span><span class="tok-punct">.</span>prototype<span class="tok-punct">.</span><span class="tok-function">eat</span> <span class="tok-punct">=</span> <span class="tok-keyword">function</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span> console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span><span class="tok-string">`</span><span class="tok-punct">${</span><span class="tok-keyword">this</span><span class="tok-punct">.</span>name<span class="tok-punct">}</span><span class="tok-string"> 正在吃东西</span><span class="tok-string">`</span><span class="tok-punct">)</span><span class="tok-punct">;</span> <span class="tok-punct">}</span><span class="tok-punct">;</span>
+<span class="tok-tag">Dog</span><span class="tok-punct">.</span>prototype <span class="tok-punct">=</span> Object<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">(</span><span class="tok-tag">Animal</span><span class="tok-punct">.</span>prototype<span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-tag">Dog</span><span class="tok-punct">.</span>prototype<span class="tok-punct">.</span><span class="tok-function">bark</span> <span class="tok-punct">=</span> <span class="tok-keyword">function</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span> console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span><span class="tok-string">`</span><span class="tok-punct">${</span><span class="tok-keyword">this</span><span class="tok-punct">.</span>name<span class="tok-punct">}</span><span class="tok-string"> 正在汪汪叫</span><span class="tok-string">`</span><span class="tok-punct">)</span><span class="tok-punct">;</span> <span class="tok-punct">}</span><span class="tok-punct">;</span>
 
-const a = new Dog(&#39;Bob&#39;);
-a.bark();         // Bob 正在汪汪叫
-a.eat();          // Bob 正在吃东西</code></pre><p>这里有一个细节，定义 bark 方法必须放在 <code>Object.create()</code> 语句的后面，否则会被新建的空对象清空。</p><p>注意：不可直接 <code>Dog.prototype = Animal.prototype</code>，否则两者会指向 “同一个对象”，使 Dog 的局部方法错误地升级为 Animal 的方法。我们需要的是 <code>Dog.prototype</code> 的 <code>[[prototype]]</code> 指向 <code>Animal.prototype</code>，而不是把 <code>Dog.prototype</code> 变成 <code>Animal.prototype</code>。</p><p>此外，可以通过 <code>Object.setPrototypeOf(obj, XXX.prototype)</code> 来指定已有对象的原型。</p><h2 id="三-借用构造函数">三、借用构造函数</h2><h3 id="一-如何借用">（一）如何借用</h3><p>上面，我们通过原型链实现了对象方法的继承。然而，在多级构造结构中，除了对象方法的继承外，我们往往还需要同类属性的复用。例如：</p><pre><code class="language-js">function Human(name, age) { }
-function Teacher(name, age, rank) {
-    this.name = name;
-    this.age = age;
-    this.rank = rank;
-}
-function Student(name, age, score) {
-    this.name = name;
-    this.age = age;
-    this.score = score;
-}
-Teacher.prototype = Object.create(Human.prototype);
-Student.prototype = Object.create(Human.prototype);
-Human.prototype.introduce = function() { console.log(`我是${this.name}`); };
-const Alice = new Teacher(&quot;Alice&quot;, 30, &quot;primarily&quot;);
-const Bob = new Student(&quot;Bob&quot;, 15, &quot;100&quot;);</code></pre><p>这里实现了 Teacher、Student 两个原型对象，并且借助原型链 + 上级构造函数 Human，使它们具有了共同的方法 introduce() 。然而我们观察到，Teacher 和 Student 作为 Human 的下级构造函数，他们都具有 name、age 等共同属性。如果我们要创建很多的下级构造函数，例如 Worker、Manager、Doctor ······ 就要把这些属性重复写很多遍，造成不必要的麻烦。</p><p>这个问题显然不能借用原型链共有属性来解决，因为原型链会使所有人共有一份相同的属性。</p><p>为了解决这个问题，我们需要采用一种设计：由上级构造函数规定一些公共属性，再使下级构造函数<strong>复用</strong>上级构造函数的这些公共属性、再自己额外加一些新的属性，从而组成新的对象。这种方法就是 <strong>借用构造函数</strong>。</p><p>下面是一个例子：</p><pre><code class="language-js">function Human(name, age, income) {
-    this.name = name;
-    this.age = age;
-    this.income = income;
-}
-function Teacher(name, age, income, rank) {
-    Human.call(this, name, age, income);
-    this.rank = rank;
-}
-function Student(name, age, income, score) {
-    Human.call(this, name, age, income);
-    this.score = score;
-}
-function Doctor(name, age, income, department) {
-    Human.call(this, name, age, income);
-    this.department = department;
-}
-const Bob = new Student(&quot;Bob&quot;, 15, &quot;100&quot;);
-const Tylor = new Teacher(&quot;Tylor&quot;, 30, &quot;primarily&quot;);
-const Mac = new Doctor(&quot;Mac&quot;, 40, &quot;Internal Medicine&quot;);</code></pre><p>关键在这一行：</p><pre><code class="language-js">Human.call(this, name, age, income);</code></pre><p>这里发生了这样一件事：将当前的下级构造函数的 this（即待创建的新对象）通过 call() 方法指定给上级构造函数作为上级构造函数的 this，再借用上级构造函数，为下级构造函数的 this 批量添加 name、age、income 三种属性。这就是 <strong>借用构造函数</strong>。</p><h3 id="二-借用构造函数-和原型链的区别">（二）“借用构造函数” 和原型链的区别</h3><p>借用构造函数，是借用上级构造函数，将上级构造函数所定义的 “公共属性” 创建给了下级构造函数，它们是独立的；而原型链是使下级构造函数没有某属性时，<strong>沿用 </strong>上级构造函数的 prototype<strong> </strong>的属性，它们是<strong>共享</strong>的。</p><p>或者说，上级构造函数有两种方法，可以将自己当作 “模板” 提供给下级构造函数使用：</p><ul><li><p>提供 <code>上级构造函数.prototype</code> 作为 <code>下级构造函数.prototype</code> 的原型对象，使下级构造函数创建的新对象们能共享同一份方法和属性。</p></li><li><p>上级构造函数自己定义一些公共的构造内容（如 name、age），下级构造函数先借用上级构造函数将 “公共部分” 构造出来后，再自己在其基础上继续构造，创建各有不同的对象。</p></li></ul><p>注意：借用构造函数本身不会影响原型链。</p><h2 id="四-js-中的类-class">四、JS 中的类（class）</h2><p>使用原型链、构造函数机制，已经可以比较方便地批量新建对象，但是语法上仍然比较繁琐、不够直观。</p><p>为了解决这个问题，JS 的 ES6 版本提供了语法糖——类（class），它以较简洁、直观的方法组合了构造函数和原型机制，构造对象更方便。</p><h3 id="一-基本语法">（一）基本语法</h3><h4 id="1-主要概念和结构">1、主要概念和结构</h4><p>下面是一个简单的示例：</p><pre><code class="language-js">class Product {
-    constructor(name, price) {          // 构造函数的参数
-        this.name = name;
-        this.price = price;            // 初始化属性
-    }
-    getPrice() {
-        console.log(this.price)        // 原型方法
-    }
-}</code></pre><p>这里有几个比较主要的概念：</p><ul><li><p>class 关键字：用于声明一个类，其后跟着 <strong>类名</strong>（这里是 <code>Product</code>），后续可以用 new + 类名（ <code>new Product</code> ）构造新对象。</p></li><li><p>内部的 constructor 函数：这个类的构造函数，和普通构造函数完全一样，可以设置参数、进行 this 的属性指定、借用其他构造函数。</p></li><li><p>内部的其他函数：这个类的 <strong>原型方法</strong>，挂在构造函数的原型上。这里不需要 <code>function</code> 关键字。</p></li></ul><h4 id="2-与普通构造函数的关系">2、与普通构造函数的关系</h4><p>JS 的 class 实际上就是通过构造函数来发挥作用的。JavaScript 的 class 并没有抛弃原型继承，而是在原型机制之上提供了更清晰的语法。</p><p>以上面的代码为例。如果 <code>const apple = new Product(&#39;apple&#39;,50)</code>，原型链是这样的：</p><pre><code class="language-text">apple --&gt; Product.prototype(含有getPrice()方法) --&gt; Function.prototype --&gt; Object.prototype</code></pre><p>和下面的代码 <strong>完全一致</strong>：</p><pre><code class="language-js">function Product(name, price) {
-    this.name = name;
-    this.price = price;
-}
-Product.prototype.getPrice = function() {
-    console.log(this.price);
-};</code></pre><p>当然，class 并不等同于普通构造函数，它们在调用方法和一些实现结构上有细微差别（例如，class 必须通过 new 调用）。</p><h3 id="二-class-的继承">（二）class 的继承</h3><p>上下级构造函数间存在继承机制、借用构造函数，class 也实现了类似的继承机制，方法是 <code>extends</code> 和 <code>super</code> 关键字。</p><p>假设已有一个父 class：</p><pre><code class="language-js">class Human {
-    constructor(name, age, income) {
-        [this.name, this.age, this.income] = [name, age, income];
-    }
-    isRetired() {
-        return (this.age &gt;= 60);            // 结果是 false/true
-    }
-}
-</code></pre><p>我们再定义一个 Teacher 类，直接借用 Human 类的构造函数：</p><pre><code class="language-js">class Teacher extends Human {
-    constructor(name, age, income, rank) {
-        super(name, age, income);
-        this.rank = rank;
-    }
-}</code></pre><p>关键字 <code>extends</code>（注意是 <strong>第三人称单数</strong>）表示此类是父类的下级子类，具备父类的原型链。</p><p>关键字 <code>super</code> 就是 <strong>借用构造函数</strong>，表示借用父类的构造函数来构造本类的对象。注意：必须先用 <code>super()</code>，再继续用 this。</p><p>例如：</p><pre><code class="language-js">const a = new Teacher(&#39;Alice&#39;, 56, &#39;4200$&#39;, &#39;Senior Teacher&#39;);
-console.log(a.isRetired());        // 借用了 Human 的原型方法，输出 false
-console.log(a.income);             // 4200$</code></pre>
+<span class="tok-keyword">const</span> a <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Dog</span><span class="tok-punct">(</span><span class="tok-string">&#39;Bob&#39;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+a<span class="tok-punct">.</span><span class="tok-function">bark</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>         <span class="tok-comment">// Bob 正在汪汪叫</span>
+a<span class="tok-punct">.</span><span class="tok-function">eat</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">;</span>          <span class="tok-comment">// Bob 正在吃东西</span></code></pre><p>这里有一个细节，定义 bark 方法必须放在 <code>Object<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">(</span><span class="tok-punct">)</span></code> 语句的后面，否则会被新建的空对象清空。</p><p>注意：不可直接 <code><span class="tok-tag">Dog</span><span class="tok-punct">.</span>prototype <span class="tok-punct">=</span> <span class="tok-tag">Animal</span><span class="tok-punct">.</span>prototype</code>，否则两者会指向 “同一个对象”，使 Dog 的局部方法错误地升级为 Animal 的方法。我们需要的是 <code><span class="tok-tag">Dog</span><span class="tok-punct">.</span>prototype</code> 的 <code><span class="tok-punct">[</span><span class="tok-punct">[</span>prototype<span class="tok-punct">]</span><span class="tok-punct">]</span></code> 指向 <code><span class="tok-tag">Animal</span><span class="tok-punct">.</span>prototype</code>，而不是把 <code><span class="tok-tag">Dog</span><span class="tok-punct">.</span>prototype</code> 变成 <code><span class="tok-tag">Animal</span><span class="tok-punct">.</span>prototype</code>。</p><p>此外，可以通过 <code>Object<span class="tok-punct">.</span><span class="tok-function">setPrototypeOf</span><span class="tok-punct">(</span>obj<span class="tok-punct">,</span> <span class="tok-tag">XXX</span><span class="tok-punct">.</span>prototype<span class="tok-punct">)</span></code> 来指定已有对象的原型。</p><h2 id="三-借用构造函数">三、借用构造函数</h2><h3 id="一-如何借用">（一）如何借用</h3><p>上面，我们通过原型链实现了对象方法的继承。然而，在多级构造结构中，除了对象方法的继承外，我们往往还需要同类属性的复用。例如：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">Human</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> age</span><span class="tok-punct">)</span> <span class="tok-punct">{</span> <span class="tok-punct">}</span>
+<span class="tok-keyword">function</span> <span class="tok-function">Teacher</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> rank</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>age <span class="tok-punct">=</span> age<span class="tok-punct">;</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>rank <span class="tok-punct">=</span> rank<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-keyword">function</span> <span class="tok-function">Student</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> score</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>age <span class="tok-punct">=</span> age<span class="tok-punct">;</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>score <span class="tok-punct">=</span> score<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-tag">Teacher</span><span class="tok-punct">.</span>prototype <span class="tok-punct">=</span> Object<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">(</span><span class="tok-tag">Human</span><span class="tok-punct">.</span>prototype<span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-tag">Student</span><span class="tok-punct">.</span>prototype <span class="tok-punct">=</span> Object<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">(</span><span class="tok-tag">Human</span><span class="tok-punct">.</span>prototype<span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-tag">Human</span><span class="tok-punct">.</span>prototype<span class="tok-punct">.</span><span class="tok-function">introduce</span> <span class="tok-punct">=</span> <span class="tok-keyword">function</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span> console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span><span class="tok-string">`</span><span class="tok-string">我是</span><span class="tok-punct">${</span><span class="tok-keyword">this</span><span class="tok-punct">.</span>name<span class="tok-punct">}</span><span class="tok-string">`</span><span class="tok-punct">)</span><span class="tok-punct">;</span> <span class="tok-punct">}</span><span class="tok-punct">;</span>
+<span class="tok-keyword">const</span> Alice <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Teacher</span><span class="tok-punct">(</span><span class="tok-string">&quot;Alice&quot;</span><span class="tok-punct">,</span> <span class="tok-number">30</span><span class="tok-punct">,</span> <span class="tok-string">&quot;primarily&quot;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-keyword">const</span> Bob <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Student</span><span class="tok-punct">(</span><span class="tok-string">&quot;Bob&quot;</span><span class="tok-punct">,</span> <span class="tok-number">15</span><span class="tok-punct">,</span> <span class="tok-string">&quot;100&quot;</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>这里实现了 Teacher、Student 两个原型对象，并且借助原型链 + 上级构造函数 Human，使它们具有了共同的方法 <code><span class="tok-function">introduce</span><span class="tok-punct">(</span><span class="tok-punct">)</span></code> 。然而我们观察到，Teacher 和 Student 作为 Human 的下级构造函数，他们都具有 name、age 等共同属性。如果我们要创建很多的下级构造函数，例如 Worker、Manager、Doctor ······ 就要把这些属性重复写很多遍，造成不必要的麻烦。</p><p>这个问题显然不能借用原型链共有属性来解决，因为原型链会使所有人共有一份相同的属性。</p><p>为了解决这个问题，我们需要采用一种设计：由上级构造函数规定一些公共属性，再使下级构造函数<strong>复用</strong>上级构造函数的这些公共属性、再自己额外加一些新的属性，从而组成新的对象。这种方法就是 <strong>借用构造函数</strong>。</p><p>下面是一个例子：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">Human</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>age <span class="tok-punct">=</span> age<span class="tok-punct">;</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>income <span class="tok-punct">=</span> income<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-keyword">function</span> <span class="tok-function">Teacher</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income<span class="tok-punct">,</span> rank</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-function">Human</span><span class="tok-punct">.</span><span class="tok-function">call</span><span class="tok-punct">(</span><span class="tok-keyword">this</span><span class="tok-punct">,</span> name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>rank <span class="tok-punct">=</span> rank<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-keyword">function</span> <span class="tok-function">Student</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income<span class="tok-punct">,</span> score</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-function">Human</span><span class="tok-punct">.</span><span class="tok-function">call</span><span class="tok-punct">(</span><span class="tok-keyword">this</span><span class="tok-punct">,</span> name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>score <span class="tok-punct">=</span> score<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-keyword">function</span> <span class="tok-function">Doctor</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income<span class="tok-punct">,</span> department</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-function">Human</span><span class="tok-punct">.</span><span class="tok-function">call</span><span class="tok-punct">(</span><span class="tok-keyword">this</span><span class="tok-punct">,</span> name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income<span class="tok-punct">)</span><span class="tok-punct">;</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>department <span class="tok-punct">=</span> department<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-keyword">const</span> Bob <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Student</span><span class="tok-punct">(</span><span class="tok-string">&quot;Bob&quot;</span><span class="tok-punct">,</span> <span class="tok-number">15</span><span class="tok-punct">,</span> <span class="tok-string">&quot;100&quot;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-keyword">const</span> Tylor <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Teacher</span><span class="tok-punct">(</span><span class="tok-string">&quot;Tylor&quot;</span><span class="tok-punct">,</span> <span class="tok-number">30</span><span class="tok-punct">,</span> <span class="tok-string">&quot;primarily&quot;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-keyword">const</span> Mac <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Doctor</span><span class="tok-punct">(</span><span class="tok-string">&quot;Mac&quot;</span><span class="tok-punct">,</span> <span class="tok-number">40</span><span class="tok-punct">,</span> <span class="tok-string">&quot;Internal Medicine&quot;</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>关键在这一行：</p><pre><code><span class="tok-function">Human</span><span class="tok-punct">.</span><span class="tok-function">call</span><span class="tok-punct">(</span><span class="tok-keyword">this</span><span class="tok-punct">,</span> name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income<span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre><p>这里发生了这样一件事：将当前的下级构造函数的 this（即待创建的新对象）通过 <code><span class="tok-function">call</span><span class="tok-punct">(</span><span class="tok-punct">)</span></code> 方法指定给上级构造函数作为上级构造函数的 this，再借用上级构造函数，为下级构造函数的 this 批量添加 name、age、income 三种属性。这就是 <strong>借用构造函数</strong>。</p><h3 id="二-借用构造函数-和原型链的区别">（二）“借用构造函数” 和原型链的区别</h3><p>借用构造函数，是借用上级构造函数，将上级构造函数所定义的 “公共属性” 创建给了下级构造函数，它们是独立的；而原型链是使下级构造函数没有某属性时，<strong>沿用 </strong>上级构造函数的 prototype<strong> </strong>的属性，它们是<strong>共享</strong>的。</p><p>或者说，上级构造函数有两种方法，可以将自己当作 “模板” 提供给下级构造函数使用：</p><ul><li><p>提供 <code><span class="tok-tag">上级构造函数</span><span class="tok-punct">.</span>prototype</code> 作为 <code><span class="tok-tag">下级构造函数</span><span class="tok-punct">.</span>prototype</code> 的原型对象，使下级构造函数创建的新对象们能共享同一份方法和属性。</p></li><li><p>上级构造函数自己定义一些公共的构造内容（如 name、age），下级构造函数先借用上级构造函数将 “公共部分” 构造出来后，再自己在其基础上继续构造，创建各有不同的对象。</p></li></ul><p>注意：借用构造函数本身不会影响原型链。</p><h2 id="四-js-中的类-class">四、JS 中的类（class）</h2><p>使用原型链、构造函数机制，已经可以比较方便地批量新建对象，但是语法上仍然比较繁琐、不够直观。</p><p>为了解决这个问题，JS 的 ES6 版本提供了语法糖——类（class），它以较简洁、直观的方法组合了构造函数和原型机制，构造对象更方便。</p><h3 id="一-基本语法">（一）基本语法</h3><h4 id="1-主要概念和结构">1、主要概念和结构</h4><p>下面是一个简单的示例：</p><pre><code><span class="tok-keyword">class</span> <span class="tok-tag">Product</span> <span class="tok-punct">{</span>
+    <span class="tok-function">constructor</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> price</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>          <span class="tok-comment">// 构造函数的参数</span>
+        <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span>
+        <span class="tok-keyword">this</span><span class="tok-punct">.</span>price <span class="tok-punct">=</span> price<span class="tok-punct">;</span>            <span class="tok-comment">// 初始化属性</span>
+    <span class="tok-punct">}</span>
+    <span class="tok-function">getPrice</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+        console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span><span class="tok-keyword">this</span><span class="tok-punct">.</span>price<span class="tok-punct">)</span>        <span class="tok-comment">// 原型方法</span>
+    <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre><p>这里有几个比较主要的概念：</p><ul><li><p>class 关键字：用于声明一个类，其后跟着 <strong>类名</strong>（这里是 <code>Product</code>），后续可以用 new + 类名（ <code><span class="tok-keyword">new</span> <span class="tok-tag">Product</span></code> ）构造新对象。</p></li><li><p>内部的 constructor 函数：这个类的构造函数，和普通构造函数完全一样，可以设置参数、进行 this 的属性指定、借用其他构造函数。</p></li><li><p>内部的其他函数：这个类的 <strong>原型方法</strong>，挂在构造函数的原型上。这里不需要 <code><span class="tok-keyword">function</span></code> 关键字。</p></li></ul><h4 id="2-与普通构造函数的关系">2、与普通构造函数的关系</h4><p>JS 的 class 实际上就是通过构造函数来发挥作用的。JavaScript 的 class 并没有抛弃原型继承，而是在原型机制之上提供了更清晰的语法。</p><p>以上面的代码为例。如果 <code><span class="tok-keyword">const</span> apple <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Product</span><span class="tok-punct">(</span><span class="tok-string">&#39;apple&#39;</span><span class="tok-punct">,</span><span class="tok-number">50</span><span class="tok-punct">)</span></code>，原型链是这样的：</p><pre><code>apple --&gt; Product.prototype(含有getPrice()方法) --&gt; Function.prototype --&gt; Object.prototype</code></pre><p>和下面的代码 <strong>完全一致</strong>：</p><pre><code><span class="tok-keyword">function</span> <span class="tok-function">Product</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> price</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>name <span class="tok-punct">=</span> name<span class="tok-punct">;</span>
+    <span class="tok-keyword">this</span><span class="tok-punct">.</span>price <span class="tok-punct">=</span> price<span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+<span class="tok-tag">Product</span><span class="tok-punct">.</span>prototype<span class="tok-punct">.</span><span class="tok-function">getPrice</span> <span class="tok-punct">=</span> <span class="tok-keyword">function</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+    console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span><span class="tok-keyword">this</span><span class="tok-punct">.</span>price<span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span><span class="tok-punct">;</span></code></pre><p>当然，class 并不等同于普通构造函数，它们在调用方法和一些实现结构上有细微差别（例如，class 必须通过 new 调用）。</p><h3 id="二-class-的继承">（二）class 的继承</h3><p>上下级构造函数间存在继承机制、借用构造函数，class 也实现了类似的继承机制，方法是 <code>extends</code> 和 <code>super</code> 关键字。</p><p>假设已有一个父 class：</p><pre><code><span class="tok-keyword">class</span> <span class="tok-tag">Human</span> <span class="tok-punct">{</span>
+    <span class="tok-function">constructor</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+        <span class="tok-punct">[</span><span class="tok-keyword">this</span><span class="tok-punct">.</span>name<span class="tok-punct">,</span> <span class="tok-keyword">this</span><span class="tok-punct">.</span>age<span class="tok-punct">,</span> <span class="tok-keyword">this</span><span class="tok-punct">.</span>income<span class="tok-punct">]</span> <span class="tok-punct">=</span> <span class="tok-punct">[</span>name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income<span class="tok-punct">]</span><span class="tok-punct">;</span>
+    <span class="tok-punct">}</span>
+    <span class="tok-function">isRetired</span><span class="tok-punct">(</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+        <span class="tok-keyword">return</span> <span class="tok-punct">(</span><span class="tok-keyword">this</span><span class="tok-punct">.</span>age <span class="tok-punct">&gt;=</span> <span class="tok-number">60</span><span class="tok-punct">)</span><span class="tok-punct">;</span>            <span class="tok-comment">// 结果是 false/true</span>
+    <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre><p>我们再定义一个 Teacher 类，直接借用 Human 类的构造函数：</p><pre><code><span class="tok-keyword">class</span> <span class="tok-tag">Teacher</span> <span class="tok-keyword">extends</span> <span class="tok-tag">Human</span> <span class="tok-punct">{</span>
+    <span class="tok-function">constructor</span><span class="tok-punct">(</span><span class="tok-variable">name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income<span class="tok-punct">,</span> rank</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+        <span class="tok-keyword">super</span><span class="tok-punct">(</span>name<span class="tok-punct">,</span> age<span class="tok-punct">,</span> income<span class="tok-punct">)</span><span class="tok-punct">;</span>
+        <span class="tok-keyword">this</span><span class="tok-punct">.</span>rank <span class="tok-punct">=</span> rank<span class="tok-punct">;</span>
+    <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre><p>关键字 <code>extends</code>（注意是 <strong>第三人称单数</strong>）表示此类是父类的下级子类，具备父类的原型链。</p><p>关键字 <code>super</code> 就是 <strong>借用构造函数</strong>，表示借用父类的构造函数来构造本类的对象。注意：必须先用 <code><span class="tok-keyword">super</span><span class="tok-punct">(</span><span class="tok-punct">)</span></code>，再继续用 this。</p><p>例如：</p><pre><code><span class="tok-keyword">const</span> a <span class="tok-punct">=</span> <span class="tok-keyword">new</span> <span class="tok-tag">Teacher</span><span class="tok-punct">(</span><span class="tok-string">&#39;Alice&#39;</span><span class="tok-punct">,</span> <span class="tok-number">56</span><span class="tok-punct">,</span> <span class="tok-string">&#39;4200$&#39;</span><span class="tok-punct">,</span> <span class="tok-string">&#39;Senior Teacher&#39;</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>a<span class="tok-punct">.</span><span class="tok-function">isRetired</span><span class="tok-punct">(</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span>        <span class="tok-comment">// 借用了 Human 的原型方法，输出 false</span>
+console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>a<span class="tok-punct">.</span>income<span class="tok-punct">)</span><span class="tok-punct">;</span>             <span class="tok-comment">// 4200$</span></code></pre>
         </article>
     </section>
     <footer id="about">
@@ -160,7 +160,6 @@ console.log(a.income);             // 4200$</code></pre>
     </footer>
     <script src="../assets/js/search-index.js"></script>
     <script src="../assets/js/site.js"></script>
-    <script src="../assets/js/highlight.min.js"></script>
     <script src="../assets/js/behavior2.js"></script>
 </body>
 

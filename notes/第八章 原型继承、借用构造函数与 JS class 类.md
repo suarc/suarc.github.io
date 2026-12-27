@@ -1,4 +1,4 @@
-# JS学习——第八章 面向对象编程进阶
+# JS 学习 —— 第八章 面向对象编程进阶
 
 ## 一、原型对象的 constructor 属性
 
@@ -69,7 +69,7 @@ Dog.prototype.bark = function() { console.log(`${this.name} 正在汪汪叫`); }
 const a = new Dog('Bob');
 ```
 
-我们这里新建了 Animal、Dog 这两个原型函数。显然狗属于动物，因此我们自然地想到 Dog 可以继承 Animal 的方法，从而使对象 a 同时具有 Dog 的自身方法 bark\(\) 和 Animal 的公共方法 eat\(\)。但是，这里是行不通的，因为 a 的原型链是这样的：
+我们这里新建了 Animal、Dog 这两个原型函数。显然狗属于动物，因此我们自然地想到 Dog 可以继承 Animal 的方法，从而使对象 a 同时具有 Dog 的自身方法 `bark()` 和 Animal 的公共方法 `eat()`。但是，这里是行不通的，因为 a 的原型链是这样的：
 
 ```
 a => Dog.prototype => Object.prototype => null
@@ -149,7 +149,7 @@ const Alice = new Teacher("Alice", 30, "primarily");
 const Bob = new Student("Bob", 15, "100");
 ```
 
-这里实现了 Teacher、Student 两个原型对象，并且借助原型链 \+ 上级构造函数 Human，使它们具有了共同的方法 introduce\(\) 。然而我们观察到，Teacher 和 Student 作为 Human 的下级构造函数，他们都具有 name、age 等共同属性。如果我们要创建很多的下级构造函数，例如 Worker、Manager、Doctor ······ 就要把这些属性重复写很多遍，造成不必要的麻烦。
+这里实现了 Teacher、Student 两个原型对象，并且借助原型链 \+ 上级构造函数 Human，使它们具有了共同的方法 `introduce()` 。然而我们观察到，Teacher 和 Student 作为 Human 的下级构造函数，他们都具有 name、age 等共同属性。如果我们要创建很多的下级构造函数，例如 Worker、Manager、Doctor ······ 就要把这些属性重复写很多遍，造成不必要的麻烦。
 
 这个问题显然不能借用原型链共有属性来解决，因为原型链会使所有人共有一份相同的属性。
 
@@ -186,7 +186,7 @@ const Mac = new Doctor("Mac", 40, "Internal Medicine");
 Human.call(this, name, age, income);
 ```
 
-这里发生了这样一件事：将当前的下级构造函数的 this（即待创建的新对象）通过 call\(\) 方法指定给上级构造函数作为上级构造函数的 this，再借用上级构造函数，为下级构造函数的 this 批量添加 name、age、income 三种属性。这就是 **借用构造函数**。
+这里发生了这样一件事：将当前的下级构造函数的 this（即待创建的新对象）通过 `call()` 方法指定给上级构造函数作为上级构造函数的 this，再借用上级构造函数，为下级构造函数的 this 批量添加 name、age、income 三种属性。这就是 **借用构造函数**。
 
 ### （二）“借用构造函数” 和原型链的区别
 
