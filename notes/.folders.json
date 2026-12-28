@@ -3,7 +3,7 @@
   "folders": [
     {
       "id": "f_mvtfzwve_0044",
-      "name": "Linux 学习",
+      "name": "Linux 快速入门",
       "createdAt": "2026-10-29T11:10:51.434Z"
     },
     {
@@ -28,22 +28,6 @@
     }
   ],
   "notes": {
-    "Linux 学习——第四章 进程及其管理.txt": "f_mvtfzwve_0044",
-    "CSS学习——视觉与排版.txt": "f_mvtg0sgx_3310",
-    "CSS学习——文档流与显示方式.txt": "f_mvtg0sgx_3310",
-    "CSS学习——Grid布局.txt": "f_mvtg0sgx_3310",
-    "Linux 学习——第五章 服务与 systemd.txt": "f_mvtfzwve_0044",
-    "Linux 学习——第六章 网络基础.txt": "f_mvtfzwve_0044",
-    "Linux 学习——第二章 用户与权限.txt": "f_mvtfzwve_0044",
-    "Linux 学习——第三章 软件包的安装和管理.txt": "f_mvtfzwve_0044",
-    "Linux 学习——第一章 基础.txt": "f_mvtfzwve_0044",
-    "DSA 学习 —— 第一章 算法的基本属性.txt": "f_mw644pai_5yqa",
-    "DSA 学习 —— 第二章 算法复杂度计算.txt": "f_mw644pai_5yqa",
-    "CSS学习——伪类与伪元素.txt": "f_mvtg0sgx_3310",
-    "CSS学习——选择器基础.txt": "f_mvtg0sgx_3310",
-    "CSS学习——动画.txt": "f_mvtg0sgx_3310",
-    "CSS学习——响应式布局.txt": "f_mvtg0sgx_3310",
-    "Figma Slides学习——组件的属性.txt": "f_mx2xu92u_0nth",
     "第五章 对象进阶.txt": "f_mvtg0do8_1w0h",
     "第九章 边界和错误处理.txt": "f_mvtg0do8_1w0h",
     "第十二章 单元测试.txt": "f_mvtg0do8_1w0h",
@@ -61,6 +45,23 @@
     "第十五章 DOM 进阶（一）.txt": "f_mvtg0do8_1w0h",
     "第十四章 浏览器、DOM 初步.txt": "f_mvtg0do8_1w0h",
     "第十七章 资源的生命周期.txt": "f_mvtg0do8_1w0h",
-    "第十八章 状态管理与数据驱动视图.txt": "f_mvtg0do8_1w0h"
+    "第十八章 状态管理与数据驱动视图.txt": "f_mvtg0do8_1w0h",
+    "第六章 网络基础.txt": "f_mvtfzwve_0044",
+    "第五章 服务与 systemd.txt": "f_mvtfzwve_0044",
+    "第四章 进程及其管理.txt": "f_mvtfzwve_0044",
+    "第二章 算法复杂度计算.txt": "f_mw644pai_5yqa",
+    "第一章 算法的基本属性.txt": "f_mw644pai_5yqa",
+    "Figma Slides 组件的属性.txt": "f_mx2xu92u_0nth",
+    "CSS Grid布局.txt": "f_mvtg0sgx_3310",
+    "CSS 选择器基础.txt": "f_mvtg0sgx_3310",
+    "CSS 响应式布局.txt": "f_mvtg0sgx_3310",
+    "CSS 文档流与显示方式.txt": "f_mvtg0sgx_3310",
+    "CSS 伪类与伪元素.txt": "f_mvtg0sgx_3310",
+    "CSS 视觉与排版.txt": "f_mvtg0sgx_3310",
+    "CSS 动画.txt": "f_mvtg0sgx_3310",
+    "第三章 软件包的安装和管理.txt": "f_mvtfzwve_0044",
+    "第二章 用户与权限.txt": "f_mvtfzwve_0044",
+    "第一章 终端基础.txt": "f_mvtfzwve_0044",
+    "第七章 文件系统.txt": "f_mvtfzwve_0044"
   }
 }

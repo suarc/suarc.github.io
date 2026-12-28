@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Linux 学习——第四章 进程及其管理 · TECH NOTES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/style2.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/fontawesome.css">
+    <link rel="stylesheet" href="../assets/css/code-theme.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+
+<body class="article-page">
+    <nav aria-label="主导航">
+        <a class="title" href="../index.html">TECH NOTES</a>
+        <form class="searchBar" role="search">
+            <input type="search" aria-label="搜索笔记" aria-controls="search-results" placeholder="搜索笔记" autocomplete="off" />
+            <button class="button" type="submit" aria-label="搜索" aria-controls="search-results" aria-expanded="false"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
+        </form>
+        <div class="desktop-links"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div>
+<details class="mobile-links"><summary class="navBtn">更多</summary><div class="mobile-menu"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div></details>
+    </nav>
+    <div class="searchContent" id="search-results" hidden>
+        <p class="searchStatus" role="status"></p>
+        <div class="searchItems" aria-label="搜索结果"></div>
+    </div>
+    <main>
+        <h1 class="title">Linux 学习——第四章 进程及其管理</h1>
+        <div class="descriptions">
+            <img src="../assets/img/avatar.jpg" alt="" />
+            <p class="text">SuArch</p>
+        </div>
+    </main>
+    <section class="content">
+        <div class="aside">
+            <div class="title">当前目录</div>
+            <a class="tab tabH2" href="#%E4%B8%80-%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86">一、进程管理</a>
+<a class="tab tabH3" href="#%E4%B8%80-%E6%9F%A5%E7%9C%8B%E8%BF%9B%E7%A8%8B-ps">（一）查看进程 —— ps</a>
+<a class="tab tabH3" href="#%E4%BA%8C-%E5%AE%9E%E6%97%B6%E6%9F%A5%E7%9C%8B%E8%BF%9B%E7%A8%8B-top">（二）实时查看进程 —— top</a>
+<a class="tab tabH3" href="#%E4%B8%89-%E7%BB%93%E6%9D%9F%E8%BF%9B%E7%A8%8B-kill">（三）结束进程 —— kill</a>
+<a class="tab tabH2" href="#%E4%BA%8C-%E5%89%8D%E5%8F%B0%E8%BF%9B%E7%A8%8B%E5%92%8C%E5%90%8E%E5%8F%B0%E8%BF%9B%E7%A8%8B">二、前台进程和后台进程</a>
+        </div>
+        <div class="decorationLine"></div>
+        <article class="main" aria-label="笔记正文">
+            <p>进程（Process）是程序（Program）的一次运行实例。一个程序可以创建多个进程（实例）同时运行，父进程可以创建子进程为自己服务。</p><p>为了便于分辨和管理进程，Linux 的进程具有<strong>PID</strong>（Process ID）；进程的父进程的ID则是<strong>PPID</strong>（Parent PID）。</p><h2 id="一-进程管理">一、进程管理</h2><h3 id="一-查看进程-ps">（一）查看进程 —— ps</h3><p>ps 命令可以列出当前系统中的进程。直接使用 ps 只会给出部分进程（与当前 Shell 和当前用户有关的），要获得更完整的进程列表，需要使用开关 <code>-ef</code>。</p><pre><code><span class="tok-function">ps</span>
+示例结果：
+    PID TTY          TIME CMD
+   <span class="tok-number">4641</span> pts/0    00:00:00 <span class="tok-function">bash</span>
+   <span class="tok-number">5646</span> pts/0    00:00:00 <span class="tok-function">ps</span>
+<span class="tok-function">ps</span> <span class="tok-variable">-ef</span>
+示例结果：
+<span class="tok-keyword">UID</span>          PID    <span class="tok-keyword">PPID</span>  C STIME TTY          TIME CMD
+root           <span class="tok-number">2</span>       <span class="tok-number">0</span>  <span class="tok-number">0</span> <span class="tok-number">18</span>:28 ?        00:00:00 <span class="tok-punct">[</span>kthreadd<span class="tok-punct">]</span>
+root           <span class="tok-number">3</span>       <span class="tok-number">2</span>  <span class="tok-number">0</span> <span class="tok-number">18</span>:28 ?        00:00:00 <span class="tok-punct">[</span>pool_workqueue_release<span class="tok-punct">]</span></code></pre><p>开关 <code>-ef</code> 是 <code>-e</code>（显示所有进程）、<code>-f</code>（显示所有信息）的合并。</p><ul><li><p>UID 是运行该进程的用户（ps 自动把数字 UID 转成了用户名）。</p></li><li><p>PID 是当前进程的 ID；PPID 是父进程的 ID。</p></li><li><p>TTY 是关联的终端；? 通常表示没有关联控制终端。</p></li><li><p>CMD 是启动进程时所对应的命令。</p></li><li><p>C 是 CPU 使用率（进程整个生命周期的平均值）。</p></li></ul><p>例如：</p><pre><code><span class="tok-function">ps</span> <span class="tok-variable">-f</span>
+<span class="tok-keyword">UID</span>          PID    <span class="tok-keyword">PPID</span>  C STIME TTY          TIME CMD
+asd         <span class="tok-number">6402</span>    <span class="tok-number">4641</span> <span class="tok-number">99</span> <span class="tok-number">18</span>:48 pts/0    00:00:00 <span class="tok-function">ps</span> <span class="tok-variable">-f</span></code></pre><p>用户 asd 在终端 pts/0 中输入了 ps -f 命令，从而于 18:48 通过 PID 为 4641 的程序启动了 PID 为 6402 的 一个 ps 进程。</p><p>如果想要看指定用户的进程，可以使用 <code>-u</code>（User）开关：</p><pre><code><span class="tok-function">ps</span> <span class="tok-variable">-u</span> <span class="tok-string">&quot;<span class="tok-keyword">$USER</span>&quot;</span>    <span class="tok-comment"># 当前登录用户</span>
+<span class="tok-function">ps</span> <span class="tok-variable">-u</span> asd        <span class="tok-comment"># 指定用户的 UID 或用户名</span></code></pre><p>可以使用开关 <code>-p</code>（pid）和 <code>-o</code>（output）查看详细信息，后者决定要看什么信息。例如：</p><pre><code><span class="tok-function">ps</span> <span class="tok-variable">-p</span> <span class="tok-number">10888</span> <span class="tok-variable">-o</span> pid,ppid,stat,cmd
+    PID    <span class="tok-keyword">PPID</span> STAT CMD
+  <span class="tok-number">10888</span>   <span class="tok-number">10246</span> S    <span class="tok-function">sleep</span> <span class="tok-number">60</span></code></pre><p>上面的命令是查看 PID 为 10888 的进程的 PID、PPID、STAT（state，状态）、CMD信息。</p><h3 id="二-实时查看进程-top">（二）实时查看进程 —— top</h3><p>ps 查看的是瞬时进程状态，如果想持续跟踪进程和资源的使用情况，可以使用 top 命令。</p><pre><code class="language-bash"><span class="tok-function">top</span> - <span class="tok-number">19</span>:05:20 up <span class="tok-number">36</span> min,  <span class="tok-number">1</span> user,  load average: <span class="tok-number">0.00</span>, <span class="tok-number">0.01</span>, <span class="tok-number">0.00</span>
+任务: <span class="tok-number">343</span> total ······
+
+ 进程号 <span class="tok-keyword">USER</span>      PR   NI    虚拟    驻留   共享    %CPU  %MEM     时间+ COMMAND
+   <span class="tok-number">3609</span> asd       <span class="tok-number">20</span>   <span class="tok-number">0</span> <span class="tok-number">4590436</span> <span class="tok-number">301912</span> <span class="tok-number">141956</span> S   <span class="tok-number">4.0</span>   <span class="tok-number">7.6</span>   <span class="tok-number">0</span>:14.71 gnome-s+
+······</code></pre><p>top 命令会接管 Shell，全屏显示进程列表，其中数据默认 3s 刷新一次。可以按 q 键退回 Shell。</p><p>top 命令可以查看整机的内存、CPU利用率等信息，并且可以动态刷新。CPU利用率等数据是上次刷新~本次刷新之间数据的平均值。</p><h3 id="三-结束进程-kill">（三）结束进程 —— kill</h3><p>若要关闭一个进程，可以使用 kill PID 的方法。例如：</p><pre><code><span class="tok-function">kill</span> <span class="tok-number">10888</span></code></pre><blockquote data-callout="NOTE" data-caption="信息"><p>kill 本身并不强制关闭程序，而是给程序发送正常的关闭信号，程序可以妥善处理完资源占用后再关闭。</p></blockquote><h2 id="二-前台进程和后台进程">二、前台进程和后台进程</h2><p>前台进程：直接在 Shell 中运行的进程，会将整个 Shell 窗口占用，此时不能执行其他操作。</p><p>例如，下面是一个前台进程：</p><pre><code class="language-bash"><span class="tok-function">sleep</span> <span class="tok-number">10</span></code></pre><p>这个命令会使 Shell 停顿 10 秒，Shell 会等待这个命令（创建的进程）执行结束。</p><p>如果不想让进程占用 Shell，可以在命令后加上“&amp;”，Shell 将会尝试将其作为后台进程启动。后台进程不会占用 Shell，在此期间可以执行其他操作。例如：</p><pre><code class="language-bash"><span class="tok-function">sleep</span> <span class="tok-number">10</span> <span class="tok-punct">&amp;</span>
+<span class="tok-punct">[</span><span class="tok-number">1</span><span class="tok-punct">]</span> <span class="tok-number">9816</span></code></pre><p>这里的 [1] 9816 就是后台进程的信息。前面的数字是作业编号（Shell 自己管理自己的后台进程用的），而后面的数字则是进程的PID。</p><p>要查看当前 Shell 的作业，可以使用 <code>jobs</code> 命令。如果需要查看 PID，可以使用 <code>-l</code> 开关。</p><pre><code class="language-bash"><span class="tok-function">sleep</span> <span class="tok-number">10</span> <span class="tok-punct">&amp;</span>
+<span class="tok-punct">[</span><span class="tok-number">1</span><span class="tok-punct">]</span> <span class="tok-number">10252</span>
+<span class="tok-function">jobs</span>
+<span class="tok-punct">[</span><span class="tok-number">1</span><span class="tok-punct">]</span>+  运行中               <span class="tok-function">sleep</span> <span class="tok-number">10</span> <span class="tok-punct">&amp;</span>
+<span class="tok-function">jobs</span> <span class="tok-variable">-l</span>
+<span class="tok-punct">[</span><span class="tok-number">1</span><span class="tok-punct">]</span>+ <span class="tok-number">10252</span> 运行中               <span class="tok-function">sleep</span> <span class="tok-number">10</span> <span class="tok-punct">&amp;</span></code></pre><p>要关闭一个 Shell 的后台进程，可以在该 Shell 中使用 <code><span class="tok-function">kill</span> %作业编号</code> 命令。例如：</p><pre><code><span class="tok-function">kill</span> %1</code></pre><p>Shell 开启的前台和后台进程都与 Shell 有关，一旦 Shell 窗口被关闭，进程一般就会终止。如果想使进程不受 Shell 关闭的影响，需要守护进程。守护进程的TTY显示为&quot;?&quot;。</p>
+        </article>
+    </section>
+    <footer id="about">
+        <div class="copyright">此网站主要为 HUMAN CODING</div>
+        <a class="link" href="https://github.com/suarc"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+    </footer>
+    <script src="../assets/js/search-index.js"></script>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/behavior2.js"></script>
+</body>
+
+</html>

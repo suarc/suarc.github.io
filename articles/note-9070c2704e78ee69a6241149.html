@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Linux学习——第一章 终端基础 · TECH NOTES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/style2.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/fontawesome.css">
+    <link rel="stylesheet" href="../assets/css/code-theme.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+
+<body class="article-page">
+    <nav aria-label="主导航">
+        <a class="title" href="../index.html">TECH NOTES</a>
+        <form class="searchBar" role="search">
+            <input type="search" aria-label="搜索笔记" aria-controls="search-results" placeholder="搜索笔记" autocomplete="off" />
+            <button class="button" type="submit" aria-label="搜索" aria-controls="search-results" aria-expanded="false"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
+        </form>
+        <div class="desktop-links"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div>
+<details class="mobile-links"><summary class="navBtn">更多</summary><div class="mobile-menu"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div></details>
+    </nav>
+    <div class="searchContent" id="search-results" hidden>
+        <p class="searchStatus" role="status"></p>
+        <div class="searchItems" aria-label="搜索结果"></div>
+    </div>
+    <main>
+        <h1 class="title">Linux学习——第一章 终端基础</h1>
+        <div class="descriptions">
+            <img src="../assets/img/avatar.jpg" alt="" />
+            <p class="text">SuArch</p>
+        </div>
+    </main>
+    <section class="content">
+        <div class="aside">
+            <div class="title">当前目录</div>
+            <a class="tab tabH2" href="#%E4%B8%80-linux-%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5">一、Linux 基本概念</a>
+<a class="tab tabH4" href="#1-%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5">1、基础概念</a>
+<a class="tab tabH4" href="#2-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F">2、文件系统</a>
+<a class="tab tabH4" href="#3-%E5%B8%B8%E8%A7%81%E7%9B%AE%E5%BD%95">3、常见目录</a>
+<a class="tab tabH2" href="#%E4%BA%8C-%E7%BB%88%E7%AB%AF%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4">二、终端基本命令</a>
+<a class="tab tabH3" href="#%E4%B8%80-%E5%9F%BA%E7%A1%80">（一）基础</a>
+<a class="tab tabH2" href="#%E4%B8%89-%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C">三、文件操作</a>
+<a class="tab tabH4" href="#1-touch">1、touch</a>
+<a class="tab tabH4" href="#2-cat">2、cat</a>
+<a class="tab tabH4" href="#3-nano">3、nano</a>
+<a class="tab tabH4" href="#4-file">4、file</a>
+<a class="tab tabH4" href="#5-stat">5、stat</a>
+        </div>
+        <div class="decorationLine"></div>
+        <article class="main" aria-label="笔记正文">
+            <h2 id="一-linux-基本概念">一、Linux 基本概念</h2><h4 id="1-基础概念">1、基础概念</h4><p>Linux 本身只是一个操作系统的 <strong>内核</strong>。现代的 Ubuntu 等是 Linux 的<strong>发行版</strong>，它把 Linux 内核、系统工具、软件包管理工具和其他组件组织在一起，提供可以直接使用的系统。</p><p><strong>终端 </strong>是用户和命令交互的程序。它用现代计算机的方法模拟了早期计算机的 “终端”（teletype 电传打字机或后来的 VT 屏幕终端），因此又叫终端模拟器。</p><p><strong>Shell </strong>是负责解释并执行命令的程序，不同 Linux 发行版可能具有不同的 Shell。Ubuntu 的 Shell 是 Bash（可以更换）。</p><h4 id="2-文件系统">2、文件系统</h4><p>DOS/Windows 操作系统将磁盘分区划分为卷，每个卷具有自己的卷标（如 C、D、E），用户可在不同卷存储不同内容。</p><p>Linux 操作系统则采取 <strong>根目录 </strong>设计，所有文件都从根目录 “/” 下开始组织，所有的存储空间都被划定到根目录下的某个目录。如果系统中有多块磁盘、一个磁盘上有多个分区，或者有U盘驱动器、光盘等插入，可以将这些其他存储设备 <strong>挂载 </strong>到根目录下的任意文件夹中。</p><p>Linux 有两种常用的目录简写符，可直接在 cd 中使用：<code>/</code> 根目录，<code>~</code> 主目录（用户文件夹）。</p><blockquote data-callout="NOTE" data-caption="信息"><p>注意：Linux 的目录区分大小写，同时也具备相对路径语法，其语法类似 HTML（../assets/和./assets）。</p></blockquote><h4 id="3-常见目录">3、常见目录</h4><p><code>/home/$username</code>  普通用户的个人目录。</p><p><code>/etc</code>  系统和服务的配置文件。</p><p><code>/usr</code>  包含大量系统程序、共享资源和相关文件。</p><p><code>/var</code>  存放经常变化的数据，例如日志和部分服务数据。</p><p><code>/tmp</code>  存放临时文件。</p><h2 id="二-终端基本命令">二、终端基本命令</h2><h3 id="一-基础">（一）基础</h3><p><code><span class="tok-function">whoami</span></code>  列出当前用户名。</p><p><code><span class="tok-function">uname</span> <span class="tok-punct">(</span>-a<span class="tok-punct">)</span></code> 列出系统标识信息（-a 列出全部信息），<code><span class="tok-function">cat</span> /etc/os-release</code> 列出当前发行版的信息。</p><p><code><span class="tok-keyword">pwd</span></code> 查看当前路径位置。</p><p><code><span class="tok-function">mkdir</span></code> 创建文件夹，<code><span class="tok-keyword">cd</span></code> 进入路径（<code><span class="tok-keyword">cd</span> <span class="tok-punct">..</span></code>进入上级路径），<code><span class="tok-function">ls</span></code> 展示当前目录下的文件，<code><span class="tok-function">ls</span> <span class="tok-variable">-l</span></code> 更详细。</p><pre><code class="language-bash">user@linux:~/linux-practice/class3$ <span class="tok-function">ls</span> <span class="tok-variable">-l</span>
+-rw-rw-r-- <span class="tok-number">1</span> asd asd <span class="tok-number">29</span> <span class="tok-number">10</span>月 <span class="tok-number">28</span> <span class="tok-number">18</span>:28 hello.txt</code></pre><p><code>-rw-rw-r--</code> 中，第一个字符的含义是：<code>-</code> 普通文件，<code>d</code> 目录，<code>l</code> 软链接。</p><p><strong>（二）文件/目录管理</strong></p><p><code><span class="tok-function">touch</span></code> 在当前目录下新建一个空白文件，例如 <code><span class="tok-function">touch</span> note.txt</code> 。如果文件已经存在，touch 只会更新其时间戳，不会将其覆盖。</p><p><code><span class="tok-function">cp</span></code> 复制已有文件，语法是 <code><span class="tok-function">cp</span> 来源目录/来源文件 目标目录/目标文件</code>。cp 会覆盖已有文件。</p><p><code><span class="tok-function">mv</span></code> 移动文件/文件夹，语法是 <code><span class="tok-function">mv</span> 来源目录/来源文件 目标目录/目标文件</code> 。可以直接用 <code><span class="tok-function">mv</span> 旧名字 新名字</code> 实现重命名功能。</p><p><code><span class="tok-function">rm</span></code> 可以删除指定的文件，语法是 <code><span class="tok-function">rm</span> path/file</code> 。rmdir 可以删除空目录，若目录非空，则报错。</p><p>rm 有如下开关：</p><ul><li><p>-r：递归处理目录及其内部内容（删掉整个有内容的目录）。</p></li><li><p>-i：删除前逐项询问。</p></li><li><p>-f：表示强制处理，通常会抑制一部分确认和报错。比较危险，不要轻易使用。（force）</p></li></ul><p>如果要删除有内容的目录，可以使用 <code><span class="tok-function">rm</span> <span class="tok-variable">-r</span></code>。</p><blockquote data-callout="NOTE" data-caption="信息"><p>在 Linux 终端中，命令的开关参数可以重叠（前提是开关只有一个字符），例如 rm -rf 或者 rm -ri。如果开关互斥，后写的生效。</p></blockquote><h2 id="三-文件操作">三、文件操作</h2><h4 id="1-touch">1、touch</h4><pre><code><span class="tok-keyword">printf</span> <span class="tok-string">&#39;第一行：Hello Linux\n第二行：学习文件操作\n&#39;</span> <span class="tok-punct">&gt;</span> memo.txt</code></pre><p>这里有三个新知识。</p><ul><li><p>printf：按照指定格式输出文本。</p></li><li><p>\n：表示换行。</p></li><li><p>&gt; 是管道，将左边命令的结果作为输入，输入到右边的文件中。</p></li></ul><blockquote data-callout="NOTE" data-caption="信息"><p>如果目标文件不存在，&gt; 会创建它；如果文件已经存在，&gt; 通常会先清空原有内容，再写入新内容。</p><p>如果要追加内容，应当使用 &gt;&gt; 而不是 &gt;。</p></blockquote><h4 id="2-cat">2、cat</h4><pre><code><span class="tok-function">cat</span> memo.txt</code></pre><p>有一个可选开关 -n，决定是否显示行号。</p><h4 id="3-nano">3、nano</h4><p>Linux 提供了一系列基于 TUI 的文本编辑器，例如 Nano。输入 <code>nano 文件名</code> 即可打开编辑界面，Ctrl + O 可保存、Ctrl + X 可退出，等等。</p><h4 id="4-file">4、file</h4><p>Linux 不只用扩展名判断文件类型，还可用 file 工具来根据文件内容特征判断。</p><h4 id="5-stat">5、stat</h4><p>stat 可查看文件的详细信息（包括访问时间等元数据）。</p><pre><code>asd@linux:~/linux-practice/class3$ stat hello.txt
+  文件：hello.txt
+  大小：29        	块：8          IO 块大小：4096   普通文件
+设备：8,2	Inode: 655383      硬链接：1
+权限：(0664/-rw-rw-r--)  Uid: ( 1000/     asd)   Gid: ( 1000/     asd)
+访问时间：2026-10-28 18:28:08.492593826 +0800
+修改时间：2026-10-28 18:28:08.493680763 +0800
+变更时间：2026-10-28 18:28:08.493680763 +0800
+创建时间：2026-10-28 18:28:08.492593826 +0800</code></pre>
+        </article>
+    </section>
+    <footer id="about">
+        <div class="copyright">此网站主要为 HUMAN CODING</div>
+        <a class="link" href="https://github.com/suarc"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+    </footer>
+    <script src="../assets/js/search-index.js"></script>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/behavior2.js"></script>
+</body>
+
+</html>

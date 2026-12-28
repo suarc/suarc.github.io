@@ -14,7 +14,7 @@
 
 程序是运行的基础，进程是运行的实例，服务强调 **持续提供 **的功能和管理方式。如果我们需要运营一个 Nginx http 服务器，需要长期、持续地运行 Nginx 程序，则可以将 Nginx 升级为一个服务，使之由系统管理、按一定方式持续提供功能。
 
-三者不是严格的一一对应关系，一个服务可能涉及多个进程，一个进程也不一定属于系统服务。
+三者不是严格的一一对应关系，一个服务可能涉及多个进程 ，一个进程也不一定属于系统服务。
 
 ### （二）如何管理服务
 
@@ -26,7 +26,7 @@ Ubuntu 24\.04 使用 systemd（System Daemon，系统进程）作为服务管理
 - systemctl：你在命令行中使用的管理工具，可操作 systemd。
 - service：你要管理的某个具体服务，例如 SSH 服务或 Web 服务。
 
-大致流程如下：管理命令 ==\> systemctl =\> systemd。
+大致流程如下：`管理命令 ==> systemctl => systemd`。
 
 ## 二、查看和管理服务
 
@@ -100,11 +100,11 @@ Legend: LOAD   → Reflects whether the unit definition was properly loaded.
 
 先看这个指令的开关：
 
-1、list\-units：使用 systemctl 列出单元。
+1、`list-units`：使用 systemctl 列出单元。
 
-2、\-\-type=service：只查看服务类型。systemctl 管理的不仅是服务，还有其他类型的单元，例如挂载点、定时器和套接字，因此这里需要指定。 
+2、`--type=service`：只查看服务类型。systemctl 管理的不仅是服务，还有其他类型的单元，例如挂载点、定时器和套接字，因此这里需要指定。 
 
-3、\-\-state=running：只查看正在运行的服务。
+3、`--state=running`：只查看正在运行的服务。
 
 再重点关注三个字段：
 

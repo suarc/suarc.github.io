@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Linux 学习——第七章 文件系统 · TECH NOTES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/style2.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/fontawesome.css">
+    <link rel="stylesheet" href="../assets/css/code-theme.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+
+<body class="article-page">
+    <nav aria-label="主导航">
+        <a class="title" href="../index.html">TECH NOTES</a>
+        <form class="searchBar" role="search">
+            <input type="search" aria-label="搜索笔记" aria-controls="search-results" placeholder="搜索笔记" autocomplete="off" />
+            <button class="button" type="submit" aria-label="搜索" aria-controls="search-results" aria-expanded="false"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
+        </form>
+        <div class="desktop-links"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div>
+<details class="mobile-links"><summary class="navBtn">更多</summary><div class="mobile-menu"><a class="navBtn" href="../index.html#notes">笔记</a><a class="navBtn" href="https://github.com/suarc">GitHub</a><a class="navBtn" href="#about">关于</a></div></details>
+    </nav>
+    <div class="searchContent" id="search-results" hidden>
+        <p class="searchStatus" role="status"></p>
+        <div class="searchItems" aria-label="搜索结果"></div>
+    </div>
+    <main>
+        <h1 class="title">Linux 学习——第七章 文件系统</h1>
+        <div class="descriptions">
+            <img src="../assets/img/avatar.jpg" alt="" />
+            <p class="text">SuArch</p>
+        </div>
+    </main>
+    <section class="content">
+        <div class="aside">
+            <div class="title">当前目录</div>
+            <a class="tab tabH2" href="#%E4%B8%80-%E8%BD%AF%E4%BB%B6-%E7%A8%8B%E5%BA%8F%E5%BA%93%E5%92%8C%E5%85%B1%E4%BA%AB%E8%B5%84%E6%BA%90-usr-opt">一、软件、程序库和共享资源（/usr、/opt）</a>
+<a class="tab tabH3" href="#%E4%B8%80-usr-%E7%B3%BB%E7%BB%9F%E8%BD%AF%E4%BB%B6%E5%92%8C%E7%A8%8B%E5%BA%8F%E8%B5%84%E6%BA%90">（一）/usr 系统软件和程序资源</a>
+<a class="tab tabH4" href="#1-bin-sbin-%E7%94%B1%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85%E7%9A%84%E8%BD%AF%E4%BB%B6">1、bin/sbin 由系统安装的软件</a>
+<a class="tab tabH4" href="#2-lib-lib64-%E5%8A%A8%E6%80%81%E9%93%BE%E6%8E%A5%E5%BA%93">2、lib/lib64 动态链接库</a>
+<a class="tab tabH4" href="#3-include-%E5%A4%B4%E6%96%87%E4%BB%B6%E5%BA%93">3、include 头文件库</a>
+<a class="tab tabH4" href="#4-share-%E5%85%AC%E5%85%B1%E7%A8%8B%E5%BA%8F%E8%B5%84%E6%BA%90">4、share 公共程序资源</a>
+<a class="tab tabH4" href="#5-local-%E6%9C%AC%E6%9C%BA%E8%87%AA%E8%A1%8C%E7%BB%B4%E6%8A%A4%E7%9A%84%E8%BD%AF%E4%BB%B6">5、local 本机自行维护的软件</a>
+<a class="tab tabH3" href="#%E4%BA%8C-opt-%E5%8F%AF%E9%80%89-%E9%99%84%E5%8A%A0%E8%BD%AF%E4%BB%B6%E8%B5%84%E6%BA%90">（二）/opt —— 可选/附加软件资源</a>
+<a class="tab tabH2" href="#%E4%BA%8C-%E7%B3%BB%E7%BB%9F%E9%85%8D%E7%BD%AE-%E8%AE%BE%E5%A4%87-%E7%A1%AC%E4%BB%B6%E4%B8%8E%E5%86%85%E6%A0%B8-etc-dev-proc-sys">二、系统配置、设备、硬件与内核（/etc、/dev、/proc、/sys）</a>
+<a class="tab tabH3" href="#%E4%B8%80-etc-%E7%B3%BB%E7%BB%9F%E9%85%8D%E7%BD%AE">（一）/etc 系统配置</a>
+<a class="tab tabH3" href="#%E4%BA%8C-dev-%E7%A1%AC%E4%BB%B6%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%8F%A3">（二）/dev 硬件设备接口</a>
+<a class="tab tabH3" href="#%E4%B8%89-proc-%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86-%E5%86%85%E6%A0%B8%E4%BF%A1%E6%81%AF">（三）/proc 进程管理、内核信息</a>
+<a class="tab tabH3" href="#%E5%9B%9B-sys">（四）/sys</a>
+<a class="tab tabH2" href="#%E4%B8%89-%E7%94%A8%E6%88%B7%E6%96%87%E4%BB%B6%E5%A4%B9-home-root">三、用户文件夹（/home、/root）</a>
+<a class="tab tabH4" href="#1-%E6%99%AE%E9%80%9A%E7%94%A8%E6%88%B7">1、普通用户</a>
+<a class="tab tabH4" href="#2-root-%E7%94%A8%E6%88%B7">2、root 用户</a>
+<a class="tab tabH2" href="#%E5%9B%9B-%E7%B3%BB%E7%BB%9F%E8%BF%90%E8%A1%8C%E6%97%B6%E6%95%B0%E6%8D%AE">四、系统运行时数据</a>
+        </div>
+        <div class="decorationLine"></div>
+        <article class="main" aria-label="笔记正文">
+            <p>下面是一台 Linux 计算机在 <code>/</code> 下输入 <code><span class="tok-function">ls</span></code> 的结果：</p><pre><code class="language-bash">afs  boot  dev  home  lib64       media  opt   root  sbin  sys  usr
+bin  data  etc  lib   lost+found  mnt    proc  run   srv   tmp  var</code></pre><p>显然，Linux 的根目录中有大量不同的文件夹。在 Linux 文件系统中，这些文件夹具有它们各自的作用。</p><h2 id="一-软件-程序库和共享资源-usr-opt">一、软件、程序库和共享资源（/usr、/opt）</h2><h3 id="一-usr-系统软件和程序资源">（一）/usr 系统软件和程序资源</h3><blockquote data-callout="TIP" data-caption="技巧"><p>可以把 usr 理解为 Unix System Resource（Unix 操作系统资源）文件夹，虽然这不是官方说法。</p></blockquote><p>usr 文件夹主要存放系统安装的软件、程序库和共享资源。它主要包括以下几个目录：</p><pre><code class="language-bash"><span class="tok-comment"># 软件库</span>
+/bin
+/sbin
+<span class="tok-comment"># 动态链接库</span>
+/lib
+/lib64
+<span class="tok-comment"># 公共程序资源</span>
+/share
+<span class="tok-comment"># 其他</span>
+/include
+/local
+</code></pre><h4 id="1-bin-sbin-由系统安装的软件">1、bin/sbin 由系统安装的软件</h4><p>bin 是 binary 二进制程序的缩写，/usr/bin 下存放了大量由系统安装的软件，例如 ls、rm、cp 等常用命令，其二进制程序都存放在这里面。由 dnf、apt 等命令通过系统安装的应用程序，大部分也都存放在这里面。</p><p>sbin 是 system bin 的缩写，指代操作系统所依赖的那些二进制程序。这是早期 Unix 的做法，现代操作系统已经弱化了两者的区别，大部分情况下 sbin 实际上就通过软链接指向 bin，保留 sbin 是为了兼容性。</p><blockquote data-callout="NOTE" data-caption="信息"><p>根目录下的 <code>/bin</code> 和 <code>/sbin</code> 实际上指向 <code>/usr/bin</code> 和 <code>/usr/sbin</code>，这两个也是软链接。</p><p>在早期 Unix 中，/usr 可能挂载在其他磁盘上，而 Unix 操作系统需要在磁盘被挂载前就利用 bin 中的软件完成初始化，因此在 / 下直接挂了 /bin 和 /sbin。现代 Linux 已经不再需要这样做，只是为了兼容性而保留了软链接。</p></blockquote><h4 id="2-lib-lib64-动态链接库">2、lib/lib64 动态链接库</h4><p>lib 是 library 库的缩写，/usr/lib 下存放了大量的 <code><span class="tok-punct">.</span>so</code> 文件（可以类比为 Windows 的 <code><span class="tok-punct">.</span>dll</code>），作为多个应用程序所共用的程序动态链接库，一些依赖关系就和它有关。</p><blockquote data-callout="NOTE" data-caption="信息"><p>根目录下的 <code>/lib</code> 和 <code>/lib64</code> 同样通过软链接指向 <code>/usr</code> 中的这两个目录，也是历史遗留原因。</p></blockquote><h4 id="3-include-头文件库">3、include 头文件库</h4><p>这个库很简单，里面存放的大部分都是 C/C++ 语言编译时需要的头文件，例如 <code>cstdio</code>（C++）或 <code>stdio<span class="tok-punct">.</span>h</code>（C）。</p><h4 id="4-share-公共程序资源">4、share 公共程序资源</h4><p>/usr/share 下存放了应用程序所共有的、与架构等无关的一些公共资源，例如：</p><pre><code class="language-bash">/fonts                      <span class="tok-comment"># 字体</span>
+/icons                      <span class="tok-comment"># 图标</span>
+/themes                     <span class="tok-comment"># 桌面主题</span>
+/backgrounds                <span class="tok-comment"># 桌面背景</span>
+/usr/share/doc	            <span class="tok-comment"># 软件帮助文档</span>
+/usr/share/man	            <span class="tok-comment"># 命令手册</span>
+/usr/share/locale	          <span class="tok-comment"># 国际化及翻译资源</span>
+/usr/share/applications     <span class="tok-comment"># 应用程序的桌面图标</span></code></pre><p>application 下存放着大量的 .desktop 文件，有些类似于 Windows 桌面上的 .lnk 快捷方式。把程序的快捷方式放到这里面，可以使 Linux 系统桌面识别到我们的程序。</p><p>/fonts、/icons、/themes、/backgrounds 中存放的主要是字体和主题文件，如果想个性化我们的 Linux 图形计算机，可以修改其中的文件。</p><blockquote data-callout="NOTE" data-caption="信息"><p>/usr/share 中 share 的 “共享” 意思要更深入一些。例如，无论一个程序是 ARM 还是 x86 程序，它都可以使用相同的图标、帮助文档、命令手册，这些资源不是因软件的不同版本而易的，因此放到 share 中，作为不同版本软件 “共享” 而无需单独存放的资源。</p><p>可以理解为，/usr/share 中存放着和程序本体无关的一些程序的可复用的附加资源文件。</p></blockquote><h4 id="5-local-本机自行维护的软件">5、local 本机自行维护的软件</h4><p>/usr 下存放的软件、资源大多是由系统维护的。如果本机管理员想自行安装一些软件（不通过系统渠道），直接安装在 /usr 下，可能会和系统的管理策略产生冲突。因此，Linux 为用户提供了一个专门存放本机自行维护软件的文件夹，即为 /usr/local。</p><p>例如，通过 NodeJS Package Manager 安装的 Deepseek Harness，就存放在 /usr/local/ 中。</p><p>/usr/local 也有自己的 /usr/local/bin、/usr/local/share、/usr/local/lib 等文件夹。</p><h3 id="二-opt-可选-附加软件资源">（二）/opt —— 可选/附加软件资源</h3><p>opt 文件夹的名字来源于 Optional / Add-on Software，意为可选/附加软件。</p><p>一些软件厂商可能不希望将软件的文件按照 Linux 的 /usr/share、/usr/bin 等方式组织，而有自己的文件组织方式。Linux 提供了 /opt 文件夹，允许那些附加软件包采用自己的文件布局。</p><pre><code class="language-bash">suarch@linux:/opt$ <span class="tok-function">ls</span>
+microsoft  QQ  xdm-app</code></pre><p>当然，这是常见的约定，完全可以将程序放到其他位置。</p><h2 id="二-系统配置-设备-硬件与内核-etc-dev-proc-sys">二、系统配置、设备、硬件与内核（/etc、/dev、/proc、/sys）</h2><h3 id="一-etc-系统配置">（一）/etc 系统配置</h3><p>etc 文件夹中存放着 Linux 操作系统的大量配置文件，记录了主机名、磁盘挂载方式、网络配置、用户账户信息等。</p><blockquote data-callout="NOTE" data-caption="信息"><p>etc 这个名字来源于英语的 &quot;etc.&quot;，意为杂项。</p><p>/etc 是从早期 Unix 沿用下来的历史名称，早期其中还包含各种系统维护工具和重要数据，后来职责逐渐明确为本机系统配置。今天更实用的记忆方式是：如果我想改变这台计算机或某项系统服务的工作方式，优先去 /etc 中寻找配置。</p></blockquote><p>例如：</p><div class="md-table"><table><thead><tr><th>文件/目录位置</th><th>作用</th></tr></thead><tbody><tr><td>/etc/hostname</td><td>Host Name，主机名</td></tr><tr><td>/etc/hosts</td><td>主机名映射（本机域名映射服务）</td></tr><tr><td>/etc/group</td><td>用户组</td></tr><tr><td>/etc/passwd</td><td>用户账户信息，名称来自历史上的密码管理方式</td></tr><tr><td>/etc/fstab</td><td>File Systems Table，文件系统表（磁盘挂载信息）</td></tr><tr><td>/etc/ssh</td><td>SSH 配置</td></tr><tr><td>/etc/os-release</td><td>操作系统发行信息</td></tr></tbody></table></div><p>查看操作系统版本：</p><pre><code><span class="tok-function">cat</span> /etc/os-release</code></pre><pre><code class="language-output">NAME=&quot;Fedora Linux&quot;
+VERSION=&quot;45 (Xfce)&quot;
+RELEASE_TYPE=stable
+ID=fedora
+VERSION_ID=45
+(省略若干信息)</code></pre><p>查看磁盘挂载信息：</p><pre><code><span class="tok-function">cat</span> /etc/fstab</code></pre><pre><code class="language-output">#
+# After editing this file, run &#39;systemctl daemon-reload&#39; to update systemd
+# units generated from this file.
+#
+# &lt;&gt; 内的内容为占位符
+#
+UUID=&lt;ROOT_UUID&gt; / ext4 defaults 1 1
+UUID=&lt;DATA_UUID&gt; /data ext4 defaults 0 0
+UUID=&lt;BOOT_EFI_UUID&gt; /boot/efi vfat umask=0077,shortname=winnt 0 2</code></pre><h3 id="二-dev-硬件设备接口">（二）/dev 硬件设备接口</h3><blockquote data-callout="NOTE" data-caption="信息"><p>dev 是 device（设备）的英文简写。</p></blockquote><p>Linux 的设计哲学是 “一切皆文件”。Linux 会将各种设备的接口抽象为设备文件，并且将它们放置在 /dev 下，程序可以引用它们来对设备进行各种操作。</p><p>下面是 /dev 下一些常见的硬件设备接口：</p><div class="md-table"><table><thead><tr><th>路径</th><th>对应对象</th></tr></thead><tbody><tr><td>/dev/nvme0n1</td><td>本机 NVMe 磁盘对应的命名空间</td></tr><tr><td>/dev/nvme0n1p2</td><td>nvme0 硬盘的第二分区</td></tr><tr><td>/dev/tty</td><td>当前进程的控制终端</td></tr></tbody></table></div><h3 id="三-proc-进程管理-内核信息">（三）/proc 进程管理、内核信息</h3><blockquote data-callout="NOTE" data-caption="信息"><p>proc 是 Process（进程）的英文缩写。</p></blockquote><p>操作系统要允许用户和程序查询：</p><ul><li><p>当前有哪些进程；</p></li><li><p>每个进程占用了多少内存；</p></li><li><p>进程由什么命令启动；</p></li><li><p>进程正在访问哪些文件。</p></li></ul><p>Linux 可以将这些信息通过目录和文件的形式暴露出来，这些目录和文件就放在 /proc 文件夹下。proc 文件夹下往往能看见大量的以数字命名的文件夹，这里数字通常就是对应进程的 PID。</p><p>此外，/proc 还承担了提供大量其他内核信息的职责，存放着一些描述设备信息的文件：</p><pre><code>/proc/cpuinfo
+/proc/meminfo
+/proc/uptime
+/proc/version</code></pre><p>例如，下面的代码可以查看 CPU 的信息：</p><pre><code><span class="tok-function">cat</span> /proc/cpuinfo</code></pre><pre><code class="language-output">processor       : 0
+vendor_id       : GenuineIntel
+cpu family      : 6
+model           : 142
+model name      : Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz
+stepping        : 10
+microcode       : 0xf6
+cpu MHz         : 1072.009
+cache size      : 8192 KB</code></pre><h3 id="四-sys">（四）/sys </h3><p>11</p><p>随着 Linux 内核的发展，设备、驱动程序和各种内核对象越来越复杂。</p><p>除了通过 <code>/dev</code> 访问设备，我们还希望能够查询设备之间的关系和设备属性。</p><p>因此，Linux 提供了 sysfs，通常挂载在：</p><p>sys 提供的是设备的属性和相互关系，而 dev 提供的是对设备的直接访问接口。</p><h2 id="三-用户文件夹-home-root">三、用户文件夹（/home、/root）</h2><p>这两个文件夹中存放着用户的普通文件，如浏览器的下载内容、照片、视频、音乐、桌面文件等。</p><h4 id="1-普通用户">1、普通用户</h4><p>/home 下存在着多个以用户名命名的文件夹（如 <code>/home/suarch/</code>），其中存放着相关用户数据：</p><pre><code>suarch@linux:~$ ls
+公共  视频  图片  文档  下载  项目  音乐  桌面  C语言项目</code></pre><p>这些文件夹是用户可以自行管理的，是用户的实际 “生活数据”。当然，用户文件夹中也可以存放软件、日志、配置文件等，用户文件夹并不是绝对地只能放置普通文件。</p><h4 id="2-root-用户">2、root 用户</h4><p>root 用户的文件夹不在 /home 下，而直接挂在根目录的 /root 下。这是因为 root 用户是特殊的最高权限用户，假使 /home 挂载点因为某些原因损坏了，Linux 需要使 root 用户仍然能正常登录并检修，因此将 root 用户的相关数据独立了出来。</p><h2 id="四-系统运行时数据">四、系统运行时数据</h2><p>1</p><p>五、特殊fs（sysfs，procfs，tmpfs 等）</p>
+        </article>
+    </section>
+    <footer id="about">
+        <div class="copyright">此网站主要为 HUMAN CODING</div>
+        <a class="link" href="https://github.com/suarc"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+    </footer>
+    <script src="../assets/js/search-index.js"></script>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/behavior2.js"></script>
+</body>
+
+</html>
